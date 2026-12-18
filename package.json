@@ -1,0 +1,1 @@
+{"name":"ecalyptos-codex","private":true,"type":"commonjs","engines":{"node":">=22"},"scripts":{"test":"node --test codex/*.test.mjs","build":"python3 scripts/build-netlify.py && node codex/build.mjs"},"dependencies":{"@electric-sql/pglite":"0.6.3","@supabase/supabase-js":"2.120.1","esbuild":"0.28.2"}}

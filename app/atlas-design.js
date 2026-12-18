@@ -42,9 +42,13 @@
     }
     const contains=(ring,x,y)=>{let inside=false;for(let i=0,j=ring.length-1;i<ring.length;j=i++){const a=ring[i],b=ring[j];if((a[1]>y)!==(b[1]>y)&&x<(b[0]-a[0])*(y-a[1])/(b[1]-a[1])+a[0])inside=!inside;}return inside;};
     let hoveredCountry=null;
-    function hoverWorld(point){
+    function countryAt(point){
       let id=null;
       if(point){const x=planet?planet.wrap(point[0]):point[0],y=point[1];for(const p of hitGrid.get(Math.floor(x/hitSize)+':'+Math.floor(y/hitSize))||[]){const b=p.bounds;if(x>=b[0]&&x<=b[2]&&y>=b[1]&&y<=b[3]&&contains(p.rings[0],x,y)&&!p.rings.slice(1).some(r=>contains(r,x,y))){id=p.id;break;}}}
+      return id;
+    }
+    function hoverWorld(point){
+      const id=countryAt(point);
       if(id===hoveredCountry)return;
       hoveredCountry=id;svg.setAttribute('data-atlas-hovered-country',id||'');hoverPath.setAttribute('display',id?'inline':'none');
       if(id)hoverPath.setAttribute('d',countryNodes.get(id).getAttribute('d'));
@@ -153,7 +157,7 @@
       const bodyObserver=new root.MutationObserver(refreshLabels);
       bodyObserver.observe(document.body,{attributes:true,attributeFilter:['class']});
     }
-    return {render,renderPlaces,beginLabels,hoverWorld,get labelBoxes(){return labelBoxes;},get knownCountries(){return labels.length;},get countryCount(){return byId.size;}};
+    return {render,renderPlaces,beginLabels,hoverWorld,countryAt,get labelBoxes(){return labelBoxes;},get knownCountries(){return labels.length;},get countryCount(){return byId.size;}};
   }
   root.CartographicDesign=Object.freeze({background,mount});
 })(window);

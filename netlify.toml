@@ -1,8 +1,9 @@
 [build]
-  command = "python3 scripts/build-netlify.py"
+  command = "npm run build"
   publish = "dist"
 
 [build.environment]
+  NODE_VERSION = "22"
   PYTHON_VERSION = "3.12"
 
 [[headers]]
@@ -24,3 +25,10 @@
   for = "/communes_exandria/*"
   [headers.values]
     Cache-Control = "public, max-age=3600"
+
+
+# Public browser configuration. Never use a secret or service-role key here.
+[context.production.environment]
+  CODEX_MODE = "live"
+  SUPABASE_URL = "https://lntflmcgfnyawkdqstdy.supabase.co"
+  SUPABASE_PUBLISHABLE_KEY = "sb_publishable_fgD2pR9oJyQhzyq9rI5dXg__Nsb8Lt_"

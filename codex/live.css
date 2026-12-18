@@ -1,0 +1,15 @@
+#country-codex.cx-live [hidden]{display:none}
+.cx-live .cx-work{overflow:auto;padding:20px clamp(16px,5vw,70px);overflow-wrap:anywhere}
+.cx-live .cx-status{padding:5px 5%;font-size:14px;color:#74501e}
+.cx-live .cx-actions{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:20px}
+.cx-live .cx-actions input{max-width:230px}
+.cx-live .cx-login{max-width:420px;margin:6vh auto}
+.cx-live label{display:block;margin:12px 0}
+#country-codex.cx-live input[type=checkbox]{width:auto;margin-left:12px}
+.cx-live textarea{width:100%;min-height:180px;border:1px solid #b5c3b4;padding:12px;border-radius:6px;font:16px/1.5 system-ui}
+#country-codex.cx-live .cx-primary{background:#173f39;color:white;padding:10px 18px}
+#country-codex.cx-live .cx-primary:hover{background:#315c51;color:white}
+.cx-live .cx-row{width:100%;border-bottom:1px solid #cdd8cd!important;justify-content:space-between}
+.cx-live .cx-row span{font-size:13px}
+.cx-live .cx-prose{white-space:pre-wrap;font:19px/1.7 Georgia,serif}
+.cx-live .cx-work img{float:right;max-width:40%;max-height:46vh;margin:0 0 16px 18px;border-radius:8px}

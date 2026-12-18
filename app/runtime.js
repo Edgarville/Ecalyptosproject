@@ -193,7 +193,7 @@
               const ctx=mapBitmap.getContext('2d',{alpha:false});if(!ctx)return;
               ctx.drawImage(image,0,0,mapBitmap.width,mapBitmap.height);
               const period=planisphere?.width*renderedCamera.scale;
-              previewPeriod=period>0&&period<w-4&&mapPresentation==='geography'&&countryMode?period:0;
+              previewPeriod=period>0&&period<w-4&&['geography','index'].includes(mapPresentation)&&countryMode?period:0;
               previewScale=Math.min(ratio,Math.sqrt(1250000/(width*height)));
               mapPreview.width=Math.max(1,Math.round(width*previewScale));mapPreview.height=Math.max(1,Math.round(height*previewScale));
               mapPreview.setAttribute('style',`display:block;transform:translateZ(0);will-change:transform;inset:auto;left:${mapOverscan}px;top:${mapOverscan}px;width:${width}px;height:${height}px`);
@@ -639,6 +639,7 @@
       }
     }
     const atlasDesign=window.CartographicDesign?.mount({svg,parent:equatorLayer||worldContent,el,data:DATA,project,planet:planisphere,viewport,isMoving:()=>mapInteractionActive});
+    const loreIndex=window.mountLoreIndex(document.getElementById("index-view"),svg);
     weatherView=window.MapWeather?.mount({svg,world:worldContent,parent:equatorLayer,viewport,planet:planisphere,el,data:DATA,project,getCamera:()=>({scale,tx,ty,width,height}),onRefresh:()=>{if(initialized){atlasDesign?.beginLabels();renderAtlasPlaces();}}})||null;
     window.EdgarvilleWeather=weatherView;
     let getAtlasExtraCities=()=>[];
@@ -721,7 +722,10 @@
     function touchState(){const p=[...pointers.values()];return p.length>1?{x:(p[0].x+p[1].x)/2,y:(p[0].y+p[1].y)/2,d:Math.hypot(p[0].x-p[1].x,p[0].y-p[1].y)}:p[0];}
     svg.addEventListener('pointerdown',e=>{if(e.button!==0)return;const wasMoving=viewport.classList.contains('is-zooming')||mapInteractionActive;if(!pointers.size&&wasMoving)finishMapNavigation();dragSample=null;if(!pointers.size)sampleDrag(e);const target=wasMoving?(document.elementFromPoint?.(e.clientX,e.clientY)||e.target):e.target,hit=wrappedTarget({target,clientX:e.clientX,clientY:e.clientY});pointers.set(e.pointerId,{x:e.clientX,y:e.clientY});tapCandidate=pointers.size===1?{id:e.pointerId,x:e.clientX,y:e.clientY,action:hit!==target&&(hit.closest?.('[data-station-id]')||hit.closest?.('.train-line-badge')),province:targetProvince(hit),exandriaRegion:targetExandriaRegion(hit),exandriaCity:targetExandriaCity(hit),exandriaDistrict:targetExandriaDistrict(hit),moved:false}:null;svg.setPointerCapture(e.pointerId);});
     svg.addEventListener('pointermove',e=>{if(!pointers.has(e.pointerId))return;if(pointers.size===1&&tapCandidate)sampleDrag(e);if(tapCandidate&&Math.hypot(e.clientX-tapCandidate.x,e.clientY-tapCandidate.y)>5){tapCandidate.moved=true;viewport.classList.add('dragging');}if(tapCandidate&&!tapCandidate.moved)return;const before=touchState();pointers.set(e.pointerId,{x:e.clientX,y:e.clientY});const after=touchState();if(before.d&&after.d){markMapZooming();tapCandidate=null;const r=viewport.getBoundingClientRect();zoom(after.d/before.d,before.x-r.left,before.y-r.top,true);}tx+=after.x-before.x;ty+=after.y-before.y;scheduleMapNavigation();});
-    const release=e=>{if(!pointers.has(e.pointerId))return;if(pointers.size===1)startCoast(e);if(e.type==='pointerup'&&tapCandidate?.id===e.pointerId&&!tapCandidate.moved&&pointers.size===1){if(tapCandidate.action&&typeof window.MouseEvent==='function')tapCandidate.action.dispatchEvent(new window.MouseEvent('click',{bubbles:true,detail:1}));else if(tapCandidate.exandriaCity)showExandriaCity(tapCandidate.exandriaCity);else if(tapCandidate.exandriaDistrict)showExandriaDistrict(tapCandidate.exandriaDistrict);else if(tapCandidate.exandriaRegion){if(!selectExandriaCommuneAt(tapCandidate.exandriaRegion,e.clientX,e.clientY))showExandriaRegion(tapCandidate.exandriaRegion);}else if(tapCandidate.province)handleMapTerritoryTap(tapCandidate.province,e.clientX,e.clientY);else{closeProvince();closeExandriaRegion();}}if(tapCandidate?.id===e.pointerId)tapCandidate=null;pointers.delete(e.pointerId);if(!pointers.size){viewport.classList.remove('dragging');if(mapInteractionActive&&!coast)finishMapNavigation();}};
+    const release=e=>{if(!pointers.has(e.pointerId))return;if(pointers.size===1)startCoast(e);if(e.type==='pointerup'&&tapCandidate?.id===e.pointerId&&!tapCandidate.moved&&pointers.size===1){if(mapPresentation==='index'){
+        const rect=viewport.getBoundingClientRect();
+        loreIndex.select(atlasDesign?.countryAt([(e.clientX-rect.left-tx)/scale,(e.clientY-rect.top-ty)/scale]));
+      }else if(tapCandidate.action&&typeof window.MouseEvent==='function')tapCandidate.action.dispatchEvent(new window.MouseEvent('click',{bubbles:true,detail:1}));else if(tapCandidate.exandriaCity)showExandriaCity(tapCandidate.exandriaCity);else if(tapCandidate.exandriaDistrict)showExandriaDistrict(tapCandidate.exandriaDistrict);else if(tapCandidate.exandriaRegion){if(!selectExandriaCommuneAt(tapCandidate.exandriaRegion,e.clientX,e.clientY))showExandriaRegion(tapCandidate.exandriaRegion);}else if(tapCandidate.province)handleMapTerritoryTap(tapCandidate.province,e.clientX,e.clientY);else{closeProvince();closeExandriaRegion();}}if(tapCandidate?.id===e.pointerId)tapCandidate=null;pointers.delete(e.pointerId);if(!pointers.size){viewport.classList.remove('dragging');if(mapInteractionActive&&!coast)finishMapNavigation();}};
     svg.addEventListener('pointerup',release);svg.addEventListener('pointercancel',release);svg.addEventListener('lostpointercapture',release);
     let repeatedHoverTarget=null;const repeatedPointerEvents=new WeakSet();
     function relayRepeatedPointer(node,type,event={}){
@@ -2351,10 +2355,9 @@
       if(activeCountry==='exandria'&&mode==='railway')return mapPresentation;
       const indexing=mode==='index';
       document.getElementById('presentation-index').setAttribute('aria-pressed',String(indexing));
-      document.getElementById('index-view').hidden=!indexing;
-      viewport.inert=indexing;
+      loreIndex.setEnabled(indexing);
       if(indexing&&mapInteractionActive)finishMapNavigation();
-      if(['geography','weather'].includes(mode)&&mapPresentation!==mode)setCountryMode();
+      if(['geography','weather','index'].includes(mode)&&mapPresentation!==mode)setCountryMode();
       if(activeCountry==='exandria'){
         if(mapInteractionActive)finishMapNavigation();
         mapPresentation=mode;weatherView?.setEnabled(mode==='weather');

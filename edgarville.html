@@ -6,7 +6,8 @@
   <meta name="theme-color" content="#f8f9f7">
   <meta name="description" content="Carte vectorielle d’Edgarville : territoire, provinces, villes et lacs.">
   <title>Edgarville — Simulation électorale</title>
-  <link rel="stylesheet" href="app/styles.css?v=index-1">
+  <link rel="stylesheet" href="app/styles.css?v=lore-4">
+  <link rel="stylesheet" href="app/country-codex.css?v=2">
   <link rel="stylesheet" href="app/tv-results.css">
   <link rel="stylesheet" href="app/municipal-mode.css?v=municipal-v1">
 </head>
@@ -27,8 +28,8 @@
       </div>
     </div>
   </header>
-  <main id="index-view" aria-labelledby="presentation-index" hidden></main>
   <main id="viewport" tabindex="0" aria-label="Carte d’Edgarville. Utilisez les boutons ou les touches plus et moins pour zoomer, les flèches pour déplacer, et zéro pour recentrer.">
+    <div id="index-view" hidden></div>
     <div id="map-surface" class="map-surface">
     <canvas id="map-navigation-preview" class="map-navigation-preview" aria-hidden="true"></canvas>
     <svg id="map" xmlns="http://www.w3.org/2000/svg" role="group" aria-roledescription="carte interactive" aria-labelledby="map-title map-description">
@@ -379,7 +380,10 @@
   <script src="app/engines/weather-engine.js?v=shared-1" defer></script>
   <script src="app/weather-state.js?v=shared-1" defer></script>
   <script src="app/weather.js?v=shared-1" defer></script>
-  <script src="app/atlas-design.js?v=map-frames-2" defer></script>
-  <script src="app/runtime.js?v=index-1" defer></script>
+  <script src="app/atlas-design.js?v=lore-1" defer></script>
+  <script src="app/country-codex.js?v=2" defer></script>
+  <script src="app/lore-index.js?v=7" defer></script>
+  <script src="app/runtime.js?v=lore-1" defer></script>
 </body>
 </html>
+

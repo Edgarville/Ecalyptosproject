@@ -34,7 +34,7 @@ def is_public(name):
 def is_plain(path, relative):
     if relative.startswith(('communes/', 'communes_exandria/', 'railways/', 'Photos/', 'app/images/')):
         return False
-    return (path.suffix in {'.html', '.css', '.py', '.md', '.toml'}
+    return (path.suffix in {'.html', '.css', '.mjs', '.sql', '.cjs', '.py', '.md', '.toml'}
             or path.suffix == '.js' and path.stat().st_size < 1024 * 1024
             or path.suffix == '.json' and path.stat().st_size < 256 * 1024
             or relative == '.gitignore')

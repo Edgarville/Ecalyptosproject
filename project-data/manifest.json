@@ -4,8 +4,8 @@
   "files": [
     {
       "path": ".gitignore",
-      "bytes": 657,
-      "sha256": "ea2f02247b713029bf6e01a6b0e4caea9cc4ce6e655b4efcc5a494f67d50af74",
+      "bytes": 673,
+      "sha256": "c055e2d9c2b799ccf13d41855e5e5187d2df077307de6183d79a9ab400402868",
       "packed": false,
       "publish": false
     },
@@ -130,8 +130,8 @@
     },
     {
       "path": "app/atlas-design.js",
-      "bytes": 15586,
-      "sha256": "699ab05a4244110741349bb208dc6f6f8f7a147ecf5045504fa795d7f97e8cd2",
+      "bytes": 15683,
+      "sha256": "e557b966874c69fa9bffee84a57210779e49a691713bd304d8093d1f10a03484",
       "packed": false,
       "publish": true
     },
@@ -139,6 +139,20 @@
       "path": "app/calendar-clock.js",
       "bytes": 3256,
       "sha256": "28c49abcbde07f088c0152180b5c11e7ab939cd7783f1b11f1c70504a8232c7d",
+      "packed": false,
+      "publish": true
+    },
+    {
+      "path": "app/country-codex.css",
+      "bytes": 6197,
+      "sha256": "c3a28a5c344fad549115e204c441eb8ec5813598818bb0e9b7661600799f4099",
+      "packed": false,
+      "publish": true
+    },
+    {
+      "path": "app/country-codex.js",
+      "bytes": 15279,
+      "sha256": "177f3e7f2e4d74517da70b7aaa2c7130b1de004fccbe9671d1d5c872fff5a412",
       "packed": false,
       "publish": true
     },
@@ -339,6 +353,13 @@
       "publish": true
     },
     {
+      "path": "app/lore-index.js",
+      "bytes": 15733,
+      "sha256": "06bfec2238f736c5d46f5b73d6088784cb9ff00ad8da07cb3a89094c960ddef4",
+      "packed": false,
+      "publish": true
+    },
+    {
       "path": "app/map-styles.js",
       "bytes": 86580,
       "sha256": "da28ed40e4ed6a3e14699f277f224960e5125fb3c99efb2dd9fc7d3d7c77dcd2",
@@ -396,8 +417,8 @@
     },
     {
       "path": "app/runtime.js",
-      "bytes": 429700,
-      "sha256": "61e7883d34a5963ba5c0c391401d70b67b3ae5368d8be8f1832a98269fcd1737",
+      "bytes": 429966,
+      "sha256": "b7ab561a72b9314569e6c0d8956df504f170274d97f53faaccae138cbf2dda27",
       "packed": false,
       "publish": true
     },
@@ -417,8 +438,8 @@
     },
     {
       "path": "app/styles.css",
-      "bytes": 86398,
-      "sha256": "c752c5fbacbaf0cf405ff2e310fef83828e8a4bd9a6503daa7e52715820fde90",
+      "bytes": 91638,
+      "sha256": "63b4ceb8f5cd3a4f5e916f958824a369ab7eb5b03480a4cceb3dee9c39091cbb",
       "packed": false,
       "publish": true
     },
@@ -525,6 +546,41 @@
       "bytes": 10073624,
       "sha256": "91d495bd0602c60cf8751eebf6633b2915644986298c582648bcb9d8f271e25b",
       "packed": true,
+      "publish": false
+    },
+    {
+      "path": "codex/DEPLOIEMENT.md",
+      "bytes": 5255,
+      "sha256": "914fd921bef4d786236831d9ecb77ee04a83a75338a76806f90cde90ee0a0f75",
+      "packed": false,
+      "publish": false
+    },
+    {
+      "path": "codex/access.test.mjs",
+      "bytes": 5568,
+      "sha256": "d17d4690963290eed79b6045e040a9fc00b7a8bd6a9626d8dfe52a8e067a4788",
+      "packed": false,
+      "publish": false
+    },
+    {
+      "path": "codex/build.mjs",
+      "bytes": 1247,
+      "sha256": "89fc43779e117bc2f570c59a2e8632d69009d022bcdff1a9c724889e10ae8832",
+      "packed": false,
+      "publish": false
+    },
+    {
+      "path": "codex/live.css",
+      "bytes": 1089,
+      "sha256": "8c162f94e9db73892f721424192e1e7180b4d41dd387bdb28d804fc9c8125ba7",
+      "packed": false,
+      "publish": false
+    },
+    {
+      "path": "codex/live.mjs",
+      "bytes": 10607,
+      "sha256": "eda74c797a3a4f7bf8b2e4096ad6de35c8aec91174f1478d4c5d347c53dd23fe",
+      "packed": false,
       "publish": false
     },
     {
@@ -25862,8 +25918,8 @@
     },
     {
       "path": "edgarville.html",
-      "bytes": 51452,
-      "sha256": "54419fac3abbdc755e1408be67c3ec6e75248fd9711d1b6130108a45c6eb39e0",
+      "bytes": 51578,
+      "sha256": "86dce11f29065294d29cea8f7308132db1b6558f46a09221eac62d5673491606",
       "packed": false,
       "publish": true
     },
@@ -25939,8 +25995,8 @@
     },
     {
       "path": "exandria.html",
-      "bytes": 45221,
-      "sha256": "5d1386355530d6ff55827574550ecd32378a61ac2d53a5560cbf90dbd000f525",
+      "bytes": 45347,
+      "sha256": "1bb41c2bdc1edcf1a87f5e06416d6adada0d604054b18246f48cb36939801706",
       "packed": false,
       "publish": true
     },
@@ -26037,8 +26093,8 @@
     },
     {
       "path": "netlify.toml",
-      "bytes": 537,
-      "sha256": "3660dd04f6cf0a4e177759fc094922c82adf568f83e94fd478be468f60964e69",
+      "bytes": 813,
+      "sha256": "9674a5fe62ea68cd7cac915925b7c01573ac34d097caf6896ca397d15f9d309f",
       "packed": false,
       "publish": false
     },
@@ -26060,6 +26116,20 @@
       "path": "noms_regions_exandria.json",
       "bytes": 462,
       "sha256": "0c478fa7ea0c0357ade98b4e16f4c50cf3fb2adc6eb7fd04959371cf3f30f310",
+      "packed": false,
+      "publish": false
+    },
+    {
+      "path": "package-lock.json",
+      "bytes": 19563,
+      "sha256": "fe002d6f1a268300fb5afedb2c671c7c7f9fb6c35d3bd73b229981b7086924f3",
+      "packed": false,
+      "publish": false
+    },
+    {
+      "path": "package.json",
+      "bytes": 303,
+      "sha256": "b19bc979fa7129c26be55075b1562bf455478d9eac8ff858f026785591e9075c",
       "packed": false,
       "publish": false
     },
@@ -26331,15 +26401,15 @@
     },
     {
       "path": "scripts/prepare-github.py",
-      "bytes": 5009,
-      "sha256": "9aaf47c33247bed63d72456e3137f8ec9509e413019a7921779ba5d222fd6d55",
+      "bytes": 5033,
+      "sha256": "ed69b797cd2a3a650418407a418a3b67818cce38fb658990e847a3f2f300fbd7",
       "packed": false,
       "publish": false
     },
     {
       "path": "scripts/publier.cjs",
-      "bytes": 5480,
-      "sha256": "80bc85b2d07354821203db7ec8beace323727a68d4561afd111cbf8b24177b6e",
+      "bytes": 5763,
+      "sha256": "bb74375d788f8c511748744cfc12dde8cb828f41aaf5f6c824f6e6f9111962d9",
       "packed": false,
       "publish": false
     },
@@ -26369,6 +26439,20 @@
       "bytes": 421017,
       "sha256": "29e6facb31006f161e15aac2020d9cbad337b7667f442bd5689fba549968a9af",
       "packed": true,
+      "publish": false
+    },
+    {
+      "path": "supabase/migrations/202612180001_codex.sql",
+      "bytes": 7252,
+      "sha256": "cb62294a4b296490a3ddbb9e4a278fafaf4f283110b2a85027b5f27cb6e75ce6",
+      "packed": false,
+      "publish": false
+    },
+    {
+      "path": "supabase/migrations/202612180002_editors.sql",
+      "bytes": 2988,
+      "sha256": "3d07f4b08ec2e4bb8f1ddbfe13e034796447c6c26571ee2cc8d860eb48ed23e9",
+      "packed": false,
       "publish": false
     },
     {

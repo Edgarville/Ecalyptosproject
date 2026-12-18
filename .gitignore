@@ -34,3 +34,5 @@ __pycache__/
 /reseau_*.json
 /resultats_*.json
 /ruralite_exandria.json
+
+node_modules/

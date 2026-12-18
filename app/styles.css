@@ -468,9 +468,84 @@ body[data-map-presentation="weather"] #viewport>.controls{z-index:3}
 
 /* Index retains the map dimensions so switching tabs preserves the camera. */
 body[data-map-presentation="index"]{background:var(--paper)}
-body[data-map-presentation="index"] #viewport{visibility:hidden!important;pointer-events:none}
+
 body[data-map-presentation="index"] :is(#map-layer-picker,#exandria-layer-picker,#map-city-label-picker,#toggle-simulator,#toggle-exandria-simulator,.election-panel,.exandria-election-panel,.province-card,.election-tooltip,.exandria-vote-tooltip,#tv-results,.weather-panel,.rail-station-card,.toast){display:none!important}
-#index-view:not([hidden]){width:100%;height:100%;background:var(--paper)}
+
 @media(max-width:1370px){header #map-presentation-picker button{padding-inline:8px}}
 @media(max-width:760px){header #map-presentation-picker button{padding-inline:5px;font-size:10px}}
 @media(max-width:480px){header #map-presentation-picker button{padding-inline:3px;font-size:9px}header #map-city-label-picker button{padding-inline:4px;min-width:0;font-size:9px}}
+#index-view{--panel:min(530px,calc(100% - 24px));position:absolute;inset:0;pointer-events:none;z-index:50;color:#173b36;font:15px/1.45 system-ui,sans-serif;overflow:hidden}
+#index-view *{box-sizing:border-box}
+#index-view aside,#index-view article,#index-view .lore-list{pointer-events:auto;position:absolute;top:12px;left:12px;background:#fffdf6;border:1px solid #183e39;touch-action:pan-y}
+#index-view :is(aside,article){bottom:12px;transition:transform .28s ease-out;user-select:text}
+#index-view aside{width:var(--panel);display:grid;grid-template-columns:80px minmax(0,1fr);z-index:2}
+#index-view aside[inert]{transform:translateX(-105%)}
+#index-view article{left:calc(11px + var(--panel));width:min(355px,calc(100% - var(--panel) - 24px));padding:22px;z-index:1}
+#index-view article[inert]{transform:translateX(-100%);pointer-events:none}
+#index-view:not(.is-open) article{visibility:hidden}
+#index-view :is(.lore-main,.lore-rail,article){overflow:auto;overscroll-behavior:contain}
+#index-view .lore-main{padding:18px 24px 28px}
+#index-view .lore-list{z-index:3;display:grid;place-items:center;width:44px;height:44px;cursor:pointer;background:#183e39;color:#fffdf6}
+#index-view.is-open .lore-list{top:26px;left:30px}
+#index-view select{opacity:0;position:absolute;inset:0;width:100%;height:100%;cursor:pointer;color:#183e39;background:white}
+#index-view .lore-list:focus-within,#index-view button:focus-visible{outline:3px solid #c69239;outline-offset:-3px}
+#index-view button{background:none;border:0;color:inherit;cursor:pointer;font:inherit;padding:0}
+#index-view .lore-rail{background:#183e39;color:#fffdf6;padding:80px 0 10px}
+#index-view [role=tab]{display:grid;justify-items:center;gap:6px;width:100%;margin-bottom:20px;font:bold 12px system-ui}
+#index-view i{border-radius:50%;border:1px solid #95afa6;display:grid;place-items:center;width:48px;height:48px}
+#index-view [role=tab]:hover i{border-color:white}
+#index-view [aria-selected=true] i{background:#f2d89e;color:#183e39;border-color:#f2d89e}
+#index-view .lore-head{display:flex;align-items:center;justify-content:space-between;font:bold 10px system-ui;letter-spacing:.12em;text-transform:uppercase;color:#627369}
+#index-view .lore-head button{font:26px system-ui;width:34px;height:34px}
+#index-view h2{font:normal 29px/1.08 Georgia,serif;margin:12px 0 20px;overflow-wrap:anywhere}
+#index-view h3{font:22px Georgia,serif;margin:24px 0 12px}
+#index-view .lore-entry{width:100%;display:flex;align-items:center;gap:14px;text-align:left;padding:10px 6px;border-top:1px solid #cbd1c5;overflow-wrap:anywhere}
+#index-view .lore-entry:after{content:'›';margin-left:auto;font:22px Georgia}
+#index-view img{width:56px;aspect-ratio:3/4;object-fit:cover;object-position:top;background:#d9ded5}
+#index-view .leader{background:#f2efe5;border:1px solid #b2b5a5;padding:0 12px 0 0}
+#index-view .leader img{width:52%;flex:none}
+#index-view .leader b{font:23px Georgia,serif}
+#index-view small{display:block;color:#546960;font:13px system-ui;margin-top:4px}
+#index-view dl{margin:18px 0;display:grid;grid-template-columns:38% 1fr;font-size:14px}
+#index-view :is(dt,dd){margin:0;padding:10px 0;border-bottom:1px solid #d5dacd}
+#index-view dd{text-align:right;font-weight:600}
+#index-view .codex{background:#183e39;color:white;padding:13px 16px}
+#index-view .codex small{color:#e4d7b6}
+#index-view .lore-entry:is(:hover,[aria-expanded=true]){background:#eee1c3;color:#173b36}
+#index-view .codex:is(:hover,[aria-expanded=true]) small{color:#173b36}
+#index-view .lore-chart{display:block;width:100%;height:auto;max-height:182px}
+#index-view .lore-key{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:15px 0 20px;font-size:12px}
+#index-view .lore-key span{border-left:6px solid;padding-left:7px}
+#index-view article img{width:100%;max-height:42%;margin:16px 0}
+#index-view article p{font:18px/1.6 Georgia,serif}
+body[data-map-presentation="index"] .atlas-country.lore-selected{stroke:#103d34!important;stroke-width:2.5px!important;vector-effect:non-scaling-stroke}
+@media(max-width:850px){
+ #index-view article{left:12px;width:var(--panel);z-index:4}
+ #index-view article[inert]{transform:translateX(-110%)}
+}
+@media(max-width:520px){
+ #index-view aside{grid-template-columns:60px minmax(0,1fr)}
+ #index-view.is-open .lore-list{left:20px}
+ #index-view .lore-main{padding:12px}
+ #index-view [role=tab]{font-size:10px}
+ #index-view h2{font-size:22px}
+ #index-view .leader{display:grid;padding:0 0 12px;gap:8px}
+ #index-view .leader span{padding:0 10px}
+ #index-view .leader img{width:100%;max-height:240px}
+ #index-view .leader:after{display:none}
+ #index-view dl{font-size:12px}
+}
+@media(prefers-reduced-motion:reduce){#index-view :is(aside,article){transition:none}}
+
+
+/* Index */
+#index-view aside{border-radius:12px;overflow:hidden}
+#index-view article{border-radius:0 12px 12px 0}
+#index-view .lore-list,#index-view .codex,#index-view .leader,#index-view article img{border-radius:8px}
+#index-view .lore-entry img,#index-view .lore-head button{border-radius:6px}
+#index-view .leader{overflow:hidden}
+#index-view .leader img{border-radius:7px 0 0 7px}
+#index-view .lore-head button:hover{background:#e6ede5}
+#index-view .lore-entry:not(.leader,.codex):is(:hover,[aria-expanded=true]){border-radius:6px}
+@media(max-width:850px){#index-view article{border-radius:12px}}
+@media(max-width:520px){#index-view .leader img{border-radius:7px 7px 0 0}}
