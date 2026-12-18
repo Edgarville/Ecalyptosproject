@@ -1,0 +1,467 @@
+
+    :root {color-scheme:light;--ink:#21352e;--muted:#6c7872;--line:#d9dfda;--paper:#fbfcfa;--sea:#edf1ee;--accent:#315b48}
+    *{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden}
+    body{font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--ink);background:var(--sea)}
+    button{font:inherit;color:inherit;cursor:pointer}button:focus-visible,a:focus-visible,main:focus-visible{outline:3px solid #7ba58c;outline-offset:3px}
+    header{height:88px;display:flex;align-items:center;justify-content:space-between;gap:20px;padding:0 34px;border-bottom:1px solid var(--line);background:var(--paper);position:relative;z-index:2}
+    .identity{display:flex;align-items:center;gap:14px;margin:0;font-weight:400}
+    .header-flag{display:block;width:96px;height:auto;flex:none;outline:1px solid #21352e26;outline-offset:-1px}.subtitle{font-size:10px;letter-spacing:1.8px;text-transform:uppercase;color:var(--muted)}
+    .actions{display:flex;gap:9px;align-items:center}.export{border:1px solid #cdd6ce;border-radius:6px;background:transparent;padding:10px 14px;display:flex;align-items:center;gap:9px;font-size:12px}.export:hover{background:#e9eee9}.export.primary{background:var(--ink);border-color:var(--ink);color:#fff}.export.primary:hover{background:var(--accent)}
+    button svg{width:15px;height:15px;stroke:currentColor;stroke-width:1.6;fill:none;stroke-linecap:round;stroke-linejoin:round;flex:none}
+    .calendar-clock{display:flex;align-items:center;gap:9px;flex:none;padding:8px 11px;border:1px solid #cdd6ce;border-radius:6px;background:#f0f4ee}
+    .calendar-icon{width:20px;height:20px;fill:none;stroke:var(--accent);stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round;flex:none}
+    .calendar-kicker{display:block;margin-bottom:3px;font-size:8px;font-weight:600;letter-spacing:1.3px;text-transform:uppercase;color:var(--muted)}
+    .calendar-datetime{display:flex;align-items:baseline;gap:9px;white-space:nowrap;font-size:12px;font-weight:600;font-variant-numeric:tabular-nums;line-height:1.3}
+    .calendar-time{color:var(--accent)}
+    main{position:absolute;inset:88px 0 0;outline:none;overflow:hidden;touch-action:none;cursor:grab}main.dragging{cursor:grabbing}
+    #map{display:block;width:100%;height:100%;user-select:none;touch-action:none}.territory{fill:#fff;stroke:#28382f;stroke-width:1.25;stroke-linejoin:round;stroke-linecap:round;vector-effect:non-scaling-stroke}
+    .subdivision{fill:transparent;stroke:#718899;stroke-width:1;stroke-linejoin:round;stroke-linecap:round;vector-effect:non-scaling-stroke;cursor:pointer}.subdivision:hover{fill:#dce9f0;fill-opacity:.4}.subdivision.is-selected{fill:#e0ece3;fill-opacity:.8;stroke:#315b48;stroke-width:1.6}.subdivision:focus-visible{outline:none;stroke:#315b48;stroke-width:2.2}
+    .province-label{font-family:Inter,ui-sans-serif,system-ui,sans-serif;font-weight:650;fill:#54788e;text-anchor:middle;dominant-baseline:middle;paint-order:stroke;stroke:#fff;stroke-linejoin:round;pointer-events:none}
+    .lake{stroke-width:.8;stroke-linejoin:round;stroke-linecap:round;vector-effect:non-scaling-stroke;pointer-events:none}
+    .metropolitan-boundary{pointer-events:none;shape-rendering:geometricPrecision}.metropolis-label{font-family:Inter,ui-sans-serif,system-ui,sans-serif;font-weight:600;fill:#997039;text-anchor:middle;paint-order:stroke;stroke:#fff;stroke-linejoin:miter;pointer-events:none}.metro-link{background:#faf5e9;border-color:#e4d5b6;color:#86612e}.metro-link:hover{background:#f1e6cf}
+    .city-dot{fill:#263a30}.city-label{font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;fill:#253a30;paint-order:stroke;stroke:#fff;stroke-width:3.5px;stroke-linejoin:round;stroke-opacity:.94;pointer-events:none}.city-label.capital{font-weight:650}
+    .neighbor-city-label{font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;font-size:11px;fill:#475c50;paint-order:stroke;stroke:#fbfcfa;stroke-width:3px;stroke-linejoin:round;pointer-events:none}
+    .controls{position:absolute;right:28px;top:26px;display:flex;flex-direction:column;background:var(--paper);border:1px solid #d5ddd5;border-radius:8px;box-shadow:0 3px 13px #203e2b08;overflow:hidden;z-index:1}.controls button{display:grid;place-items:center;border:0;background:transparent;width:40px;height:40px}.controls button+button{border-top:1px solid #e3e8e3}.controls button:hover{background:#e1e9e2}.controls svg{width:17px;height:17px}
+    .caption{position:absolute;left:30px;top:26px;pointer-events:none}.caption .eyebrow{font-size:10px;text-transform:uppercase;letter-spacing:2px;color:#738077;margin-bottom:7px}.caption p{margin:0;font:20px Georgia,serif;letter-spacing:-.3px}
+    .footer{position:absolute;bottom:20px;left:30px;right:28px;display:flex;align-items:end;justify-content:space-between;gap:18px;pointer-events:none;font-size:10px;color:#66776b;letter-spacing:.1px}.legend{display:flex;align-items:center;gap:8px}.legend i{width:7px;height:7px;background:#263a30;border:1px solid #fff;border-radius:50%;display:inline-block}.help{line-height:1.6;text-align:right}.legend,.help{padding:7px 9px;background:#edf1eee0;border-radius:4px}
+    .toast{position:fixed;bottom:28px;left:50%;transform:translateX(-50%);background:var(--ink);color:white;padding:11px 17px;border-radius:7px;font-size:12px;pointer-events:none;opacity:0;transition:opacity .15s;z-index:5}.toast.visible{opacity:1}
+    .province-card{position:fixed;left:28px;bottom:62px;width:318px;max-height:calc(100dvh - 180px);overflow:auto;background:var(--paper);border:1px solid #cbd7ce;border-radius:12px;box-shadow:0 12px 40px #21352e20;z-index:4;padding:22px;touch-action:pan-y}.province-card[hidden]{display:none}.card-kicker{font-size:9px;font-weight:650;letter-spacing:1.7px;text-transform:uppercase;color:#6b8072;padding-right:25px}.province-card h2{font:normal 23px/1.18 Georgia,"Times New Roman",serif;letter-spacing:-.35px;margin:9px 19px 17px 0;overflow-wrap:break-word}.card-close{position:absolute;top:12px;right:12px;display:grid;place-items:center;width:28px;height:28px;border:0;border-radius:50%;background:transparent;color:#62766a}.card-close:hover{background:#e7eee7}.card-close svg{width:14px;height:14px}.card-map{display:block;width:100%;height:138px;background:#edf1ee;border:1px solid #e0e7df;border-radius:7px;margin-bottom:17px;pointer-events:none}.card-section{font-size:9px;font-weight:650;text-transform:uppercase;letter-spacing:1.4px;color:#76877a;margin-bottom:7px}.card-cities{font-size:12px;line-height:1.7;color:#435d4c;margin:0}
+    .card-population{border-top:1px solid #e2e8e1;padding-top:13px;margin:0 0 16px}.population-value{font:normal 29px/1.2 Georgia,serif;letter-spacing:-.5px;font-variant-numeric:tabular-nums}.population-value.is-unknown{font-size:21px;color:#78867a}.population-unit{font-size:10px;color:#7b887d;margin-top:3px}.metropolis-detail{font-size:11px;color:#5c7362;line-height:1.6;margin:9px 0 0}.enclave-link{display:block;width:100%;border:1px solid #d4dfd4;background:#edf3ec;border-radius:6px;padding:9px 11px;margin:14px 0 0;text-align:left;font-size:11px;line-height:1.5}.enclave-link:hover{background:#e0ebdf}.enclave-link[hidden],.metropolis-detail[hidden],.population-overview[hidden],.population-unit[hidden]{display:none}
+    .population-overview{margin-top:13px;max-width:280px;font-size:10px;line-height:1.65;color:#65766b}.population-overview strong{color:#365340;font-size:13px;font-weight:550;font-variant-numeric:tabular-nums;margin-right:4px}.population-note{font-size:9px;color:#7a867c}
+    @media(max-width:640px){header{height:78px;padding:0 17px;gap:10px}.identity{gap:10px}.header-flag{width:64px}.subtitle{font-size:8px;letter-spacing:1.2px}.export{padding:9px;font-size:11px;gap:5px}.export.secondary{display:none}main{top:78px}.caption{left:18px;top:20px}.caption .eyebrow{font-size:8px}.caption p{font-size:17px}.controls{right:16px;top:20px}.controls button{width:36px;height:36px}.footer{bottom:13px;left:12px;right:12px;font-size:9px}.help{max-width:145px}.legend{gap:5px}}
+    .map-scale{position:absolute;bottom:76px;right:37px;display:grid;gap:5px;padding:7px 9px;background:#edf1eee0;border-radius:4px;font-size:10px;color:#53695b;pointer-events:none}.map-scale[hidden]{display:none}.scale-bar{display:block;height:6px;border:1px solid #53695b;border-top:0}
+    @media(max-width:640px){.map-scale{bottom:64px;right:16px;font-size:9px}}
+    .district{fill:transparent;stroke:#7b907e;stroke-width:.65;stroke-linejoin:miter;vector-effect:non-scaling-stroke;cursor:pointer}.district:hover{fill:#d9e7dc88}.district.is-selected{fill:#b6d0bd99;stroke:#315b48;stroke-width:1.2}.district-label{font-family:Inter,ui-sans-serif,system-ui,sans-serif;fill:#647c68;text-anchor:middle;dominant-baseline:middle;paint-order:stroke;stroke:white;pointer-events:none;font-weight:600}.layer-switch{pointer-events:auto;display:flex;gap:3px;margin-top:13px;padding:3px;width:max-content;max-width:100%;background:#f8faf7e8;border:1px solid #d1dcd2;border-radius:7px}.layer-switch button{border:0;border-radius:4px;padding:7px 9px;font-size:10px;background:transparent;color:#6a7d6f}.layer-switch button[aria-pressed="true"]{background:#315b48;color:white}.district-note{font-size:9px;color:#758379;line-height:1.4;margin-top:7px;max-width:260px}.card-district-count{font-size:11px;line-height:1.5;color:#5c7362;margin:0 0 13px}.card-district-count[hidden]{display:none}
+    @media(prefers-reduced-motion:reduce){.toast{transition:none}}
+    @media(max-width:640px){.province-card{left:12px;bottom:52px;width:min(318px,calc(100vw - 24px));max-height:calc(100dvh - 150px);padding:18px}.province-card h2{font-size:21px;margin-bottom:13px}.card-map{height:116px;margin-bottom:13px}}
+    .canton{fill:transparent;stroke:#8a9b8f;stroke-width:.45;stroke-linejoin:miter;vector-effect:non-scaling-stroke;cursor:pointer}.canton:hover{fill:#d4e5d866;stroke:#315b48;stroke-width:.9}.canton.is-selected{fill:#c6deca88;stroke:#315b48;stroke-width:1.25}.canton:focus-visible{outline:none;stroke:#315b48;stroke-width:1.5}.canton-label{font:500 10px Inter,ui-sans-serif,system-ui,sans-serif;fill:#5b7766;text-anchor:middle;dominant-baseline:middle;paint-order:stroke;stroke:white;pointer-events:none}.canton-view .district{stroke:#526f5a;stroke-width:1.05}.canton-view .subdivision{stroke-width:1.35}
+    #viewport{right:420px}.election-panel{position:absolute;top:88px;right:0;bottom:0;width:420px;overflow:auto;overscroll-behavior:contain;border-left:1px solid #d5dfd5;background:#fbfcfa;padding:25px 22px 32px;z-index:3;scrollbar-width:thin;scrollbar-color:#c7d5c9 transparent;cursor:auto}.election-heading{display:flex;justify-content:space-between;align-items:center;gap:10px}.election-eyebrow{font-size:8px;letter-spacing:1.6px;text-transform:uppercase;color:#7c8c7e;margin-bottom:6px}.election-panel h2{font:25px/1.1 Georgia,serif;margin:0;letter-spacing:-.5px}.assembly-tag{font-size:10px;white-space:nowrap;border:1px solid #cfdbce;border-radius:20px;padding:6px 9px;color:#506c58}.election-intro{font-size:11px;color:#78877b;line-height:1.6;margin:12px 0 22px}.election-panel h3{font:21px Georgia,serif;margin:0}.election-scenario{border:1px solid #d5dfd3;border-radius:9px;padding:0 13px;margin-bottom:20px;background:#f5f8f2}.election-scenario summary{cursor:pointer;font-size:12px;line-height:1.5;padding:13px 0;list-style:none;font-weight:600}.election-scenario summary span{display:block;font-size:9px;font-weight:400;color:#7b887e;margin-top:2px}.party-inputs{display:grid;gap:7px;margin:3px 0 12px}.party-input-row{display:grid;grid-template-columns:1fr 74px;gap:12px;align-items:center}.party-input-row label{display:flex;align-items:center;gap:7px;font-size:10px;line-height:1.3}.party-color{display:inline-block;width:8px;height:8px;flex:none;border-radius:2px;border:1px solid #00000012}.party-input-row input,.election-parameters input{width:100%;padding:7px 8px;border:1px solid #d0dbce;border-radius:5px;background:#fff;font:12px/1.2 ui-sans-serif,system-ui,sans-serif;font-variant-numeric:tabular-nums;text-align:right;color:#284431}.share-total{display:flex;align-items:center;justify-content:space-between;padding:10px 0;border-top:1px solid #dce4d8;font-size:10px;color:#728274}.share-total strong{font-size:14px;color:#315b48}.share-total.is-invalid strong{color:#b14e40}.election-parameters{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:5px 0 12px}.election-parameters label{font-size:9px;color:#657969;line-height:1.5}.election-parameters input{display:block;margin-top:5px}.strength-label{display:flex;align-items:center;gap:8px;font-size:10px;color:#657969}.strength-label input{flex:1;min-width:60px;accent-color:#315b48}.strength-label output{width:25px;text-align:right}.scenario-actions{display:flex;flex-wrap:wrap;gap:7px;margin:14px 0}.scenario-actions button,.election-exports button{border:1px solid #cad8c8;background:#fbfcfa;border-radius:5px;padding:8px 9px;font-size:10px}.scenario-actions .simulate-button{background:#315b48;border-color:#315b48;color:white;flex:1 0 100%;font-size:12px;padding:10px}.election-error{font-size:11px;line-height:1.5;color:#b34f3e;margin:0 0 13px}.election-error[hidden]{display:none}.map-display{border-bottom:1px solid #e0e6dc;padding-bottom:18px;margin-bottom:23px;display:grid;grid-template-columns:1fr 190px;gap:9px;align-items:center;font-size:10px;color:#667e6b}.map-display select{font:inherit;font-size:11px;border:1px solid #d0dbce;background:white;border-radius:5px;padding:7px;color:#34543f}.rurality-legend{grid-column:1/-1;display:flex;align-items:center;gap:9px;font-size:9px}.rurality-legend[hidden]{display:none}.rurality-legend i{height:6px;flex:1;background:linear-gradient(90deg,#6a8faf,#dfca85,#518d55);border-radius:3px}.result-title{display:flex;align-items:center;justify-content:space-between;gap:8px}.integrity-badge{font-size:8px;color:#6c8e71;background:#eef5ea;padding:5px 7px;border-radius:4px}#parliament-chart,#exandria-parliament-chart{display:block;width:100%;height:auto;margin:18px 0 4px;overflow:visible}.assembly-caption{display:flex;justify-content:space-between;gap:8px;color:#7b897c;font-size:9px}.assembly-caption strong{color:#47654c;font-weight:600}.leading-party{padding:11px 12px;border:1px solid #dbe4d7;background:#f4f7f1;border-radius:6px;margin:17px 0;font-size:11px;line-height:1.6}.seat-table-wrap{width:100%;overflow:auto}.seat-table{border-collapse:collapse;width:100%;font-size:10px;font-variant-numeric:tabular-nums}.seat-table caption{text-align:left;font-size:9px;text-transform:uppercase;letter-spacing:1.3px;color:#849181;padding-bottom:10px}.seat-table th,.seat-table td{padding:7px 3px;text-align:right;border-bottom:1px solid #e6ebe1;white-space:nowrap}.seat-table th:first-child,.seat-table td:first-child{text-align:left}.seat-table thead{font-size:8px;color:#81907c}.seat-table th{font-weight:600}.seat-table td:last-child{font-weight:650;color:#2c5038}.seat-table tfoot{font-weight:650;color:#395640}.party-table-badge{display:flex;gap:5px;align-items:center}.national-blocks{margin-top:26px}.national-block-title{display:flex;justify-content:space-between;align-items:center;font-size:10px;color:#77866f;margin:15px 0 9px}.national-block-title strong{font-size:9px;color:#4d6b50;font-weight:500}.seat-squares{display:grid;grid-template-columns:repeat(10,1fr);gap:5px}.seat-square{display:block;aspect-ratio:1.6;border-radius:2px;border:1px solid #00000008;min-height:13px}.result-details{border-top:1px solid #dde5d7;margin-top:23px;padding-top:14px}.result-details summary{font-size:11px;cursor:pointer;color:#506d50;line-height:1.6}.province-table-scroll,.profiles-scroll{max-height:290px;overflow:auto;margin-top:12px}.province-results-table,.profiles-table{border-collapse:collapse;width:100%;font-size:10px;font-variant-numeric:tabular-nums}.province-results-table th,.province-results-table td,.profiles-table th,.profiles-table td{padding:7px 3px;border-bottom:1px solid #e4eadf;text-align:left;line-height:1.4}.province-results-table td:first-child{max-width:140px}.province-results-table th,.profiles-table th{font-size:8px;font-weight:550;color:#7e8d79}.province-results-table td:last-child{font-size:9px}.profiles-table button{border:0;background:transparent;padding:2px;font-size:10px;text-decoration:underline;text-underline-offset:3px;color:#4f7955}.method-note,.election-method{font-size:10px;line-height:1.75;color:#77876f;margin-top:12px}.election-method p{margin:0 0 11px}.election-method a{color:#52735a}.election-exports{display:flex;flex-wrap:wrap;gap:7px;margin-top:24px}.election-exports button{flex:1;font-size:9px;padding:9px 6px}.election-tooltip,.exandria-vote-tooltip{position:fixed;z-index:7;width:285px;max-height:calc(100vh - 32px);overflow:hidden;pointer-events:none;background:#fbfcfaf7;border:1px solid #c9d7c8;border-radius:9px;box-shadow:0 9px 32px #203a2726;padding:13px;font-size:10px}.election-tooltip[hidden]{display:none}.election-tooltip h4,.exandria-vote-tooltip h4{font:17px/1.25 Georgia,serif;margin:0 0 6px}.tooltip-meta,.territorial-profile{font-size:9px;line-height:1.6;color:#70816c;margin-bottom:10px}.tooltip-map{display:block;width:100%;height:76px;border:1px solid #e2e9df;background:#edf1ee;border-radius:4px;margin-bottom:10px}.vote-list{display:grid;gap:5px}.vote-row{display:grid;grid-template-columns:64px 1fr 42px;gap:7px;align-items:center;font-size:10px}.vote-row-label{display:flex;gap:5px;align-items:center}.vote-row-track{height:4px;background:#e9eee5;border-radius:3px;overflow:hidden}.vote-row-bar{display:block;height:100%;border-radius:3px}.vote-row-percent{text-align:right;font-variant-numeric:tabular-nums}.vote-count-note{font-size:9px;color:#8a9683;margin-top:9px}.card-election-results{border-top:1px solid #dce5d6;margin-top:17px;padding-top:14px}.card-election-results h3{font-size:10px;font-weight:650;margin:0 0 9px;text-transform:uppercase;letter-spacing:1.4px;color:#7c8d74}.card-election-results .vote-row{font-size:10px}.elections-closed .election-panel{display:none}.elections-closed #viewport{right:0}.election-panel button:focus-visible,.election-panel input:focus-visible,.election-panel select:focus-visible{outline:2px solid #7ba58c;outline-offset:2px}
+    @media(max-width:1050px) and (min-width:801px){.election-panel{width:370px;padding:22px 17px}#viewport{right:370px}.map-display{grid-template-columns:1fr 160px}.seat-table{font-size:9px}}
+    @media(max-width:800px){#viewport{right:0}.election-panel{top:88px;left:12px;right:12px;bottom:12px;width:auto;border:1px solid #d1dccb;border-radius:10px;box-shadow:0 16px 60px #203a2735;z-index:6}.election-tooltip,.exandria-vote-tooltip{display:none}.actions{gap:5px}.export{font-size:10px;padding:9px}.election-parameters{grid-template-columns:1fr 1fr}}
+    @media(max-width:640px){.election-panel{top:88px}.actions #export-geojson{font-size:9px;padding:9px 6px}.actions #toggle-simulator{font-size:9px;padding:9px 6px}.election-panel h2{font-size:23px}.map-display{grid-template-columns:1fr 175px}}
+    @media(max-width:400px){.identity .subtitle{display:none}.map-display{grid-template-columns:1fr}.election-panel{padding:20px 14px}.party-input-row{grid-template-columns:1fr 66px}}
+    .draw-seed-label{display:grid;gap:5px;font-size:10px;color:#657969}.draw-seed-label input{width:100%;padding:8px;border:1px solid #d0dbce;border-radius:5px;background:white;color:#284431;font:12px ui-sans-serif,system-ui,sans-serif}.seed-help{font-size:9px;line-height:1.6;color:#82907c;margin:6px 0 10px}.draw-seed-summary{font-size:9px;color:#82907c;margin-top:8px}
+    
+    .affinity-editor{margin:13px 0;border-top:1px solid #dce4d8;padding-top:8px}.affinity-editor summary{font-weight:500;font-size:10px;padding:5px 0}.affinity-scroll{max-height:330px;overflow:auto;border:1px solid #d6dfd2;border-radius:5px;margin:10px 0}.affinity-table{border-collapse:collapse;font-size:9px;min-width:900px;background:#fff}.affinity-table th,.affinity-table td{padding:6px;border-bottom:1px solid #e5eade;text-align:center}.affinity-table thead th{position:sticky;top:0;z-index:1;background:#edf3e9;font-weight:500;min-width:88px;max-width:105px;white-space:normal;line-height:1.4}.affinity-table th:first-child{position:sticky;left:0;background:#edf3e9;z-index:2;min-width:78px}.affinity-table input{width:68px;padding:5px 3px;border:1px solid #d1dccb;border-radius:3px;color:#294d36;font:11px ui-sans-serif,system-ui,sans-serif;text-align:right}.affinity-editor button{border:1px solid #d0dccb;background:#fff;border-radius:4px;padding:7px;font-size:9px;color:#44654e}
+    .rurality-note{font-size:9px;line-height:1.55;color:#71816e;margin:8px 0 0}.rurality-note[hidden]{display:none}
+
+#district-profile-results td:first-child,#district-profile-results td:first-child button{white-space:normal;min-width:135px;max-width:190px;text-align:left;line-height:1.4}
+
+    .vote-list{display:grid;gap:10px}
+    .vote-row{display:grid;grid-template-columns:minmax(0,1fr) max-content;column-gap:12px;row-gap:5px;align-items:center;font-size:12px}
+    .vote-row-label{display:flex;align-items:center;gap:7px;min-width:0;line-height:1.35}
+    .vote-row-label>span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+    .vote-row-label .party-color{width:9px;height:9px;flex:none}
+    .vote-row-totals{display:flex;align-items:baseline;justify-content:flex-end;gap:9px;font-variant-numeric:tabular-nums;white-space:nowrap}
+    .vote-row-count{font-size:11px;font-weight:600;color:#758276}
+    .vote-row-percent{font-size:12px;font-weight:750;min-width:6.3ch;text-align:right;white-space:nowrap}
+    .vote-row-track{grid-column:1/-1;width:100%;height:4px;background:#e7ece6;border-radius:4px;overflow:hidden}
+    .vote-row-bar{display:block;height:100%;border-radius:4px}
+    .election-tooltip,.exandria-vote-tooltip{width:320px;max-width:calc(100vw - 16px)}
+    .election-panel.is-calculating .assembly-results,.election-panel.is-calculating .national-blocks{opacity:.5}
+    #simulation-progress{padding:10px 12px;background:#edf2e8;border:1px solid #d5dfd0;border-radius:6px;color:#4e664b}
+    @media(max-height:700px){.election-tooltip .vote-list,.exandria-vote-tooltip .vote-list{gap:7px}.election-tooltip .vote-row,.exandria-vote-tooltip .vote-row{row-gap:3px}.election-tooltip .tooltip-map,.exandria-vote-tooltip .tooltip-map{display:none}.election-tooltip .vote-row-label,.exandria-vote-tooltip .vote-row-label{font-size:11px}.election-tooltip .vote-row-count,.exandria-vote-tooltip .vote-row-count{font-size:10px}.election-tooltip .vote-row-percent,.exandria-vote-tooltip .vote-row-percent{font-size:11px}}
+
+    .night-mode-choice{display:flex;align-items:flex-start;gap:8px;margin:15px 0;font-size:11px;line-height:1.5;color:#35543d}.night-mode-choice input{margin:2px 0 0;accent-color:#365d43}
+    .night-panel{border:1px solid #cad8c6;background:#f4f7f0;border-radius:10px;padding:15px;margin:0 0 20px}.night-panel[hidden]{display:none}.night-panel h3{font-size:22px}.night-panel #night-state{font-size:9px;color:#678261}.night-progress-label{display:flex;justify-content:space-between;align-items:baseline;gap:10px;margin:16px 0 7px}.night-progress-label strong{font:27px Georgia,serif;color:#31563a}.night-progress-label span{font-size:9px;color:#667962;text-align:right}.night-progress{height:7px;overflow:hidden;background:#dfe7dc;border-radius:8px}.night-progress i{display:block;height:100%;width:0;background:#5b8456;transition:width .18s linear}.night-actions{display:flex;gap:6px;margin-top:12px}.night-actions button{flex:1;padding:8px 6px;font-size:10px}.night-speed-label{display:flex;justify-content:space-between;align-items:center;gap:8px;margin:12px 0 0;font-size:10px}.night-speed-label select{font-size:10px;padding:6px;background:white;border:1px solid #d2ddce;border-radius:5px;max-width:180px}.night-panel .method-note{margin:8px 0;font-size:10px}.night-note{font-size:9px;color:#7b8874;line-height:1.5;margin:10px 0 0}.night-last summary,.night-vote-detail summary{font-size:10px;cursor:pointer;padding:8px 0;color:#4d6a45}.night-last ol{list-style:none;padding:0;margin:0;display:grid;gap:7px}.night-last li{font-size:9px;line-height:1.4}.night-last li strong{display:block;font-weight:600;color:#4d6649}.night-last li span{color:#7d8c73}.night-panel h4{margin:15px 0 8px;font-size:10px;font-weight:600}.night-vote-bar{height:15px;display:flex;background:#dce5d8;overflow:hidden;border-radius:4px}.night-vote-bar i{display:block;height:100%;min-width:0}.night-vote-detail .vote-list{margin-top:8px}.night-actions button:disabled{opacity:.45;cursor:default}
+    header #map-layer-picker{margin:0;flex:none;align-items:center}
+    header #map-layer-picker button{font-size:11px;padding:9px 13px;white-space:nowrap}
+    .panel-toolbar{display:flex;align-items:center;gap:7px;margin-bottom:19px}
+    .panel-toolbar button{border:1px solid #d1dcd0;background:transparent;border-radius:5px;padding:7px 9px;font-size:10px}
+    .panel-toolbar button:hover{background:#edf3e9}
+    #close-election-panel{margin-left:auto}
+    #simulation-settings[hidden],#sidebar-results[hidden],.panel-toolbar button[hidden]{display:none}
+    .sidebar-count{display:flex;align-items:baseline;justify-content:space-between;gap:6px;color:#54675b;font:11px/1.4 system-ui,sans-serif;font-variant-numeric:tabular-nums}
+    .sidebar-count h3{margin:0;color:#294334;font:600 14px/1.4 system-ui,sans-serif}
+    #sidebar-state{font-size:10px;color:#687d69;text-align:right}
+    #sidebar-parliament #parliament-chart{margin:22px 0 12px;width:100%;height:auto}
+    .live-votes{margin-top:26px;padding-top:20px;border-top:1px solid #dce5d9}
+    #night-national-votes{margin-top:19px}
+    #night-national-votes .vote-list{gap:13px}
+    #night-national-votes .vote-row{grid-template-columns:minmax(0,1fr) max-content;row-gap:5px;font-size:11px}
+    #night-national-votes .vote-row-count{font-size:10px}
+    #night-national-votes .vote-row-track{height:8px}
+    #night-national-votes .vote-row-percent{color:#354a3c!important}
+    .card-provincial-seats{display:flex;flex-wrap:wrap;gap:5px;margin-top:13px}
+    .card-provincial-seats i{width:10px;height:10px;border-radius:50%;border:.8px solid #202824}
+    .province-seats-overlay{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:2;overflow:hidden}
+    .province-seat-leader{pointer-events:none}
+    .controls{z-index:3}
+    .margin-legend{display:flex;align-items:center;gap:7px;padding:7px 9px;background:#edf1eee0;border-radius:4px;font-size:9px;color:#53695b;white-space:nowrap}
+    .margin-legend[hidden]{display:none}.margin-legend i{display:block;width:50px;height:7px;background:linear-gradient(90deg,#c4d2e1,#073a76);border-radius:2px}
+    @media(max-width:800px){.footer{flex-wrap:wrap}.margin-legend{order:3}.help{display:none}}
+    @media(max-width:1000px){header{padding-left:18px;padding-right:18px;gap:12px}.identity .subtitle{display:none}header #map-layer-picker button{padding:8px 10px}}
+    @media(max-width:640px){header{height:112px;flex-wrap:wrap;align-content:center;gap:8px 10px}.identity{margin-right:auto}.header-flag{width:64px}header #map-layer-picker{order:3;width:100%;justify-content:center;padding:2px}header #map-layer-picker button{flex:1;font-size:10px;padding:6px 8px}#viewport,.election-panel{top:112px}.province-card{max-height:calc(100dvh - 180px)}.election-panel{left:8px;right:8px;bottom:8px}#sidebar-counted{font-size:10px}}
+
+    .communes-overlay[hidden]{display:none}.communes-overlay{position:fixed;inset:0;z-index:30;display:grid;place-items:center;padding:28px;background:#18352e66;backdrop-filter:blur(5px);-webkit-backdrop-filter:blur(5px);touch-action:none}
+    .communes-open>header,.communes-open>#viewport,.communes-open>#election-panel,.communes-open>#province-card,.communes-open>#election-tooltip{filter:blur(3px);pointer-events:none;user-select:none}
+    .communes-window{width:min(1240px,100%);height:min(840px,100%);display:flex;flex-direction:column;overflow:hidden;border:1px solid #cedbd0;border-radius:15px;background:#fbfcfa;box-shadow:0 25px 95px #102b3a55}
+    .communes-header{display:flex;align-items:center;justify-content:space-between;gap:20px;padding:22px 26px;border-bottom:1px solid #dbe4db;background:#fbfcfa;flex:none}.communes-eyebrow{font-size:9px;letter-spacing:1.8px;text-transform:uppercase;color:#718674;font-weight:650}.communes-header h2{font:normal 29px/1.15 Georgia,serif;margin:6px 0;letter-spacing:-.5px}.communes-header p{font-size:11px;color:#718475;margin:0;line-height:1.5}.communes-actions{display:flex;align-items:center;gap:14px}.communes-actions button:disabled{opacity:.4;cursor:default}.communes-close{width:36px;height:36px;display:grid;place-items:center;border:1px solid #d4dfd3;border-radius:50%;background:#f0f4ed;color:#47674f;font:26px/1 system-ui}.communes-close:hover{background:#dce9da}
+    .communes-content{min-height:0;display:grid;grid-template-columns:minmax(0,1fr) 250px;flex:1}.communes-map-wrap{position:relative;min-height:0;overflow:hidden;background:#edf2ed;cursor:grab}.communes-map-wrap.dragging{cursor:grabbing}#communes-map{display:block;width:100%;height:100%;touch-action:none;user-select:none;outline:none}.communes-controls{position:absolute;top:18px;left:18px;display:grid;background:#fbfcfa;border:1px solid #d1ddce;border-radius:7px;overflow:hidden;box-shadow:0 3px 12px #36523410}.communes-controls button{height:36px;width:36px;border:0;background:transparent;font-size:21px;color:#3c6048}.communes-controls button+button{border-top:1px solid #dce5d9}.communes-controls button:hover{background:#e2ecdf}
+    .commune-shape{fill:#fdfdf9;stroke:#718d78;stroke-width:.65;stroke-linejoin:round;vector-effect:non-scaling-stroke;cursor:pointer}.commune-shape:nth-of-type(3n){fill:#edf3e8}.commune-shape:nth-of-type(5n){fill:#e3ecdf}.commune-shape:hover,.commune-shape.is-selected{fill:#bad2b7;stroke:#315b48;stroke-width:1.35}.commune-shape:focus-visible{outline:none;fill:#c3d9bd;stroke:#315b48;stroke-width:1.8}.commune-label{fill:#5b7460;text-anchor:middle;dominant-baseline:middle;paint-order:stroke;stroke:#fff;stroke-linejoin:round;pointer-events:none;font-family:Inter,ui-sans-serif,system-ui,sans-serif}.commune-city-label{fill:#294b36;paint-order:stroke;stroke:#fff;stroke-linejoin:round;pointer-events:none;font-family:Inter,ui-sans-serif,system-ui,sans-serif;font-weight:600}
+    .communes-information{border-left:1px solid #d9e3d7;padding:25px 22px;overflow:auto;background:#fbfcfa;touch-action:pan-y}.communes-total{font:normal 25px Georgia,serif;color:#315b48;margin:9px 0}.communes-context{font-size:11px;line-height:1.8;color:#748476;margin:0}.communes-selection{border-top:1px solid #dce5d8;margin-top:24px;padding-top:24px}.communes-selection h3{font:normal 22px/1.25 Georgia,serif;margin:9px 0;overflow-wrap:anywhere}.communes-selection p{font-size:11px;line-height:1.8;color:#6c806e;margin:6px 0}.communes-legend{font-size:10px;color:#718474;line-height:1.65;margin-top:28px}.communes-legend i{display:inline-block;width:17px;border-top:1px solid #718d78;margin-right:7px;vertical-align:middle}.communes-legend span{display:block;margin-top:7px;font-size:9px;color:#879585}.communes-map-footer{position:absolute;bottom:15px;left:18px;right:18px;display:flex;justify-content:space-between;gap:12px;pointer-events:none;color:#728673;font-size:9px}.communes-map-footer span{background:#edf2eddf;padding:6px 8px;border-radius:4px}.communes-status{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);padding:13px 18px;background:#fbfcfaf2;border:1px solid #d4dfce;border-radius:8px;color:#657e68;font-size:12px;pointer-events:none}.communes-status[hidden],.communes-error[hidden]{display:none}.communes-error{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:min(340px,90%);padding:22px;background:#fbfcfa;border:1px solid #dfd4c8;border-radius:8px;text-align:center;font-size:12px;line-height:1.7;color:#7c6957}.communes-error p+p{font-size:10px}.communes-error button{background:#f0f4eb;border:1px solid #d0ddc9;border-radius:5px;padding:8px 15px;color:#426647}
+    @media(max-width:760px){.communes-overlay{padding:12px}.communes-window{height:100%;border-radius:11px}.communes-header{padding:16px;gap:10px;align-items:flex-start}.communes-header h2{font-size:24px}.communes-actions{gap:8px}.communes-actions .export{font-size:9px;padding:9px 7px}.communes-close{height:31px;width:31px;flex:none}.communes-content{grid-template-columns:1fr;grid-template-rows:minmax(0,1fr) auto}.communes-information{border-left:0;border-top:1px solid #d9e3d7;padding:12px 17px;display:grid;grid-template-columns:1fr 1fr;gap:4px 16px;max-height:185px}.communes-information>.communes-eyebrow{grid-column:1}.communes-total{grid-column:1;font-size:21px;margin:4px 0}.communes-context{grid-column:1;font-size:9px;line-height:1.55}.communes-selection{grid-column:2;grid-row:1/5;border:0;margin:0;padding:0}.communes-selection h3{font-size:19px;margin:5px 0}.communes-selection p{font-size:10px;line-height:1.5}.communes-legend{display:none}.communes-information>.enclave-link{grid-column:1;margin:5px 0 0;padding:6px;font-size:9px}.communes-map-footer{font-size:8px;left:10px;right:10px;bottom:8px}.communes-controls{left:12px;top:12px}}
+
+    .commune-shape.commune-centre{fill:#c6dcb8;stroke:#53774f;stroke-width:1}.commune-shape.commune-centre.is-selected,.commune-shape.commune-centre:hover{fill:#b8d0ad;stroke:#315b48;stroke-width:1.5}.communes-legend span[hidden]{display:none}
+
+    .city-marker{cursor:pointer}.city-marker:focus-visible{outline:none}.city-marker:focus-visible circle{stroke:#315b48;stroke-width:2;vector-effect:non-scaling-stroke}
+    .local-capital-dot{fill:#fff;stroke:#546f5f;stroke-width:1.2;vector-effect:non-scaling-stroke}.local-capital-label{fill:#587060;font-weight:450}
+    .city-label,.commune-label{stroke:none;paint-order:normal}
+    .city-profile[hidden],.capital-summary[hidden],.card-map[hidden],#card-population[hidden],#province-card-city-count[hidden],#province-card-cities[hidden]{display:none}
+    .city-profile dl{margin:15px 0 0;border-top:1px solid #e2e8e1;padding-top:14px}.city-profile dt{font-size:9px;letter-spacing:1px;text-transform:uppercase;color:#76877a;margin:14px 0 5px}.city-profile dd{font-size:12px;line-height:1.65;color:#435d4c;margin:0;overflow-wrap:anywhere}.city-profile-note{font-size:10px;line-height:1.65;color:#7b887d;margin:19px 0 0}.capital-summary{margin-top:17px;padding-top:14px;border-top:1px solid #e2e8e1}.capital-summary .enclave-link{margin-top:7px}
+
+    .map-navigation-preview{position:absolute;inset:0;width:100%;height:100%;display:none;pointer-events:none;z-index:1}.has-navigation-preview>.map-navigation-preview{display:block}.has-navigation-preview>#map{opacity:0}.is-zooming #province-labels-layer,.is-zooming #district-labels-layer,.is-zooming #canton-labels-layer,.is-zooming #metropolis-labels-layer,.is-zooming .city-label{visibility:hidden}
+
+    .map-surface{position:absolute;transform-origin:0 0;will-change:transform;contain:layout paint}#map{overflow:visible}#viewport{isolation:isolate}.is-interacting #world{pointer-events:none}.is-interacting .election-tooltip{display:none}
+    .railway-legend{position:absolute;left:30px;bottom:57px;display:flex;align-items:center;gap:12px;padding:7px 9px;border-radius:4px;background:#edf1eee8;font-size:10px;color:#586b60;pointer-events:none}.railway-key{display:inline-flex;align-items:center;gap:5px}.railway-key i{display:inline-flex;width:27px;height:11px;align-items:center}.railway-key i svg{display:block;width:27px;height:11px}.railway-legend[hidden],.railway-key[hidden]{display:none}.controls button[aria-pressed="false"]{color:#9aa79e;background:#f0f3ee}@media(max-width:640px){.railway-legend{left:12px;bottom:60px;font-size:9px;padding:6px 8px;gap:9px}}
+
+    .map-switches{display:flex;align-items:center;gap:12px;min-width:0}
+    header #map-layer-picker,header #map-presentation-picker{margin:0;width:max-content;order:0;flex:none;align-items:center}
+    header #map-layer-picker button,header #map-presentation-picker button{font-size:11px;padding:9px 13px;white-space:nowrap}
+    body:is([data-map-presentation="geography"],[data-map-presentation="railway"]) .card-election-results,body:is([data-map-presentation="geography"],[data-map-presentation="railway"]) .election-tooltip{display:none}
+    .map-display select:disabled{opacity:.55;cursor:default}
+    @media(max-width:1200px){.identity .subtitle{display:none}.map-switches{gap:8px}header #map-layer-picker button,header #map-presentation-picker button{font-size:10px;padding:8px 10px}.actions .export{padding:9px 10px}}
+    @media(max-width:900px){header{height:124px;flex-wrap:wrap;align-content:center;gap:8px 10px}.identity{margin-right:auto}.map-switches{order:3;flex:0 0 100%;justify-content:center}#viewport,.election-panel{top:124px}}
+    @media(max-width:640px){header{height:148px}.map-switches{flex-wrap:wrap;gap:6px}header #map-layer-picker,header #map-presentation-picker{width:100%;justify-content:center;padding:2px}header #map-layer-picker button,header #map-presentation-picker button{flex:1;padding:6px 8px}#viewport,.election-panel{top:148px}.province-card{max-height:calc(100dvh - 216px)}}
+  
+
+
+.rail-coverage{position:absolute;left:30px;bottom:94px;max-width:330px;padding:8px 10px;background:#fbfcfaed;border:1px solid #d5dfd5;border-radius:6px;color:#526b5a;font-size:10px;line-height:1.55;pointer-events:none}.rail-coverage strong{font-size:13px;color:#264c36}.rail-coverage[hidden]{display:none}@media(max-width:640px){.rail-coverage{left:12px;bottom:96px;max-width:240px;font-size:9px}}
+
+.tunnel-shortcuts{display:grid;gap:4px;margin-top:8px;pointer-events:auto}.tunnel-shortcuts button{font:inherit;text-align:left;background:#f7f3fc;border:1px solid #d6c9e6;border-radius:4px;color:#684591;padding:6px 8px;cursor:pointer}.tunnel-shortcuts button:hover{background:#eae0f6}.tunnel-shortcuts button:focus-visible{outline:2px solid #7650a5;outline-offset:2px}
+
+.train-service-controls{pointer-events:auto;margin-top:8px}.train-service-controls>button{width:100%;border:1px solid #bacdbc;background:#e8f0e9;border-radius:4px;padding:7px 9px;font:inherit;text-align:left;cursor:pointer}.train-service-controls>button[aria-pressed="false"]{background:#fff}.train-service-controls details{margin-top:7px;border-top:1px solid #dce5dc;padding-top:6px}.train-service-controls summary{cursor:pointer;font-weight:600;line-height:1.6}.train-service-controls summary span{font-size:9px;font-weight:400;color:#758575}.train-line-filters{display:flex;gap:5px;margin:8px 0}.train-line-filters input{min-width:0;flex:1}.train-line-filters input,.train-line-filters select{font:inherit;border:1px solid #cad7cc;border-radius:4px;padding:6px;background:#fff;color:#34513e}.train-line-filters select{max-width:95px}#train-line-list{max-height:215px;overflow:auto;overscroll-behavior:contain}.train-line-row{display:flex;align-items:start;gap:7px;width:100%;background:transparent;border:0;border-bottom:1px solid #e4eae3;padding:7px 0;text-align:left;font:inherit;line-height:1.35;cursor:pointer}.train-line-row:hover{background:#edf3ed}.train-line-code{display:inline-block;min-width:45px;padding:3px 4px;flex:none;border-radius:4px;color:#fff;text-align:center;font-size:9px;font-weight:750}.train-line-badge{cursor:pointer}.train-line-badge:focus-visible rect{stroke:#17271c;stroke-width:3}#train-line-detail{background:#f2f6f0;border:1px solid #d7e1d3;border-radius:5px;padding:9px;margin:9px 0}#train-line-detail[hidden]{display:none}#train-line-detail strong{font-size:11px}#train-line-detail .train-line-meta{margin:4px 0;color:#6d7f6a}#train-line-detail ol{max-height:125px;overflow:auto;overscroll-behavior:contain;padding-left:22px;line-height:1.65;margin:7px 0}#train-line-detail button{font:inherit;border:1px solid #ccd9c7;background:#fff;border-radius:4px;padding:5px 7px;cursor:pointer}.rail-coverage{max-height:calc(100dvh - 220px);overflow:auto;width:330px}.train-service-controls[hidden]{display:none}@media(max-width:640px){.rail-coverage{width:270px;max-width:calc(100vw - 80px);max-height:calc(100dvh - 190px)}#train-line-list{max-height:150px}}
+/* Panneau flottant de préparation et de suivi de la soirée électorale. */
+#viewport{right:0}
+.election-panel{--glass-ink:#213b32;--glass-muted:#6c8075;top:106px;right:18px;bottom:18px;left:auto;width:440px;padding:20px 22px 0;border:1px solid rgba(255,255,255,.9);border-radius:24px;background:rgba(243,248,244,.95);box-shadow:0 20px 70px #163a2420,0 3px 12px #163a2409,inset 0 1px 0 #fff;color:var(--glass-ink);scrollbar-width:thin;scrollbar-color:#a8bbae80 transparent;z-index:4}
+@supports(backdrop-filter:blur(20px)){.election-panel{background:linear-gradient(145deg,#ffffffb8,#eff6f0b3);backdrop-filter:blur(26px) saturate(135%);-webkit-backdrop-filter:blur(26px) saturate(135%)}}
+body:not(.elections-closed) #viewport>.controls{right:478px}
+.election-panel .panel-toolbar{margin:0 0 17px;gap:7px;min-height:32px}
+.panel-kicker{display:flex;align-items:center;gap:7px;margin-right:auto;font-size:9px;font-weight:650;letter-spacing:1.55px;color:#597565}
+.panel-kicker::before{content:"";width:6px;height:6px;border-radius:50%;background:#608b70;box-shadow:0 0 0 4px #608b7012}
+.election-panel .panel-toolbar button{border:1px solid #ffffffb3;background:#ffffff65;border-radius:10px;padding:7px 10px;font-size:11px}
+.election-panel #close-election-panel{display:grid;place-items:center;width:32px;height:32px;margin-left:0;padding:0;border-radius:50%}
+.election-panel .panel-toolbar button[hidden]{display:none}
+.election-panel .election-heading{gap:10px;align-items:center}
+.election-panel h2{font:29px/1.12 Georgia,serif;letter-spacing:-.7px}
+.election-panel .assembly-tag{font-size:10px;background:#ffffff70;border:1px solid #ffffffb8;border-radius:20px;padding:7px 9px;color:#587161}
+.election-panel .election-intro{font-size:11px;line-height:1.6;margin:11px 0 22px;color:var(--glass-muted)}
+.election-panel .election-scenario{border:0;background:none;border-radius:0;padding:0;margin:0}
+.election-panel .election-scenario>summary{display:none}
+.election-panel #election-form{margin:0}
+.settings-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:23px}
+.election-panel .draw-seed-label{font-size:10px;line-height:1.45;color:#5d7567;gap:7px;min-width:0}
+.election-panel input,.election-panel select{font-family:inherit;font-variant-numeric:tabular-nums}
+.election-panel .draw-seed-label input,.election-panel .settings-speed select{height:40px;width:100%;min-width:0;border:1px solid #ffffffd9;border-radius:10px;background:#ffffff86;box-shadow:0 2px 6px #254d3610,inset 0 1px 0 #fff;padding:9px 11px;font-size:13px;color:#284937;outline:none}
+.election-panel input:focus-visible,.election-panel select:focus-visible,.election-panel button:focus-visible,.election-panel summary:focus-visible{outline:2px solid #547f67;outline-offset:3px}
+.settings-section-heading{display:flex;align-items:center;justify-content:space-between;margin-bottom:9px;gap:8px}
+.election-panel .settings-section-heading h3{font-family:inherit;font-weight:600;font-size:12px;line-height:1.4;letter-spacing:-.1px}
+.settings-section-heading span{font-size:10px;color:#6b8273}
+.election-panel .party-inputs{gap:0;margin:0}
+.election-panel .party-input-row{grid-template-columns:minmax(0,1fr) 76px 27px;gap:8px;min-height:52px;padding:8px 0;border-bottom:1px solid #56785d12}
+.election-panel .party-input-row label{min-width:0;font-size:11px;gap:10px;cursor:pointer}
+.election-panel .party-color{height:10px;width:10px;border-radius:50%;box-shadow:0 0 0 3px #ffffff90;border:1px solid #17341e17}
+.party-label-copy{display:grid;gap:3px;min-width:0}
+.party-abbr{font-size:11px;font-weight:650;color:#2d4539;line-height:1.15}
+.party-full-name{font-size:9px;line-height:1.2;color:#708274;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.party-score{position:relative;min-width:0}
+.election-panel .party-score input{width:100%;height:34px;padding:7px 22px 7px 6px;background:#ffffff87;border:1px solid #ffffffd9;border-radius:9px;box-shadow:0 1px 4px #26493208;font-size:12px;text-align:right;color:#2b4937;appearance:textfield;-moz-appearance:textfield}
+.election-panel .party-score input::-webkit-inner-spin-button,.election-panel .party-score input::-webkit-outer-spin-button{appearance:none;margin:0}
+.party-score>span{position:absolute;right:8px;top:50%;transform:translateY(-50%);pointer-events:none;color:#849588;font-size:9px}
+.party-remove{display:grid;place-items:center;border:0;background:transparent;color:#899a8d;border-radius:8px;width:27px;height:32px;padding:0;transition:background .15s,color .15s}
+.party-remove svg{width:14px;height:14px}
+.party-remove:hover{color:#a34840;background:#b8514310}
+.party-remove:disabled{opacity:.3;cursor:default}
+.party-add{display:flex;align-items:center;justify-content:center;gap:7px;width:100%;padding:10px;margin:12px 0 0;border:1px dashed #7e9c8660;border-radius:10px;color:#52735d;background:#ffffff30;font-size:11px}
+.party-add:hover{background:#ffffff80;border-color:#75957c}
+.party-add svg{width:13px;height:13px}
+.party-composer{padding:14px;margin-top:12px;border:1px solid #ffffffce;background:#ffffff66;border-radius:14px}
+.party-composer[hidden],.party-add[hidden]{display:none}
+.party-composer-title{font-size:12px;display:block;margin-bottom:12px;font-weight:650}
+.party-composer-grid{display:grid;grid-template-columns:minmax(0,1fr) 70px;gap:11px;margin-top:11px}
+.party-composer-grid .composer-color{grid-column:2;grid-row:1/3}
+.election-panel .composer-color input{padding:4px;height:40px;cursor:pointer}
+.party-composer-actions{display:flex;gap:7px;margin-top:12px}
+.party-composer-actions button{border:1px solid #ceded1;border-radius:8px;padding:8px 11px;font-size:11px;background:#ffffff80}
+.party-composer-actions button:first-child{color:#fff;background:#315b48;border-color:#315b48}
+.party-composer-error{font-size:10px;line-height:1.5;color:#a34138;margin:9px 0 0}
+.election-panel .share-total{padding:14px 0 10px;border:0;color:#6c8171;font-size:11px}
+.election-panel .share-total strong{font-size:13px;color:#2f5940;font-weight:600}
+.poll-total-tools{display:flex;align-items:center;gap:12px}
+.election-panel #normalize-shares{padding:0;border:0;background:none;color:#5f7c67;text-decoration:underline;text-underline-offset:3px;font-size:10px}
+.poll-composition{height:4px;display:flex;overflow:hidden;border-radius:5px;background:#c7d7c955;gap:2px}
+.poll-composition i{height:100%;flex:none;border-radius:1px}
+.poll-total-note{font-size:9px;line-height:1.5;color:#7a8a7b;margin:8px 0 0}
+.settings-advanced{margin:21px 0 0;border-top:1px solid #65866b22;padding-top:14px}
+.election-panel .settings-advanced>summary{display:flex;align-items:center;justify-content:space-between;padding:0;font-size:11px;font-weight:500;cursor:pointer;list-style:none;color:#637c6c}
+.settings-advanced>summary::after{content:"+";font-size:17px;font-weight:300;color:#819987}
+.settings-advanced[open]>summary::after{content:"−"}
+.settings-advanced-body{padding-top:17px}
+.settings-advanced-body .settings-grid{margin-bottom:13px}
+.settings-speed{display:grid;gap:7px;font-size:10px;color:#5d7567;margin-bottom:17px}
+.election-panel .affinity-editor{border-top:1px solid #65866b22}
+.election-panel .affinity-editor summary{font-size:10px;color:#6d8272}
+.election-panel .affinity-editor .seed-help{font-size:9px;margin:8px 0;line-height:1.6}
+.election-panel .settings-reset{padding:7px 0;border:0;background:none;color:#7d8f81;text-decoration:underline;text-underline-offset:3px;font-size:10px}
+.settings-footer{position:sticky;bottom:0;z-index:2;margin:20px -22px 0;padding:15px 22px 19px;background:linear-gradient(180deg,#f3f8f2e8,#f1f7f1f5);backdrop-filter:blur(16px);border-top:1px solid #ffffffa6;border-radius:0 0 24px 24px}
+.election-panel .settings-footer .simulate-button{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;border:1px solid #254d39;background:linear-gradient(135deg,#3b6a51,#254d3a);color:#fff;border-radius:12px;padding:14px 12px;box-shadow:0 4px 12px #254d3920,inset 0 1px 0 #ffffff18;font-size:12px;font-weight:550;transition:box-shadow .15s,background .15s}
+.settings-footer .simulate-button:hover{background:#214932;box-shadow:0 5px 16px #254d3938}
+.settings-footer .simulate-button:disabled{opacity:.55;cursor:wait}
+.settings-footer .election-error{font-size:10px;margin:0 0 12px}
+.settings-footer-note{text-align:center;font-size:9px;color:#8b9b8c;margin:8px 0 0}
+.roster-feedback{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:10px;font-size:10px;color:#5e7867}
+.roster-feedback[hidden]{display:none}
+.roster-feedback button{border:0;background:none;padding:3px;color:#365c43;text-decoration:underline;text-underline-offset:3px;font-size:10px}
+#election-legacy-output[hidden]{display:none!important}
+#night-vote-bar[hidden]{display:none}
+.election-panel #sidebar-results{padding-bottom:22px}
+.election-panel #sidebar-results .result-title h2{font-size:28px}
+.election-panel #sidebar-state{font-size:10px;color:#688473}
+.election-panel .night-panel{background:#ffffff59;border:1px solid #ffffffb0;border-radius:15px;padding:14px;margin:17px 0 12px}
+.election-panel .night-panel .night-progress-label{margin:0 0 9px}
+.election-panel .night-panel .night-progress-label strong{font-size:17px}
+.election-panel .night-panel .night-actions{gap:6px;margin:11px 0}
+.election-panel .night-panel .night-actions button{border-radius:8px;padding:7px 10px;background:#ffffff8c;font-size:10px}
+.election-panel .night-panel .night-speed-label{display:flex;align-items:center;justify-content:space-between;font-size:10px}
+.election-panel .night-panel .night-speed-label select{width:136px;padding:6px 8px;border-radius:7px;border:1px solid #fff;background:#ffffffa0;font-size:10px;color:#476851}
+.election-panel #sidebar-results .live-votes{margin-top:22px}
+.election-panel #sidebar-results .vote-row-track{background:#c9d8c94d}
+.election-panel #sidebar-results .election-exports{margin-top:22px}
+.election-panel .election-exports button{background:#ffffff60;border-color:#ffffffb0;border-radius:8px}
+@media(max-width:1050px) and (min-width:801px){.election-panel{width:400px;padding:18px 20px 0}.settings-footer{margin-left:-20px;margin-right:-20px;padding-left:20px;padding-right:20px}body:not(.elections-closed) #viewport>.controls{right:436px}}
+@media(max-width:900px){.election-panel{top:140px}}
+@media(max-width:800px){.election-panel{left:auto;right:12px;bottom:12px;width:min(440px,calc(100% - 24px));padding:20px 20px 0;border-radius:22px;z-index:6}.settings-footer{margin-left:-20px;margin-right:-20px;padding-left:20px;padding-right:20px;border-radius:0 0 22px 22px}body:not(.elections-closed) #viewport>.controls{visibility:hidden}.elections-closed #viewport>.controls{right:18px}}
+@media(max-width:640px){.election-panel{top:160px}.election-panel h2{font-size:27px}.election-panel .party-input-row{min-height:51px}.election-panel .election-intro{margin-bottom:18px}.settings-grid{gap:10px}.party-full-name{font-size:9px}}
+@media(max-width:370px){.election-panel{right:8px;left:8px;width:auto;padding-left:15px;padding-right:15px}.settings-footer{margin-left:-15px;margin-right:-15px;padding-left:15px;padding-right:15px}.election-panel h2{font-size:24px}.election-panel .party-input-row{grid-template-columns:minmax(0,1fr) 65px 25px;gap:5px}.assembly-tag{font-size:9px}}
+@media(prefers-reduced-motion:reduce){.election-panel *{transition:none!important}}
+
+  #roster-change-note{margin:0 0 10px}
+
+#ter-service-hint,.train-line-connections{font-size:9px;line-height:1.55;color:#6b806b;margin:8px 0}.train-line-more{display:block;width:100%;margin-top:7px;border:1px solid #cbd9c7;background:#f8fbf6;border-radius:5px;padding:8px;font:inherit;cursor:pointer}.train-line-row .train-line-code{min-width:57px}.train-line-filters select{max-width:102px}
+/* Tracés parallèles et stations d'un plan de métro. */
+[data-metro-suppressed="true"]{display:none!important}
+.metro-service-path{stroke-width:var(--metro-width,2.6px);transition:stroke-width 170ms ease,opacity 170ms ease,filter 170ms ease;cursor:pointer}
+.metro-service-path.is-hovered{stroke-width:var(--metro-hover-width,4.6px);opacity:1;filter:none}
+.has-metro-hover .metro-service-path:not(.is-hovered){opacity:.25}
+.metro-station-symbol{stroke-linejoin:round;stroke-linecap:round;cursor:pointer;outline:none}
+.metro-station-symbol:hover,.metro-station-symbol:focus-visible{stroke:#1b7957;stroke-width:2.2;filter:drop-shadow(0 1px 3px #1a594b40)}
+.rail-station-card{position:absolute;z-index:85;top:18px;right:18px;width:min(350px,calc(100% - 36px));max-height:calc(100% - 36px);overflow:auto;border:1px solid #ffffffcf;border-radius:18px;background:#ffffffdf;backdrop-filter:blur(24px) saturate(1.25);box-shadow:0 12px 44px #233c2c24;color:#20392e;padding:17px;font:12px/1.5 Inter,system-ui,sans-serif}
+.rail-station-card[hidden]{display:none}
+.rail-station-header{display:flex;align-items:center;justify-content:space-between;gap:12px}.rail-station-header strong{font-size:18px}.rail-station-header button{border:0;border-radius:50%;background:#edf3ee;color:#294536;width:28px;height:28px;font-size:21px;cursor:pointer;flex:none}
+.rail-station-meta{font-size:11px;color:#6b7c72;margin:5px 0 15px}.rail-station-lines{display:grid;gap:5px}.rail-station-line{display:flex;align-items:center;gap:10px;width:100%;border:1px solid transparent;border-radius:10px;background:transparent;padding:9px 5px;text-align:left;color:inherit;font:inherit;cursor:pointer}.rail-station-line:hover,.rail-station-line:focus-visible{background:#edf4ee;border-color:#d5e1d6}.rail-station-code{font-size:9px;font-weight:750;color:#fff;padding:4px 6px;border-radius:5px;flex:none;min-width:55px;text-align:center}.rail-station-destination{min-width:0;font-size:11px;line-height:1.4}.rail-station-destination small{display:block;color:#6b7c72;font-size:10px;margin-top:3px}
+@media(max-width:640px){.rail-station-card{top:auto;bottom:12px;right:12px;max-height:48%;width:calc(100% - 24px);padding:14px}}
+body:is([data-map-presentation="geography"],[data-map-presentation="railway"]) .city-dot,body:is([data-map-presentation="geography"],[data-map-presentation="railway"]) .local-capital-dot{fill:#fff;stroke:#18251e;stroke-width:1.35;vector-effect:non-scaling-stroke}
+body[data-metro-stations="true"] .city-dot,body[data-metro-stations="true"] .local-capital-dot{opacity:0}
+.is-muted-by-hover{opacity:.2;transition:opacity 170ms ease}
+.train-line-row{transition:background 150ms ease,box-shadow 150ms ease}
+.train-line-row.is-metro-hover,.train-line-row:hover{background:#e2eee4;box-shadow:inset 3px 0 0 var(--route-color,#648972)}
+.train-line-badge rect{transition:stroke-width 170ms ease,filter 170ms ease}
+.train-line-badge:hover rect{stroke-width:2.5;filter:drop-shadow(0 2px 3px #203d3025)}
+.railway-key.metro-station-key i{width:7px;height:7px;display:inline-block;background:#fff;border:1.6px solid #18251e;border-radius:50%}
+.railway-key.metro-transfer-key i{width:17px;height:7px;display:inline-block;background:#fff;border:1.6px solid #18251e;border-radius:8px}
+@media(prefers-reduced-motion:reduce){.metro-service-path,.train-line-row,.train-line-badge rect,.is-muted-by-hover{transition:none!important}}
+
+/* Sièges de liste : badge compact avant les voix, commun aux résultats et aux survols. */
+.vote-row-seats{display:inline-flex;align-items:center;justify-content:center;flex:none;min-width:24px;padding:1px 6px;border-radius:5px;background:#7c879425;color:inherit;font-size:11px;font-weight:750;line-height:16px;font-variant-numeric:tabular-nums}
+.vote-row-seats[data-seat-status="pending"]{opacity:.55}
+.vote-seat-status{font-size:9px;line-height:1.5;color:#70816c;margin:0 0 9px}
+.vote-seat-status[data-seat-status="provisional"]::before{content:"";display:inline-block;width:5px;height:5px;margin-right:5px;border-radius:50%;background:#a78b59;vertical-align:1px}
+.vote-seat-status[data-seat-status="final"]::before{content:"";display:inline-block;width:5px;height:5px;margin-right:5px;border-radius:50%;background:#518363;vertical-align:1px}
+@media(max-width:640px){.vote-row-totals{gap:6px}.vote-row-seats{min-width:22px;padding:1px 5px;font-size:10px}}
+
+/* Sélection du pays : le mode Exandria ne possède encore que son contour. */
+header:has(.country-toggle[aria-expanded="true"]){z-index:12}
+.country-picker{position:relative;flex:none;line-height:1}
+.country-toggle{display:flex;align-items:center;gap:8px;padding:5px;border:1px solid transparent;border-radius:8px;background:transparent}
+.country-toggle:hover,.country-toggle[aria-expanded="true"]{background:#edf1ee;border-color:#d5ddd5}
+.country-toggle .country-chevron{width:12px;height:12px;transition:transform .15s}
+.country-toggle[aria-expanded="true"] .country-chevron{transform:rotate(180deg)}
+.country-menu{position:absolute;top:calc(100% + 10px);left:0;min-width:270px;padding:6px;border:1px solid #d5ddd5;border-radius:12px;background:#fbfcfa;box-shadow:0 12px 36px #21352e26;z-index:20}
+.country-menu[hidden]{display:none}
+.country-option{display:flex;align-items:center;gap:12px;width:100%;padding:11px 12px;border:0;border-radius:7px;background:transparent;text-align:left;font-size:12px;line-height:1.35}
+.country-option:hover,.country-option:focus-visible{background:#edf1ee}
+.country-option[aria-checked="true"]{background:#e5eee7;font-weight:650}
+.country-option img{display:block;width:60px;height:34px;object-fit:contain;outline:1px solid #21352e26;outline-offset:-1px}
+.country-option-check{margin-left:auto;color:#315b48;font-size:15px}
+.country-option[aria-checked="false"] .country-option-check{visibility:hidden}
+body[data-active-country="exandria"] #world-content>g:not(#territory-layer):not(#exandria-cities-layer):not(#exandria-regions-layer):not(#exandria-communes-layer):not(#equator-layer):not(#polar-ice-layer):not(#weather-layer),
+body[data-active-country="exandria"] #province-seats-overlay,
+body[data-active-country="exandria"] #map-layer-picker,
+body[data-active-country="exandria"] #toggle-simulator,
+body[data-active-country="exandria"] .election-panel,
+body[data-active-country="exandria"] .province-card:not(#exandria-region-card),
+body[data-active-country="exandria"] #communes-dialog,
+body[data-active-country="exandria"] #rail-station-card,
+body[data-active-country="exandria"] .election-tooltip,
+body[data-active-country="exandria"] #rail-coverage,
+body[data-active-country="exandria"] #railway-legend,
+body[data-active-country="exandria"] #map-scale,
+body[data-active-country="exandria"] #margin-legend,
+body[data-active-country="exandria"] .footer>.legend{display:none!important}
+body[data-active-country="exandria"] #viewport>.controls{visibility:visible}
+.exandria-region-label{font-family:Inter,ui-sans-serif,system-ui,sans-serif;font-weight:600;fill:#627568;stroke:#fff;paint-order:stroke;stroke-linejoin:round}
+.country-mode-note{padding:9px 12px;border:1px solid #d5ddd5;border-radius:7px;background:#fbfcfae8;font-size:11px;color:#53695b}
+.country-mode-note[hidden]{display:none}
+@media(max-width:640px){.country-toggle{gap:5px;padding:3px}.country-menu{min-width:250px}.country-option img{width:56px;height:32px}}
+
+body:not([data-active-country="exandria"]) #exandria-region-card{display:none!important}
+.exandria-region-shape{cursor:pointer}
+.exandria-region-shape:hover{fill:#dce9e1;fill-opacity:.35}
+.exandria-region-shape.is-selected{fill:#d3e5d8;fill-opacity:.65}
+.exandria-region-shape:focus-visible{outline:none;stroke:#315b48;stroke-width:1.8;vector-effect:non-scaling-stroke}
+
+body[data-city-names="hidden"] #cities-layer,body[data-city-names="hidden"] #exandria-cities-layer,body[data-city-names="hidden"] #canton-capitals-layer,body[data-city-names="hidden"] #world .city-label{display:none!important}
+header #map-city-label-picker{margin:0;width:max-content;flex:none}
+header #map-city-label-picker button{font-size:11px;padding:9px 13px;white-space:nowrap;min-width:132px}
+@media(max-width:1320px){.identity .subtitle{display:none}}
+@media(max-width:1200px){header #map-city-label-picker button{font-size:10px;padding:8px 10px;min-width:114px}}
+@media(min-width:641px) and (max-width:1100px){header{height:124px;flex-wrap:wrap;align-content:center;gap:8px 10px}.identity{margin-right:auto}.map-switches{order:3;flex:0 0 100%;justify-content:center}#viewport{top:124px}.election-panel{top:140px}}
+@media(max-width:640px){header #map-presentation-picker{width:auto;flex:1}header #map-city-label-picker{width:auto;padding:2px}header #map-city-label-picker button{padding:6px 8px;min-width:106px}}
+.exandria-rurality-legend{position:absolute;right:28px;bottom:74px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px 14px;padding:13px 15px;border:1px solid #d5ddd5;border-radius:8px;background:#fbfcfaf2;color:#435d4c;font-size:10px;box-shadow:0 3px 14px #21352e12;pointer-events:none}
+.exandria-rurality-legend[hidden]{display:none}
+.exandria-rurality-legend strong{grid-column:1/-1;font-size:10px;font-weight:650;margin-bottom:3px}
+.exandria-rurality-legend>span{display:flex;align-items:center;gap:7px}
+.exandria-rurality-legend i{width:13px;height:13px;flex:none;border:1px solid #78908055;border-radius:3px}
+body[data-active-country="exandria"][data-map-presentation="geography"] .exandria-region-shape:hover,body[data-active-country="exandria"][data-map-presentation="geography"] .exandria-region-shape.is-selected{fill:transparent;fill-opacity:1}
+@media(max-width:640px){.exandria-rurality-legend{right:12px;bottom:62px;padding:10px;gap:5px 9px;font-size:9px}.exandria-rurality-legend i{width:10px;height:10px}body:has(#exandria-region-card:not([hidden])) .exandria-rurality-legend{display:none}}
+#toggle-exandria-simulator[hidden],.exandria-election-panel[hidden],.exandria-vote-tooltip[hidden],#exandria-card-election-results[hidden]{display:none}
+body:not([data-active-country="exandria"]) #toggle-exandria-simulator,body:not([data-active-country="exandria"]) .exandria-election-panel,body:not([data-active-country="exandria"]) .exandria-vote-tooltip{display:none!important}
+.exandria-election-panel{position:fixed;top:104px;bottom:18px;right:18px;width:408px;overflow:auto;overscroll-behavior:contain;z-index:4;padding:20px;border:1px solid #d5dfd5;border-radius:14px;background:#fbfcfaf5;box-shadow:0 12px 40px #21352e1a;backdrop-filter:blur(16px);scrollbar-width:thin}
+body[data-active-country="exandria"][data-exandria-panel="open"] #viewport{right:440px}
+.ex-election-toolbar{display:flex;justify-content:space-between;align-items:center;font-size:9px;font-weight:650;letter-spacing:1.6px;color:#718174}
+.ex-election-toolbar button{width:28px;height:28px;border:0;border-radius:50%;background:#e8eee8;font-size:20px;letter-spacing:0}
+.exandria-election-panel h2{font:26px/1.1 Georgia,serif;margin:13px 0 7px}.ex-election-intro{font-size:11px;color:#718174;margin:0 0 20px}
+.exandria-election-panel h3{font-size:12px;margin:17px 0 12px}.exandria-election-panel summary{cursor:pointer;font-size:12px;font-weight:600;line-height:1.6}
+.ex-election-settings-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:15px 0}.ex-election-settings-grid label{display:grid;gap:6px;font-size:10px;color:#5a705e}
+.exandria-election-panel input[type="number"],.exandria-election-panel select{width:100%;min-width:0;padding:9px 10px;border:1px solid #d6dfd5;border-radius:6px;background:#fff;color:#21352e;font:inherit;font-size:12px;line-height:1.4;font-variant-numeric:tabular-nums}
+.ex-party-input-row{display:flex;align-items:center;gap:10px;padding:8px 0;border-bottom:1px solid #e6ebe4}.ex-party-input-row label{display:flex;align-items:center;gap:9px;min-width:0;flex:1;font-size:10px;line-height:1.35}.ex-party-input-row label span{min-width:0}.ex-party-input-row strong{display:block;font-size:11px;margin-bottom:2px}.ex-party-input-row input{width:70px!important;flex:none;text-align:right}.ex-party-swatch{display:inline-block;width:11px;height:11px;flex:none;border-radius:3px;border:1px solid #21352e15}
+.ex-election-poll-total{text-align:right;font-size:11px;margin:12px 0;color:#607660;font-variant-numeric:tabular-nums}.ex-election-poll-total[data-valid="false"]{color:#8e472f}
+.ex-election-advanced{padding:10px 0}.ex-election-advanced p,.ex-election-note{font-size:10px;line-height:1.6;color:#718174}.ex-election-checkbox{display:flex;align-items:center;gap:8px;font-size:11px;margin:15px 0}.ex-election-checkbox input{accent-color:#315b48}
+.ex-primary-button,.ex-secondary-button{display:block;width:100%;padding:11px;border:1px solid #cdd9ce;border-radius:7px;background:#edf3ec;font-size:11px;text-align:center;margin:10px 0}.ex-primary-button{background:#213e2f;color:white;border-color:#213e2f;font-weight:600}.ex-primary-button:disabled{opacity:.55;cursor:default}.ex-secondary-button[hidden]{display:none}.ex-election-error{font-size:11px;color:#a12323;line-height:1.5}.ex-election-error[hidden]{display:none}
+.ex-affinity-scroll{max-height:300px;overflow:auto;margin:9px 0;border:1px solid #e0e7dc;border-radius:6px}.ex-affinity-scroll table{border-collapse:collapse;font-size:9px;width:max-content;min-width:100%}.ex-affinity-scroll th,.ex-affinity-scroll td{padding:5px;border-bottom:1px solid #e0e7dc;text-align:left}.ex-affinity-scroll th{position:sticky;top:0;background:#f0f4ee;z-index:1}.ex-affinity-scroll th:first-child{min-width:115px;max-width:145px}.ex-affinity-scroll td input{width:58px!important;padding:5px!important}.ex-affinity-scroll td[data-affinity-pending="true"]{background:#fff6e3}.ex-affinity-pending-label{display:block;font-size:8px;color:#866326;margin-top:3px;white-space:nowrap}.ex-election-affinities{margin:12px 0}
+.ex-election-result-heading{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:18px}.ex-election-result-heading span{font-size:9px;padding:5px 8px;border-radius:12px;background:#e8f0e5;color:#45614b}
+.ex-night-controls{display:flex;gap:7px;align-items:center;margin-bottom:10px}.ex-night-controls[hidden]{display:none}.ex-night-controls button{border:1px solid #cedacd;border-radius:6px;background:#eef3eb;padding:7px 10px;font-size:10px}.ex-night-controls label{font-size:9px;display:flex;align-items:center;gap:6px}.ex-night-controls select{width:73px;padding:5px;font-size:10px}
+#exandria-counting-progress{width:100%;height:5px;accent-color:#52765b}.ex-national-bar{height:13px;width:100%;border-radius:4px;overflow:hidden;display:flex;background:#e3e9e1;margin:16px 0}.ex-national-bar span{height:100%;min-width:0}
+.ex-vote-row{display:grid;grid-template-columns:11px minmax(0,1fr) 56px 86px;align-items:center;gap:7px;padding:7px 0;border-bottom:1px solid #e4e9e1;font-size:10px;line-height:1.3}.ex-vote-row strong{text-align:right;font-variant-numeric:tabular-nums;font-weight:600}.ex-vote-row small{text-align:right;font-size:9px;font-variant-numeric:tabular-nums;color:#70806f}.ex-vote-name{min-width:0}.ex-vote-name b{font-size:10px}.ex-vote-name span{display:block;color:#6d7f6d;font-size:9px}
+.ex-region-details{margin:16px 0}.ex-region-result{display:flex;justify-content:space-between;gap:10px;width:100%;text-align:left;background:transparent;border:0;border-bottom:1px solid #e0e7dc;padding:9px 0;font-size:10px;line-height:1.5}.ex-region-result small{display:block;color:#7a8779;font-size:9px}.ex-region-result strong{white-space:nowrap;font-size:10px;font-variant-numeric:tabular-nums}
+#exandria-card-election-results{border-top:1px solid #d8e2d6;margin-top:16px;padding-top:12px}#exandria-card-election-results h3{font-size:10px;margin:0 0 5px}#exandria-card-election-results p{font-size:10px;color:#70816c;line-height:1.5}#exandria-card-election-results .ex-vote-row{grid-template-columns:10px 1fr 52px 74px;font-size:9px}#exandria-card-election-results .ex-vote-name span{display:none}
+.exandria-vote-tooltip p{font-size:9px;line-height:1.5;color:#70816c;margin:5px 0}.exandria-vote-tooltip .ex-vote-name span{display:none}.exandria-vote-tooltip .ex-vote-row{grid-template-columns:10px 1fr 48px 75px;font-size:9px}
+body[data-active-country="exandria"][data-exandria-results="true"] .exandria-region-shape:hover,body[data-active-country="exandria"][data-exandria-results="true"] .exandria-region-shape.is-selected{fill:transparent;fill-opacity:1}
+@media(min-width:641px) and (max-width:1100px){.exandria-election-panel{top:140px}}
+@media(max-width:800px){body[data-active-country="exandria"][data-exandria-panel="open"] #viewport{right:0}.exandria-election-panel{left:12px;right:12px;width:auto;bottom:12px}#toggle-exandria-simulator{padding:8px 11px;font-size:11px}}
+@media(max-width:640px){.exandria-election-panel{top:164px;padding:16px}#toggle-exandria-simulator{padding:7px 9px}.ex-vote-row{grid-template-columns:11px minmax(0,1fr) 50px 76px}}
+
+
+#exandria-layer-picker[hidden],body:not([data-active-country="exandria"]) #exandria-layer-picker{display:none!important}
+.exandria-district-shape{cursor:pointer}.exandria-district-shape:focus-visible{outline:none;stroke:#315b48;stroke-width:1.5;vector-effect:non-scaling-stroke}
+.exandria-district-label{font-family:Inter,ui-sans-serif,system-ui,sans-serif;font-weight:600;stroke:#fbfcfa;paint-order:stroke;stroke-linejoin:round}
+body[data-active-country="exandria"][data-exandria-level="districts"] .exandria-region-label,body[data-active-country="exandria"][data-exandria-level="districts"] [data-exandria-region-border]{display:none!important}
+@media(max-width:640px){header #exandria-layer-picker{width:100%;justify-content:center;order:-1}header #exandria-layer-picker button{flex:1;font-size:10px;padding:7px 10px}}
+.exandria-seat-overlay{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:2;overflow:hidden}
+.exandria-seat-glyph{transform-origin:0 0;transform:scale(var(--exandria-navigation-inverse,1))}
+.is-interacting #exandria-seat-overlay *{pointer-events:none!important}
+.exandria-seat-overlay [data-exandria-seat-district]{cursor:pointer}.exandria-seat-overlay [data-exandria-seat-district]:focus-visible{outline:2px solid #315b48;outline-offset:3px}
+body[data-exandria-seat-circles="visible"] .exandria-district-label{display:none!important}
+.ex-seat-summary[hidden]{display:none}.ex-seat-summary{border:1px solid #d5dfd1;border-radius:9px;padding:12px;margin:17px 0;background:#f2f6ee}.ex-seat-summary .ex-election-result-heading{margin-top:0}.ex-seat-summary h3{margin:0}.ex-seat-summary .ex-election-result-heading strong{font-size:13px;font-variant-numeric:tabular-nums}
+.ex-seat-table{width:100%;border-collapse:collapse;font-size:10px;font-variant-numeric:tabular-nums}.ex-seat-table caption{text-align:left;font-size:9px;color:#718174;margin:6px 0}.ex-seat-table th,.ex-seat-table td{padding:6px 3px;border-bottom:1px solid #dce5d8;text-align:right}.ex-seat-table th:first-child{text-align:left}.ex-seat-table tbody th{display:flex;align-items:center;gap:6px;font-weight:550}.ex-seat-table td:last-child{font-weight:750}.ex-bonus-summary{font-size:10px;line-height:1.55;color:#425f48;margin:12px 0 0}
+.ex-vote-row[data-has-seats="true"]{grid-template-columns:11px minmax(0,1fr) 56px 118px}.ex-vote-seats-and-voices{display:flex;justify-content:flex-end;align-items:center;gap:7px;min-width:0}.ex-vote-seats-and-voices small{min-width:67px}#exandria-card-election-results .ex-vote-row[data-has-seats="true"],.exandria-vote-tooltip .ex-vote-row[data-has-seats="true"]{grid-template-columns:10px minmax(0,1fr) 48px 99px}.exandria-vote-tooltip .ex-vote-seats-and-voices{gap:4px}.exandria-vote-tooltip .ex-vote-seats-and-voices small,#exandria-card-election-results .ex-vote-seats-and-voices small{min-width:58px}#exandria-card-election-results .vote-row-seats{min-width:20px;padding:1px 4px;font-size:10px}
+
+
+.graticule-line{fill:none;stroke:#778e82;stroke-opacity:.38;stroke-width:.65;stroke-dasharray:2 5}
+.graticule-prime{stroke:#5f796a;stroke-opacity:.65;stroke-width:.95;stroke-dasharray:6 5}
+.graticule-label{fill:#637c6c;stroke:#edf1ee;paint-order:stroke;stroke-linejoin:round;font-family:Inter,ui-sans-serif,system-ui,sans-serif;font-weight:500;pointer-events:none}
+.equator-line{fill:none;stroke:#4e9670;stroke-width:1.35}
+.equator-label{fill:#4a805f;stroke:#edf1ee;paint-order:stroke;stroke-linejoin:round;font-family:Inter,ui-sans-serif,system-ui,sans-serif;font-weight:600;letter-spacing:.4px}
+.tropic-line{fill:none;stroke:#be5b52;stroke-width:1.15;stroke-dasharray:8 5}
+.tropic-label{fill:#a5524b;stroke:#edf1ee;paint-order:stroke;stroke-linejoin:round;font-family:Inter,ui-sans-serif,system-ui,sans-serif;font-weight:600;letter-spacing:.4px}
+.polar-circle-line{fill:none;stroke:#6689a3;stroke-width:1.15;stroke-dasharray:4 5}
+.polar-circle-label{fill:#5c7e98;stroke:#edf1ee;paint-order:stroke;stroke-linejoin:round;font-family:Inter,ui-sans-serif,system-ui,sans-serif;font-weight:600;letter-spacing:.4px}
+/* Keep the shared calendar compact beside either country's simulation button. */
+@media(max-width:640px){header{padding-left:12px;padding-right:12px;gap:8px 6px}.calendar-clock{padding:6px 8px;gap:0}.calendar-icon,.calendar-kicker{display:none}.calendar-datetime{flex-direction:column;align-items:center;gap:1px;font-size:10px}.calendar-time{font-size:12px}.actions{gap:6px}}
+
+.polar-ice{stroke:none}.polar-ice-coast{fill:none;stroke:#91b3c5;stroke-width:1.15;stroke-linejoin:round}.polar-ice-label{fill:#7898ac;stroke:#f7fbfe;paint-order:stroke;font-family:Inter,ui-sans-serif,system-ui,sans-serif;font-weight:600;letter-spacing:1.2px}
+
+/* Railway controls and paths belong exclusively to the railway view. */
+body:not([data-map-presentation="railway"]) #railways-layer,body:not([data-map-presentation="railway"]) #rail-coverage,body:not([data-map-presentation="railway"]) #railway-legend,body:not([data-map-presentation="railway"]) #rail-station-card{display:none!important}
+#presentation-railway:disabled{opacity:.45;cursor:default}
+@media(max-width:400px){header #map-presentation-picker button{font-size:9px;padding:6px 7px}header #map-city-label-picker button{min-width:96px;font-size:9px}}
+
+/* Printed atlas: muted country inks, blue-green water and serif place names. */
+:root{--sea:#a7c4bf}
+#map{background:#a7c4bf}
+.atlas-country{fill:var(--atlas-country-fill,#c7cbb0)!important;stroke:#596051;stroke-width:.8;stroke-linejoin:round;stroke-linecap:round}
+.atlas-lake{fill:#a7c4bf!important;stroke:#5f7c74;stroke-width:.65}
+.polar-ice{fill:#e2e8de!important}
+.polar-ice-coast{stroke:#748d85;stroke-width:.7}
+.subdivision{stroke:#84846c;stroke-width:.6}
+.district{stroke:#89856e;stroke-width:.45;stroke-opacity:.72}
+.canton{stroke:#908b74;stroke-width:.4;stroke-opacity:.64}
+.subdivision:hover,.district:hover{fill:transparent;fill-opacity:1}
+.subdivision.is-selected,.district.is-selected{fill:transparent;stroke:#4c5a48}
+.province-label,.exandria-region-label{font-family:Georgia,"Times New Roman",serif;fill:#3f4636;stroke:#e6dfc9;stroke-opacity:.6;font-weight:500;letter-spacing:.6px}
+.city-label,.neighbor-city-label,#map #exandria-cities-layer text{font-family:Georgia,"Times New Roman",serif;font-style:italic;fill:#272e25;stroke:#eee6cc;stroke-opacity:.72;paint-order:stroke;stroke-linejoin:round}
+.city-label.capital,#map [data-capital="true"] .neighbor-city-label{font-style:normal;font-weight:700}
+.city-dot,.local-capital-dot,#map #neighbor-cities-layer circle:not(.atlas-capital-ring),#map #exandria-cities-layer circle{fill:#2c3329;stroke:#ece5cd;stroke-width:.65;vector-effect:non-scaling-stroke}
+.atlas-capital-ring{fill:none;stroke:#2c3329;stroke-width:.85}
+.atlas-country-label{font-family:Arial,Helvetica,sans-serif;font-weight:650;fill:#2d3025;stroke:#e6ddbd;stroke-opacity:.23;stroke-width:1.5;stroke-linejoin:round;paint-order:stroke}
+.atlas-water-label{font-family:Arial,Helvetica,sans-serif;font-weight:400;fill:#2e6570;letter-spacing:5px;font-size:17px}
+.atlas-source-city-layer{opacity:0}
+.atlas-city-dot{fill:#29342b;stroke:#eee8d2;stroke-width:.65}
+.atlas-city-capital-ring{fill:none;stroke:#29342b;stroke-width:.8}
+.atlas-city-label{font-family:Georgia,"Times New Roman",serif;font-size:11px;font-style:italic;font-weight:400;fill:#283127;stroke:#eee8d2;stroke-opacity:.8;stroke-width:1.6;paint-order:stroke;stroke-linejoin:round}
+.atlas-city-label.is-capital{font-style:normal;font-weight:600}
+#atlas-country-hover{stroke:none;pointer-events:none}
+.graticule-line{stroke:#5d7870;stroke-width:.55;stroke-opacity:.28;stroke-dasharray:none}
+.graticule-prime{stroke-width:.75;stroke-opacity:.4;stroke-dasharray:none}
+.graticule-label,.equator-label,.tropic-label,.polar-circle-label,.polar-ice-label{font-family:Georgia,"Times New Roman",serif;font-weight:400;stroke:#dbe0c9;stroke-opacity:.8;fill:#4b6c61;letter-spacing:.4px}
+.equator-line{stroke:#5b7f68;stroke-width:.9}
+.tropic-line{stroke:#8c8663;stroke-width:.75;stroke-dasharray:6 6}
+.polar-circle-line{stroke:#6f8781;stroke-width:.75}
+.footer .legend,.footer .help,.map-scale{background:#ece8d7e8;color:#465548}
+.controls{background:#f3efdf;border-color:#aaa991;box-shadow:0 2px 8px #38453410}
+.controls button+button{border-color:#cfceb8}.controls button:hover{background:#e2e1cd}
+.atlas-country[data-atlas-tone="0"]{--atlas-country-fill:#c7cbb0}
+.atlas-country[data-atlas-tone="1"]{--atlas-country-fill:#dec587}
+.atlas-country[data-atlas-tone="2"]{--atlas-country-fill:#b6a0ad}
+.atlas-country[data-atlas-tone="3"]{--atlas-country-fill:#b4c6ad}
+.atlas-country[data-atlas-tone="4"]{--atlas-country-fill:#e9dba3}
+.atlas-country[data-atlas-tone="5"]{--atlas-country-fill:#c68f86}
+.atlas-country[data-atlas-tone="6"]{--atlas-country-fill:#bab1ca}
+.atlas-country[data-atlas-tone="7"]{--atlas-country-fill:#9fb7a5}
+.atlas-country[data-atlas-tone="8"]{--atlas-country-fill:#c1bba4}
+.atlas-country[data-atlas-tone="9"]{--atlas-country-fill:#d6b3a5}
+.atlas-country[data-atlas-tone="10"]{--atlas-country-fill:#e2cd9b}
+.atlas-country[data-atlas-tone="11"]{--atlas-country-fill:#a8bdb8}
+
+/* Country overview also applies to the repeated SVG scene and exports. */
+.country-overview-hidden{display:none!important}
+
+/* A separate global weather view; native map detail and elections stay available in their modes. */
+.weather-panel{position:absolute;left:24px;bottom:24px;width:328px;z-index:5;padding:19px 20px 16px;border:1px solid #ffffff85;border-radius:16px;background:#f8fbf3ed;box-shadow:0 12px 40px #18394a24;backdrop-filter:blur(16px);cursor:default;color:#243f49}
+.weather-panel[hidden]{display:none}
+.weather-heading{display:flex;align-items:center;justify-content:space-between;gap:12px}.weather-heading>div{display:grid;gap:3px}.weather-eyebrow{font-size:8px;letter-spacing:2.6px;color:#74858b}.weather-heading strong{font-family:Georgia,"Times New Roman",serif;font-size:21px;font-weight:400}.weather-status{display:flex;align-items:center;gap:5px;font-size:9px;white-space:nowrap;color:#446a5a}.weather-status:before{content:"";width:5px;height:5px;background:#5e9d76;border-radius:50%}.weather-time{display:block;font-size:10px;color:#70818a;margin:5px 0 19px}
+.weather-temperature-key,.weather-scale-labels{display:flex;justify-content:space-between;gap:8px;font-size:9px;color:#637680}.weather-temperature-key{margin-bottom:7px}.weather-color-scale{height:9px;border-radius:5px;background:linear-gradient(90deg,#5c4d97 0%,#5691c2 26.316%,#9dcfd6 52.632%,#d6e0b1 68.421%,#efb56f 84.211%,#c2515b 100%)}.weather-scale-labels{margin-top:5px;font-size:8px}
+.weather-location{font-size:9px;color:#687d85;border-top:1px solid #d6e1de;margin-top:16px;padding-top:13px;white-space:nowrap}.weather-readings{display:grid;grid-template-columns:65px 1fr 72px;gap:8px;margin:9px 0 14px}.weather-readings>div{display:grid;gap:5px}.weather-readings span{font-size:8px;color:#7a8a8e}.weather-readings strong{font-size:11px;font-weight:500;white-space:nowrap}.weather-readings>div:first-child strong{font-family:Georgia,"Times New Roman",serif;font-size:27px;line-height:1}.weather-flow-toggle{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;border:1px solid #bed0d0;border-radius:7px;background:#e6eeea;padding:7px 10px;font-size:10px}.weather-flow-toggle[aria-pressed="true"]{background:#2d535e;border-color:#2d535e;color:#f5fbf7}.weather-flow-toggle svg{width:17px;height:17px}
+body[data-map-presentation="weather"] #viewport{right:0!important}
+body[data-map-presentation="weather"] :is(#map-layer-picker,#exandria-layer-picker,.election-panel,.exandria-election-panel,.province-card,.exandria-region-card,#toggle-simulator,#toggle-exandria-simulator,#province-seats-overlay,#exandria-seat-overlay,.election-tooltip,.exandria-vote-tooltip,.exandria-rurality-legend,.footer,.map-scale){display:none!important}
+body[data-map-presentation="weather"] #viewport>.controls{right:24px!important;visibility:visible!important}
+body[data-map-presentation="weather"] :is(#subdivisions-layer,#districts-layer,#cantons-layer,#communal-party-layer,#communal-rurality-layer,#communes-global-layer,#exandria-regions-layer,#exandria-communes-layer,#railways-layer){display:none!important}
+body[data-map-presentation="weather"] .atlas-country-label{fill:#fff;stroke:#284457;stroke-opacity:.65;stroke-width:2;paint-order:stroke}
+body[data-map-presentation="weather"] .atlas-city-label{fill:#203b4b;stroke:#f3f5e7;stroke-opacity:.9;stroke-width:2}
+body[data-map-presentation="weather"] #atlas-country-hover{display:none!important}
+@media(max-width:640px){.weather-panel{left:14px;bottom:14px;width:min(310px,calc(100% - 28px));padding:15px 16px 13px}.weather-time{margin-bottom:13px}.weather-location{margin-top:12px;padding-top:10px}.weather-readings{margin-bottom:10px}body[data-map-presentation="weather"] #viewport>.controls{right:14px!important}}
+
+#weather-temperature-raster{image-rendering:auto}
+
+/* Weather v2 layers and lightweight Canvas flow rendering. */
+.weather-wind-canvas{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:1;contain:strict}.weather-wind-canvas[hidden]{display:none!important}.is-zooming .weather-wind-canvas,.is-interacting .weather-wind-canvas{opacity:0}
+.weather-panel{width:350px;padding:17px 18px 15px}.weather-heading{gap:7px}.weather-heading strong{font-size:20px}.weather-collapse{border:0;background:transparent;font-size:22px;color:#57717b;padding:0 2px;line-height:1}.weather-panel.is-compact #weather-body{display:none}.weather-panel.is-compact .weather-time{margin-bottom:0}.weather-panel.is-compact .weather-collapse{transform:rotate(180deg)}
+.weather-time{margin-bottom:12px}.weather-layers,.weather-forecast,.weather-options{display:flex;gap:3px}.weather-layers{padding:3px;background:#e6eeea;border-radius:7px}.weather-layers button,.weather-forecast button,.weather-options button{flex:1;min-width:0;border:0;border-radius:5px;font-size:9px;white-space:nowrap;padding:7px 4px;background:transparent;color:#667d83}.weather-layers button[aria-pressed="true"]{background:#fff;box-shadow:0 1px 5px #25475212;color:#294e5b}.weather-forecast{margin:7px 0 13px}.weather-forecast button{padding:5px 4px;border:1px solid #d0ddda}.weather-forecast button[aria-pressed="true"]{background:#345965;color:#fff;border-color:#345965}
+.weather-location{margin-top:11px;padding-top:10px;font-size:8.5px}.weather-readings{grid-template-columns:66px 1fr 91px;row-gap:12px;margin:9px 0 13px}.weather-readings>div:nth-child(6) span{font-size:7.5px}.weather-regime{font-size:9px;color:#936549;line-height:1.4;margin-top:3px}.weather-regime:empty{display:none}.weather-options{margin:0 0 7px}.weather-options button{padding:6px 4px;border:1px solid #d0ddda}.weather-options button[aria-pressed="true"]{background:#e2ece7;color:#335d59}.weather-snow-key{font-size:8px;color:#647d87;margin-top:6px}.weather-snow-key[hidden]{display:none}.weather-snow-key i{display:inline-block;width:11px;height:7px;background:#b9daf4;border:1px solid #8bb5da;margin-right:4px}
+.weather-pressure-label,.weather-pressure-value{font-family:Arial,Helvetica,sans-serif;font-weight:700;stroke:#f6faf3;stroke-opacity:.9;paint-order:stroke;pointer-events:none}.weather-pressure-value{font-weight:500;fill:#3a5368}#weather-cloud-raster{image-rendering:auto}
+body[data-map-presentation="weather"] #viewport>.controls{z-index:3}
+@media(max-width:640px){.weather-panel{width:min(326px,calc(100% - 28px));padding:14px}.weather-heading strong{font-size:19px}.weather-layers button{font-size:8.5px;padding:7px 3px}.weather-readings{grid-template-columns:62px 1fr 87px;row-gap:9px}.weather-forecast{margin-bottom:11px}.weather-time{margin-bottom:9px}}
+
+.weather-scale-labels{display:block;position:relative;height:12px}.weather-scale-labels span{position:absolute;top:0;white-space:nowrap}
+
+.weather-panel{max-height:calc(100% - 48px);overflow:auto;scrollbar-width:thin;touch-action:pan-y}@media(max-width:640px){.weather-panel{max-height:calc(100% - 28px)}}

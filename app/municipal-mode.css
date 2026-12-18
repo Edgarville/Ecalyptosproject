@@ -1,0 +1,49 @@
+.election-type-picker{display:flex;padding:4px;gap:4px;margin:0 0 24px;border:1px solid #d6e0d6;border-radius:12px;background:#e8efe7a0}
+.election-type-picker button{flex:1;padding:10px 8px;border:0;border-radius:9px;background:transparent;color:#667e6b;font-size:12px;font-weight:650}
+.election-type-picker button[aria-pressed="true"]{background:#fff;color:#213b32;box-shadow:0 2px 6px #163a2410}
+#municipal-panel[hidden]{display:none}
+#municipal-panel .election-heading{align-items:flex-start;flex-wrap:wrap}
+#municipal-panel h2{font-size:27px}
+.municipal-summary{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:20px 0}
+.municipal-summary>div{padding:16px 13px;border:1px solid #d8e3d6;border-radius:14px;background:#ffffff75}
+.municipal-summary strong{display:block;font:27px/1.1 Georgia,serif;font-variant-numeric:tabular-nums;color:#254c37}
+.municipal-summary span{display:block;margin-top:8px;font-size:10px;color:#6b816e}
+.municipal-guidance,.municipal-rules p,.municipal-empty-state p{font-size:12px;line-height:1.65;color:#667c6a}
+.municipal-search-label{display:block;margin:23px 0 8px;font-size:11px;font-weight:650;color:#385c44}
+.municipal-search{width:100%;padding:12px 13px;border:1px solid #cfddcd;border-radius:10px;background:#fff;color:#213b32;font-family:inherit;font-size:12px}
+.municipal-search-results{max-height:300px;overflow:auto;margin-top:8px;border:1px solid #d5e0d3;border-radius:10px;background:#fff}
+.municipal-search-results[hidden]{display:none}
+.municipal-search-results button{display:flex;justify-content:space-between;align-items:center;gap:12px;width:100%;padding:11px 12px;border:0;border-bottom:1px solid #edf1eb;background:transparent;text-align:left;font-size:12px}
+.municipal-search-results button:hover,.municipal-search-results button:focus-visible{background:#edf4e9}
+.municipal-search-results small{flex:none;color:#71816f;font-size:10px;font-variant-numeric:tabular-nums}
+.municipal-search-results p{padding:0 12px;font-size:12px;color:#6b816e}
+.municipal-empty-state{margin:22px 0;padding:17px;border:1px solid #d5e0d1;border-radius:13px;background:#ffffff65}
+.municipal-empty-state strong{font-size:12px;color:#37573e}
+.municipal-empty-state p{margin:7px 0 0;font-size:11px}
+.municipal-rules{margin:20px 0;font-size:12px;line-height:1.6}
+.municipal-rules summary{cursor:pointer;font-weight:650;color:#37573e}
+.municipal-rules p{font-size:11px}
+.municipal-export{width:100%;margin:0 0 24px;padding:11px;border:1px solid #d0ddcd;border-radius:10px;background:#ffffff80;font-size:11px}
+.municipal-contest-meta{font-size:11px;color:#70806f;line-height:1.6;margin:7px 0 12px}
+body[data-election-type="municipal"]:is([data-page-country="edgarville"],[data-active-country="edgarville"]){--tv-reserve:0px!important}
+body[data-election-type="municipal"] :is(#simulation-settings,#sidebar-results,#show-simulation-settings,#show-live-results,#tv-results,#province-seats-overlay,#margin-legend){display:none!important}
+body[data-election-type="municipal"] .election-tooltip{max-height:calc(100dvh - 24px);overflow-y:auto}
+body[data-election-type="municipal"] .election-tooltip .vote-row-label>span{white-space:normal}
+body[data-election-type="municipal"] #card-election-results .vote-row-label>span{white-space:normal}
+.municipal-vote-settings{margin:22px 0;border-top:1px solid #d6e0d1;border-bottom:1px solid #d6e0d1;padding:13px 0}
+.municipal-vote-settings>summary{cursor:pointer;font-size:13px;font-weight:650}
+#municipal-vote-form h3{margin:20px 0 15px;font-size:17px}
+.municipal-score-row{display:grid;grid-template-columns:1fr 78px;align-items:center;gap:12px;margin:9px 0}
+.municipal-score-row label{display:flex;align-items:center;gap:8px;font-size:12px;line-height:1.4}
+.municipal-score-row input,.municipal-options-grid input{width:100%;padding:8px;border:1px solid #d0dccb;border-radius:8px;background:#ffffffa0;color:#213b32;font:12px system-ui;font-variant-numeric:tabular-nums}
+.municipal-score-total{display:flex;align-items:center;gap:10px;font-size:12px;margin:16px 0}
+.municipal-score-total button{margin-left:auto;border:0;background:transparent;text-decoration:underline;font-size:11px}
+.municipal-options-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:15px 0}
+.municipal-options-grid label{font-size:10px;display:grid;gap:6px}
+.municipal-affinity-editor{margin:12px 0}
+.municipal-affinity-editor summary{cursor:pointer;font-size:11px;margin-bottom:10px}
+#municipal-panel .simulate-button{width:100%;margin-bottom:15px;justify-content:center}
+.municipal-vote-results{padding:10px 0 15px}
+.municipal-vote-results h3{font-size:21px!important}
+#municipal-national-votes{margin:18px 0}
+.municipal-export[hidden],#municipal-vote-results[hidden],#municipal-empty-state[hidden]{display:none}

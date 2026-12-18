@@ -1,0 +1,206 @@
+{
+  "categories": [
+    {
+      "id": "edgarville_centre",
+      "label": "Edgarville centre"
+    },
+    {
+      "id": "edgarville_petite_couronne",
+      "label": "Edgarville petite couronne"
+    },
+    {
+      "id": "edgarville_grande_couronne",
+      "label": "Edgarville grande couronne"
+    },
+    {
+      "id": "urbain",
+      "label": "urbain"
+    },
+    {
+      "id": "periurbain",
+      "label": "périurbain"
+    },
+    {
+      "id": "zone_mixte",
+      "label": "zone mixte"
+    },
+    {
+      "id": "espace_rural",
+      "label": "espace rural"
+    },
+    {
+      "id": "tres_rural",
+      "label": "très rural"
+    },
+    {
+      "id": "extremement_rural",
+      "label": "extrêmement rural"
+    }
+  ],
+  "affinities": {
+    "cdu": {
+      "edgarville_centre": 3.2,
+      "edgarville_petite_couronne": 2.7,
+      "edgarville_grande_couronne": 2,
+      "urbain": 1.3,
+      "periurbain": 1,
+      "zone_mixte": 1.25,
+      "espace_rural": 1.4,
+      "tres_rural": 1.8,
+      "extremement_rural": 2.6
+    },
+    "pciv": {
+      "edgarville_centre": 0.8,
+      "edgarville_petite_couronne": 1.1,
+      "edgarville_grande_couronne": 1.3,
+      "urbain": 3,
+      "periurbain": 2,
+      "zone_mixte": 1.3,
+      "espace_rural": 1,
+      "tres_rural": 0.9,
+      "extremement_rural": 0.6
+    },
+    "lnr": {
+      "edgarville_centre": 1.4,
+      "edgarville_petite_couronne": 0.8,
+      "edgarville_grande_couronne": 0.65,
+      "urbain": 0.2,
+      "periurbain": 0.55,
+      "zone_mixte": 1.1,
+      "espace_rural": 1.8,
+      "tres_rural": 2.8,
+      "extremement_rural": 4
+    },
+    "harmonie": {
+      "edgarville_centre": 0.5,
+      "edgarville_petite_couronne": 0.6,
+      "edgarville_grande_couronne": 0.9,
+      "urbain": 4.6,
+      "periurbain": 1.55,
+      "zone_mixte": 1,
+      "espace_rural": 0.55,
+      "tres_rural": 0.25,
+      "extremement_rural": 0.12
+    },
+    "psd": {
+      "edgarville_centre": 0.2,
+      "edgarville_petite_couronne": 0.8,
+      "edgarville_grande_couronne": 1,
+      "urbain": 1.5,
+      "periurbain": 1.25,
+      "zone_mixte": 1.05,
+      "espace_rural": 0.8,
+      "tres_rural": 0.65,
+      "extremement_rural": 0.5
+    },
+    "pcn": {
+      "edgarville_centre": 0.4,
+      "edgarville_petite_couronne": 0.6,
+      "edgarville_grande_couronne": 0.9,
+      "urbain": 0.6,
+      "periurbain": 0.95,
+      "zone_mixte": 1.4,
+      "espace_rural": 1.8,
+      "tres_rural": 2.3,
+      "extremement_rural": 2.6
+    },
+    "dci": {
+      "edgarville_centre": 2,
+      "edgarville_petite_couronne": 1.5,
+      "edgarville_grande_couronne": 1.3,
+      "urbain": 3.2,
+      "periurbain": 2,
+      "zone_mixte": 1,
+      "espace_rural": 1.1,
+      "tres_rural": 1.2,
+      "extremement_rural": 1.5
+    },
+    "uihr": {
+      "edgarville_centre": 3,
+      "edgarville_petite_couronne": 2,
+      "edgarville_grande_couronne": 1.6,
+      "urbain": 0.6,
+      "periurbain": 3.2,
+      "zone_mixte": 2,
+      "espace_rural": 1,
+      "tres_rural": 0.8,
+      "extremement_rural": 0.4
+    },
+    "fnp": {
+      "edgarville_centre": 1,
+      "edgarville_petite_couronne": 0.8,
+      "edgarville_grande_couronne": 0.6,
+      "urbain": 0.4,
+      "periurbain": 0.8,
+      "zone_mixte": 0.8,
+      "espace_rural": 3.1,
+      "tres_rural": 4,
+      "extremement_rural": 4.6
+    },
+    "ensemble": {
+      "edgarville_centre": 1,
+      "edgarville_petite_couronne": 1.4,
+      "edgarville_grande_couronne": 2,
+      "urbain": 4,
+      "periurbain": 1.5,
+      "zone_mixte": 0.8,
+      "espace_rural": 0.5,
+      "tres_rural": 0.4,
+      "extremement_rural": 0.2
+    },
+    "ap": {
+      "edgarville_centre": 0.2,
+      "edgarville_petite_couronne": 0.3,
+      "edgarville_grande_couronne": 0.4,
+      "urbain": 0.4,
+      "periurbain": 0.7,
+      "zone_mixte": 0.9,
+      "espace_rural": 1.8,
+      "tres_rural": 3,
+      "extremement_rural": 6
+    }
+  },
+  "aliases": {
+    "HE": "harmonie",
+    "PSDE": "psd",
+    "CDU": "cdu",
+    "PCiv": "pciv",
+    "LNR": "lnr",
+    "PCN": "pcn",
+    "DCI": "dci",
+    "UIHR": "uihr",
+    "FNP": "fnp",
+    "AP": "ap",
+    "ENS": "ensemble"
+  },
+  "affinity_revision": 2,
+  "neutral_parties": [],
+  "neutral_parties_note": "Les coefficients des onze partis proviennent du tableau fourni et sont modifiables.",
+  "elementary_scale": "communes",
+  "canton_category_basis": "Les profils cantonaux décrivent le découpage ; seules les catégories municipales et métropolitaines pondèrent la répartition locale des voix.",
+  "vatican_category_id": "edgarville_grande_couronne",
+  "vatican_category_basis": "Enclave adjacente à la circonscription 89 : Edgarville grande couronne.",
+  "variations": {
+    "regional_amplitudes": [
+      0.2,
+      0.16,
+      0.09
+    ],
+    "cycles": [
+      1.5,
+      1.25,
+      1.1
+    ],
+    "local_min": 0.94,
+    "local_max": 1.06
+  },
+  "ipf": {
+    "max_iterations": 10000,
+    "absolute_tolerance": 1e-07,
+    "relative_tolerance": 1e-11
+  },
+  "rounding": "minimum_cost_flow",
+  "ties": "Objectifs : ordre stable des partis et identifiants des territoires. Arrondi matriciel : parcours stable des territoires puis des partis.",
+  "affinity_normalization": "Division de chaque série par son maximum, arrondie à 14 chiffres significatifs ; le facteur de colonne est absorbé par l’ajustement.",
+  "vatican_reference_district_id": "circonscription-089"
+}

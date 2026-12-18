@@ -544,6 +544,105 @@ de la commune et, le cas échéant, son agglomération de rattachement.
 - communes/*.geojson et *.js : polygones, populations et ruralité cohérents.
 - communes/rendu/*.js : contours et plages colorées pour la carte.
 
+## Élections municipales : paysage politique permanent
+
+Dans Edgarville, le sélecteur **Législatives / Municipales** du panneau de
+simulation ouvre le paysage municipal. Il couvre les **61 536 communes**
+détaillées et les **7 villes métropolitaines**, soit **61 543 scrutins locaux**.
+Le Vatican reste hors du découpage communal. Avant simulation, chaque candidature
+affiche **0 voix**, **0,00 %** et une barre vide. Le formulaire municipal permet
+ensuite de saisir les scores nationaux, de simuler les voix et de les consulter
+au survol, dans les fiches et sur la carte colorée. La recherche par nom permet
+également de rejoindre une commune. Les éléments du Parlement et les résultats
+législatifs sont masqués dans ce mode. Aucun mandat municipal n'est encore attribué.
+
+Les candidatures sont enregistrées dans `app/municipal-landscape-data.js`.
+Elles sont identiques entre les simulations, après rechargement, sur un autre
+navigateur et indépendamment des sondages ou des graines législatives. Les
+modifications de la liste des partis législatifs ne les modifient pas.
+
+| Population | Alliance de la Croix | Plateforme Civique | PCN, ENS et HE, chacun | FNP hors catégories rurales | FNP dans les catégories rurales |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Moins de 10 000 | 20 % | 20 % | 5 % | 5 % | 35 % |
+| De 10 000 à 100 000 inclus | 70 % | 70 % | 20 % | 20 % | 70 % |
+| Plus de 100 000 | 100 % | 100 % | 70 % | 70 % | 70 % |
+
+Les tirages des partis sont indépendants. **Alliance de la Croix**, en
+`#002550`, réunit LNR, CDU et AP ; ces trois partis n'ont donc pas de liste
+séparée. Les catégories rurales sont **espace rural**, **très rural** et
+**extrêmement rural**. Les autres partis nationaux ne sont pas ajoutés.
+
+Pour **0, 1, 2, 3, 4 ou 5 listes divers**, les poids respectifs sont
+**15, 15, 25, 43, 8 et 2**, normalisés sur **108**, conformément au choix
+de l'utilisateur. Chaque liste divers reçoit une étiquette **DVD**, **DVG**
+ou **DVC** équiprobable et un numéro distinct dans la commune. Ces probabilités
+décrivent le tirage initial. Chaque commune dispose ensuite d'**au moins deux
+candidatures** : une ou deux listes divers sont ajoutées si nécessaire, sans
+retirer ni modifier une liste déjà présente. Ce complément est déterministe et
+reste fixe entre les simulations. Le paysage corrigé compte **238 484 candidatures**,
+sans commune à zéro ou une seule candidature. **7 030 communes** ont été complétées
+par **9 149 listes divers** ; toutes les autres sont inchangées.
+
+Les indications de scrutin préparent la suite : jusqu'à **1 999 habitants**,
+un bourgmestre sans conseil ; de **2 000 à 9 999**, un bourgmestre et un conseil
+désigné de `ceil(population / 909)` membres ; de **10 000 à 100 000**, scrutin
+de listes à d'Hondt avec prime de 50 % et sans seuil. Aucune attribution de
+mandat, taille de conseil proportionnel non précisée ou règle au-delà de
+100 000 habitants n'est inventée à ce stade.
+
+Le générateur `node scripts/build-municipal-landscape.cjs` utilise une graine
+permanente et des tirages propres à chaque identifiant communal. Il ne faut
+le relancer que lors d'une révision volontaire du paysage ou de ses données
+de référence. `node scripts/test-municipal-landscape.cjs` vérifie la couverture,
+les populations, les seuils, les probabilités et la stabilité des candidatures.
+Ces nouveaux fichiers sont pris en charge par la préparation GitHub/Netlify
+existante, qui inclut tous les fichiers du dossier `app`.
+
+### Affectation des voix municipales
+
+Le formulaire comporte **neuf scores nationaux** : Alliance de la Croix,
+Plateforme Civique, PCN, FNP, ENS, HE, DVD, DVG et DVC. Comme aux législatives,
+le sondage est normalisé puis tiré avec la même loi de Dirichlet, la même
+précision D et la même graine ; la participation est tirée entre 85 et 97 %.
+Les options avancées donnent accès aux **15 provinces participantes** et aux
+**neuf catégories locales**, dont Edgarville centre, petite couronne et grande
+couronne. Les paramètres et résultats municipaux sont distincts des législatifs.
+
+Les partis communs reprennent leurs coefficients législatifs. Ceux de l'Alliance
+sont la moyenne des coefficients LNR/CDU/AP pondérée par leurs scores législatifs
+de référence, affichés dans les options. Les trois nuances divers démarrent à 1.
+Tous ces coefficients sont modifiables ; un bouton permet de reprendre les
+réglages législatifs actuels, sans modifier ceux-ci.
+
+La chaîne reste **national → provinces → communes**, avec les mêmes variations
+géographiques régionales et locales. Les voix nationales sont des objectifs
+entiers exacts, et les volumes communaux suivent la population et la participation.
+La première répartition tient compte des combinaisons de candidatures présentes
+dans chaque province : les enveloppes provinciales sont donc réalisables avec
+ces candidatures, puis les coefficients locaux répartissent leurs voix entre
+les communes. L'ajustement biproportionnel et l'arrondi à coût minimum conservent
+simultanément les marges, en interdisant les voix à une nuance absente.
+
+Chaque commune ayant au moins deux candidatures, le tirage de participation porte
+sur les **2 245 076 016 inscrits des communes et villes métropolitaines**. Un scénario
+mathématiquement incompatible avec les candidatures est signalé, sans remplacer
+le dernier résultat valide ni créer de nouvelles listes.
+
+Dans une commune ayant plusieurs listes d'une même nuance divers, le total de
+cette nuance est partagé entre ces listes, avec une petite variation locale
+reproductible. La carte communale affiche la couleur de la **liste individuelle
+arrivée en tête** ; elle ne confond pas le cumul de deux DVD avec une liste unique.
+Les vues provinciales, cantonales et par circonscription additionnent les voix
+par nuance ; les sections communales suivent le même arrondi que les législatives.
+
+Le calcul avance par lots coopératifs pour permettre la navigation et son
+annulation. Les exports JSON et CSV contiennent les résultats de chaque liste.
+Les paramètres appliqués et le brouillon de saisie sont sauvegardés séparément
+par le passage entre les deux pages du projet. Les tests
+`node scripts/test-municipal-votes.cjs` contrôlent notamment les totaux dépassant
+deux milliards de voix, les candidatures absentes, les contraintes impossibles,
+la répétabilité et l'effet des deux tableaux de coefficients.
+
 ## Voix et résultats des communes
 
 Le modèle applique cette chaîne, dans cet ordre :

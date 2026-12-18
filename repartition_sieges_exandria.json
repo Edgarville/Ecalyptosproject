@@ -1,0 +1,22 @@
+{
+  "version": 2,
+  "district_count": 173,
+  "default_district_seats": 3,
+  "special_districts": {
+    "exandria-district-173": 5
+  },
+  "district_method": "absolute_majority_else_dhondt",
+  "district_seats": 521,
+  "national_seats": 50,
+  "national_method": "dhondt",
+  "majority_bonus": 150,
+  "bonus_method": "national_plurality",
+  "assembly_size": 721,
+  "majority": 361,
+  "threshold_percent": 0,
+  "ties": "district_quotient_then_national_votes_then_party_order",
+  "national_ballot": "same_national_votes",
+  "district_majority_threshold_percent": 50,
+  "district_majority_threshold_strict": true,
+  "district_majority_all_seats": true
+}

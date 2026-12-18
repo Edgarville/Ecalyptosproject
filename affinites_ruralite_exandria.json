@@ -1,0 +1,121 @@
+{
+  "version": 1,
+  "country_id": "exandria",
+  "revision": 1,
+  "status": "partial",
+  "party_order": [
+    "fp",
+    "as",
+    "sdv",
+    "aace",
+    "ni",
+    "ude",
+    "lp",
+    "mpe",
+    "prs"
+  ],
+  "provided_cell_count": 45,
+  "derived_cell_count": 0,
+  "pending_cell_count": 9,
+  "missing_value": null,
+  "missing_default": 1,
+  "mixed_zone_rule": "awaiting_user_values",
+  "categories": [
+    {
+      "id": "urbain",
+      "label": "Urbain",
+      "coefficients": {
+        "fp": 0.5,
+        "as": 0.3,
+        "sdv": 2.1,
+        "aace": 2,
+        "ni": 1.5,
+        "ude": 2,
+        "lp": 1.4,
+        "mpe": 0.3,
+        "prs": 1.2
+      },
+      "source": "user_table"
+    },
+    {
+      "id": "periurbain",
+      "label": "Périurbain",
+      "coefficients": {
+        "fp": 1,
+        "as": 0.8,
+        "sdv": 1.4,
+        "aace": 1,
+        "ni": 1,
+        "ude": 1.4,
+        "lp": 1.6,
+        "mpe": 0.5,
+        "prs": 1.5
+      },
+      "source": "user_table"
+    },
+    {
+      "id": "zone_mixte",
+      "label": "Mixte",
+      "coefficients": {
+        "fp": null,
+        "as": null,
+        "sdv": null,
+        "aace": null,
+        "ni": null,
+        "ude": null,
+        "lp": null,
+        "mpe": null,
+        "prs": null
+      },
+      "source": "awaiting_user_values"
+    },
+    {
+      "id": "espace_rural",
+      "label": "Rural",
+      "coefficients": {
+        "fp": 3,
+        "as": 1.2,
+        "sdv": 0.7,
+        "aace": 0.8,
+        "ni": 0.8,
+        "ude": 0.8,
+        "lp": 2.5,
+        "mpe": 1,
+        "prs": 0.5
+      },
+      "source": "user_table"
+    },
+    {
+      "id": "tres_rural",
+      "label": "Très rural",
+      "coefficients": {
+        "fp": 1.4,
+        "as": 1.5,
+        "sdv": 0.5,
+        "aace": 0.7,
+        "ni": 0.7,
+        "ude": 0.7,
+        "lp": 3,
+        "mpe": 2,
+        "prs": 0.3
+      },
+      "source": "user_table"
+    },
+    {
+      "id": "extremement_rural",
+      "label": "Extrêmement rural",
+      "coefficients": {
+        "fp": 1,
+        "as": 3,
+        "sdv": 0.4,
+        "aace": 0.6,
+        "ni": 1,
+        "ude": 0.6,
+        "lp": 4,
+        "mpe": 5,
+        "prs": 0.4
+      },
+      "source": "user_table"
+    }
+  ]
+}

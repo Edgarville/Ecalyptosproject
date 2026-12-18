@@ -1,0 +1,46 @@
+/* Espace réservé au bandeau : la carte et les panneaux restent accessibles. */
+body[data-active-country="edgarville"][data-map-presentation="political"].tv-results-visible{--tv-reserve:146px}
+body[data-active-country="edgarville"][data-map-presentation="political"].tv-results-visible.tv-results-collapsed{--tv-reserve:44px}
+body[data-active-country="edgarville"][data-map-presentation="political"].tv-results-visible #viewport{bottom:var(--tv-reserve)}
+body[data-active-country="edgarville"][data-map-presentation="political"].tv-results-visible .election-panel{bottom:calc(18px + var(--tv-reserve))}
+body[data-active-country="edgarville"][data-map-presentation="political"].tv-results-visible .province-card{bottom:calc(62px + var(--tv-reserve));max-height:calc(100dvh - 180px - var(--tv-reserve))}
+#tv-results{position:fixed;inset:auto 0 0;z-index:5;height:146px;box-sizing:border-box;display:flex;align-items:center;gap:18px;padding:22px 40px 18px 24px;color:#f8fafc;background:linear-gradient(110deg,#0c1726,#15263c 65%,#0b1727);border-top:1px solid #6d849b60;box-shadow:0 -8px 28px #10203320;font-family:Inter,ui-sans-serif,system-ui,sans-serif;font-variant-numeric:tabular-nums;isolation:isolate}
+#tv-results[hidden],body:not([data-active-country="edgarville"]) #tv-results,body[data-map-presentation="geography"] #tv-results{display:none}
+body.communes-open #tv-results{visibility:hidden}
+.tv-heading{flex:0 0 155px;display:grid;align-content:center;gap:5px;min-width:0}
+.tv-kicker{display:flex;align-items:center;gap:6px;color:#bfccdb;font-size:8px;line-height:1.4;font-weight:650;letter-spacing:1px;white-space:nowrap}
+.tv-signal{width:5px;height:5px;border-radius:50%;background:#ff565e;flex:none}
+#tv-results[data-state="paused"] .tv-signal{background:#e2b761}
+#tv-results[data-state="complete"] .tv-signal{background:#6bc9a2}
+.tv-title{font-size:23px;line-height:1.15;letter-spacing:1px;font-weight:800}
+.tv-progress{font-size:10px;color:#cad5e1;white-space:nowrap}
+.tv-total{font-size:10px;color:#92a7bd;white-space:nowrap}
+.tv-leaders{display:flex;align-items:center;gap:16px;flex:1;min-width:0;overflow-x:auto;overscroll-behavior-x:contain;scrollbar-width:thin;scrollbar-color:#466079 transparent;padding:2px 0 6px}
+.tv-leader{flex:1 0 112px;min-width:0;display:flex;align-items:center;gap:10px}
+.tv-leader[hidden]{display:none}
+.tv-photo-frame{height:86px;width:62px;flex:none;position:relative;overflow:hidden;border-radius:4px 4px 0 0;background:#34465b}
+.tv-photo-fallback{position:absolute;inset:0;display:grid;place-items:center;font-size:13px;font-weight:650;letter-spacing:1px;color:#cad7e5}
+.tv-photo{position:relative;width:100%;height:82px;display:block;object-fit:cover;transform-origin:top center}
+.tv-photo-unavailable .tv-photo{visibility:hidden}
+.tv-party-stripe{position:absolute;bottom:0;left:0;right:0;height:4px;box-shadow:0 -1px 0 #ffffff35}
+.tv-leader-copy{min-width:42px;flex:1}
+.tv-party-name{display:block;color:#cbd7e3;font-size:10px;letter-spacing:.7px;line-height:1.5}
+.tv-seat-count{display:block;font-size:31px;letter-spacing:-1px;line-height:1.15;font-weight:750}
+.tv-seat-label{display:block;font-size:7px;letter-spacing:1px;color:#9eb0c4;margin:2px 0 9px}
+.tv-bar-track{height:4px;position:relative;background:#b8cce226;overflow:hidden;border-radius:1px}
+.tv-bar-fill{position:absolute;inset:0;transform-origin:left center;transform:scaleX(0);transition:transform .35s ease;filter:brightness(1.25)}
+.tv-majority-tick{position:absolute;top:0;bottom:0;left:50%;width:1px;background:#d3dce965}
+.tv-other{flex:0 0 70px;border-left:1px solid #b5c8de30;padding-left:16px;display:grid;gap:2px;color:#aabed2;font-size:8px;letter-spacing:.6px}
+.tv-other strong{font-size:23px;line-height:1.1;letter-spacing:-.5px;color:#f1f5fa}
+.tv-other-label{font-size:8px;letter-spacing:0}
+.tv-majority-label{font-size:8px;letter-spacing:0;white-space:nowrap;margin-top:8px;color:#c8d4e1}
+.tv-toggle{position:absolute;right:8px;top:8px;display:grid;place-items:center;width:25px;height:25px;border:1px solid #b5c8de35;border-radius:5px;background:#ffffff09;color:#dce7f3;font:17px/1 system-ui;cursor:pointer}
+.tv-toggle:hover{background:#ffffff1a}.tv-toggle:focus-visible{outline:2px solid #d5e5f7;outline-offset:2px}
+#tv-results[data-collapsed="true"]{height:44px;padding:8px 45px 8px 20px;gap:24px}
+#tv-results[data-collapsed="true"] .tv-leaders,#tv-results[data-collapsed="true"] .tv-other{display:none}
+#tv-results[data-collapsed="true"] .tv-heading{display:flex;align-items:center;gap:20px;flex:1}
+#tv-results[data-collapsed="true"] .tv-title{font-size:14px}
+@media(min-width:1600px){.tv-leaders{gap:26px}.tv-photo-frame{width:68px}.tv-seat-count{font-size:35px}}
+@media(max-width:1100px){#tv-results{gap:14px;padding-left:18px}.tv-heading{flex-basis:130px}.tv-leaders{gap:14px}.tv-leader{flex-basis:106px;gap:8px}.tv-photo-frame{width:56px}.tv-other{flex-basis:60px;padding-left:12px}}
+@media(max-width:640px){body[data-active-country="edgarville"][data-map-presentation="political"].tv-results-visible{--tv-reserve:132px}#tv-results{height:132px;padding:29px 12px 9px;gap:12px}.tv-heading{flex:0 0 100px;gap:4px}.tv-title{font-size:18px}.tv-kicker{position:absolute;top:10px;left:12px;font-size:7px}.tv-progress,.tv-total{font-size:8px}.tv-leaders{gap:14px;padding-bottom:5px}.tv-leader{flex:0 0 103px}.tv-photo-frame{height:76px;width:52px}.tv-photo{height:72px}.tv-seat-count{font-size:28px}.tv-other{display:none}.tv-party-name{font-size:9px}.tv-seat-label{margin-bottom:6px}.tv-toggle{top:5px}.tv-majority-label{font-size:7px}body[data-active-country="edgarville"][data-map-presentation="political"].tv-results-visible .election-panel{bottom:calc(8px + var(--tv-reserve))}body[data-active-country="edgarville"][data-map-presentation="political"].tv-results-visible .province-card{bottom:calc(52px + var(--tv-reserve));max-height:calc(100dvh - 216px - var(--tv-reserve))}#tv-results[data-collapsed="true"] .tv-heading{gap:12px}#tv-results[data-collapsed="true"] .tv-kicker{position:static}#tv-results[data-collapsed="true"] .tv-progress{display:none}#tv-results[data-collapsed="true"]{padding-left:12px}}
+@media(prefers-reduced-motion:reduce){.tv-bar-fill{transition:none}}

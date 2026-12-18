@@ -1,0 +1,278 @@
+{
+  "version": 1,
+  "country_id": "exandria",
+  "revision": 2,
+  "status": "complete",
+  "party_order": [
+    "fp",
+    "as",
+    "sdv",
+    "aace",
+    "ni",
+    "ude",
+    "lp",
+    "mpe",
+    "prs"
+  ],
+  "provided_cell_count": 153,
+  "pending_cell_count": 0,
+  "missing_value": null,
+  "missing_default": 1,
+  "provinces": [
+    {
+      "id": "exandria-region-1",
+      "name": "Caldeor",
+      "coefficients": {
+        "fp": 2,
+        "as": 2,
+        "sdv": 3,
+        "aace": 1,
+        "ni": 1,
+        "ude": 1,
+        "lp": 0.8,
+        "mpe": 0.4,
+        "prs": 1
+      }
+    },
+    {
+      "id": "exandria-region-2",
+      "name": "Grande Lanstradie",
+      "coefficients": {
+        "fp": 1,
+        "as": 1,
+        "sdv": 1,
+        "aace": 0.8,
+        "ni": 1,
+        "ude": 0.8,
+        "lp": 2,
+        "mpe": 1,
+        "prs": 0.5
+      }
+    },
+    {
+      "id": "exandria-region-3",
+      "name": "Grand plateau de la Lema",
+      "coefficients": {
+        "fp": 0.6,
+        "as": 0.8,
+        "sdv": 1,
+        "aace": 1.2,
+        "ni": 1,
+        "ude": 1,
+        "lp": 2,
+        "mpe": 2,
+        "prs": 0.5
+      }
+    },
+    {
+      "id": "exandria-region-4",
+      "name": "Ardenfel",
+      "coefficients": {
+        "fp": 1.5,
+        "as": 1,
+        "sdv": 1.8,
+        "aace": 1.3,
+        "ni": 1,
+        "ude": 1.5,
+        "lp": 0.8,
+        "mpe": 0.5,
+        "prs": 0.5
+      }
+    },
+    {
+      "id": "exandria-region-5",
+      "name": "Territoire d’Eldrheim",
+      "coefficients": {
+        "fp": 1,
+        "as": 1.2,
+        "sdv": 2,
+        "aace": 1.1,
+        "ni": 1,
+        "ude": 5,
+        "lp": 1.4,
+        "mpe": 0.4,
+        "prs": 0.4
+      }
+    },
+    {
+      "id": "exandria-region-6",
+      "name": "Îles Monroes",
+      "coefficients": {
+        "fp": 1.1,
+        "as": 1.5,
+        "sdv": 0.9,
+        "aace": 1,
+        "ni": 1,
+        "ude": 1,
+        "lp": 1.2,
+        "mpe": 2,
+        "prs": 7
+      }
+    },
+    {
+      "id": "exandria-region-7",
+      "name": "Cardonna",
+      "coefficients": {
+        "fp": 0.5,
+        "as": 1.2,
+        "sdv": 0.8,
+        "aace": 0.4,
+        "ni": 1,
+        "ude": 0.4,
+        "lp": 3,
+        "mpe": 5,
+        "prs": 1
+      }
+    },
+    {
+      "id": "exandria-region-8",
+      "name": "Îles bleues",
+      "coefficients": {
+        "fp": 1.3,
+        "as": 0.6,
+        "sdv": 1.8,
+        "aace": 1,
+        "ni": 1,
+        "ude": 1.4,
+        "lp": 3,
+        "mpe": 2,
+        "prs": 2
+      }
+    },
+    {
+      "id": "exandria-region-9",
+      "name": "Chernovia",
+      "coefficients": {
+        "fp": 1.1,
+        "as": 1.7,
+        "sdv": 1.4,
+        "aace": 3,
+        "ni": 1,
+        "ude": 1,
+        "lp": 1.1,
+        "mpe": 1.4,
+        "prs": 0.3
+      }
+    },
+    {
+      "id": "exandria-region-10",
+      "name": "Oceania",
+      "coefficients": {
+        "fp": 0.5,
+        "as": 0.5,
+        "sdv": 2,
+        "aace": 1,
+        "ni": 1,
+        "ude": 1.3,
+        "lp": 0.8,
+        "mpe": 2,
+        "prs": 1.4
+      }
+    },
+    {
+      "id": "exandria-region-11",
+      "name": "Îles rouges",
+      "coefficients": {
+        "fp": 4,
+        "as": 1,
+        "sdv": 1.2,
+        "aace": 1.2,
+        "ni": 1,
+        "ude": 1,
+        "lp": 0.7,
+        "mpe": 0.5,
+        "prs": 0.5
+      }
+    },
+    {
+      "id": "exandria-region-12",
+      "name": "Îles Eeliriniques",
+      "coefficients": {
+        "fp": 0.8,
+        "as": 1,
+        "sdv": 1.4,
+        "aace": 5,
+        "ni": 1,
+        "ude": 1.1,
+        "lp": 1.2,
+        "mpe": 0.8,
+        "prs": 0.8
+      }
+    },
+    {
+      "id": "exandria-region-13",
+      "name": "Territoire de Belev",
+      "coefficients": {
+        "fp": 1,
+        "as": 1.5,
+        "sdv": 1,
+        "aace": 1,
+        "ni": 1,
+        "ude": 1,
+        "lp": 1.3,
+        "mpe": 3,
+        "prs": 1
+      }
+    },
+    {
+      "id": "exandria-region-14",
+      "name": "Territoire de Reven",
+      "coefficients": {
+        "fp": 2,
+        "as": 1,
+        "sdv": 2,
+        "aace": 1,
+        "ni": 1,
+        "ude": 1,
+        "lp": 1,
+        "mpe": 0.8,
+        "prs": 0.5
+      }
+    },
+    {
+      "id": "exandria-region-15",
+      "name": "Kevrenmar",
+      "coefficients": {
+        "fp": 4,
+        "as": 4,
+        "sdv": 2,
+        "aace": 0.5,
+        "ni": 1,
+        "ude": 1.5,
+        "lp": 1,
+        "mpe": 0.5,
+        "prs": 1.5
+      }
+    },
+    {
+      "id": "exandria-region-16",
+      "name": "Communauté des Luzexandriens",
+      "coefficients": {
+        "fp": 1,
+        "as": 0.4,
+        "sdv": 1,
+        "aace": 1,
+        "ni": 1,
+        "ude": 3,
+        "lp": 1,
+        "mpe": 1,
+        "prs": 1
+      }
+    },
+    {
+      "id": "exandria-oweira",
+      "name": "Île d’Oweira",
+      "coefficients": {
+        "fp": 1,
+        "as": 1.2,
+        "sdv": 1,
+        "aace": 5,
+        "ni": 1,
+        "ude": 1,
+        "lp": 1.4,
+        "mpe": 1.2,
+        "prs": 1
+      }
+    }
+  ]
+}

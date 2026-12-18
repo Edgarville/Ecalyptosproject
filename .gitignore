@@ -1,0 +1,36 @@
+# Local work, backups and generated deployment files
+.work/
+.work.zip
+.git/
+.netlify/
+dist/
+__pycache__/
+*.zip
+*.log
+.env
+.env.*
+
+# Large source data are preserved in project-data/, reconstructed by the build.
+/communes/
+/communes_exandria/
+/railways/
+/Photos/
+/app/images/
+/app/edgarville-data.js
+/app/exandria-data.js
+/*.geojson
+/*.csv
+/*.png
+/electorat_communal.js
+/electorat_communal.json
+/agglomerations_exandria.json
+/decoupage_districts_exandria.json
+/elections_config.json
+/elections_exandria_config.json
+/inscrits_exandria.json
+/profils_cantonaux.json
+/profils_electoraux.json
+/rendu_*.json
+/reseau_*.json
+/resultats_*.json
+/ruralite_exandria.json

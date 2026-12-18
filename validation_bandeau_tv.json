@@ -1,0 +1,95 @@
+{
+  "component_checks": "passed",
+  "photo_assets": "installed",
+  "visual_browser_check": "unavailable_edge_launch",
+  "checks": {
+    "no_photos_loaded_at_startup": true,
+    "no_future_results_exposed": true,
+    "live_seats_match_public_results": true,
+    "party_colors_match_config": true,
+    "other_parties_total": true,
+    "pause_and_final_states": true,
+    "replay_resets_counts": true,
+    "collapse_toggle": true,
+    "party_changes_reset_results": true,
+    "retained_card_nodes": true,
+    "exandria_page_has_no_tv_assets": true,
+    "original_bytes_preserved": true,
+    "seven_png_files_decoded": true,
+    "party_mapping_visually_checked": true,
+    "descending_seat_order": true,
+    "live_ranking_updates": true,
+    "stable_ties": true,
+    "final_seat_order": true
+  },
+  "test_command": "node .work/test_tv_results.cjs",
+  "asset_file_checks": "passed",
+  "portraits": [
+    {
+      "party_id": "ap",
+      "source": "Photos/EDG/AP.png",
+      "file": "app/images/leaders/ap.png",
+      "width": 1122,
+      "height": 1402,
+      "bytes": 2244240,
+      "sha256": "92ec77af68cc2fa4118b9edec90b014f29f371140659d7eb52d13647eb720039"
+    },
+    {
+      "party_id": "cdu",
+      "source": "Photos/EDG/CDU.png",
+      "file": "app/images/leaders/cdu.png",
+      "width": 1086,
+      "height": 1448,
+      "bytes": 2049064,
+      "sha256": "06a76c35914c47e67f75ee252db2639f7dee0d74004a75d9d4a3131a61fb4564"
+    },
+    {
+      "party_id": "dci",
+      "source": "Photos/EDG/DCI.png",
+      "file": "app/images/leaders/dci.png",
+      "width": 972,
+      "height": 1204,
+      "bytes": 1060062,
+      "sha256": "f81833a59a5e63e7ff3bcbd8180f2ccd1c4b3955ccc0e0638f5f3d48d7e69cf7"
+    },
+    {
+      "party_id": "lnr",
+      "source": "Photos/EDG/LNR.png",
+      "file": "app/images/leaders/lnr.png",
+      "width": 1122,
+      "height": 1402,
+      "bytes": 2282529,
+      "sha256": "90805a713bbe83382a7283a2ca342164ea1dfb86b8848b245c9772505c0d6949"
+    },
+    {
+      "party_id": "pcn",
+      "source": "Photos/EDG/PCN.png",
+      "file": "app/images/leaders/pcn.png",
+      "width": 1122,
+      "height": 1402,
+      "bytes": 2159492,
+      "sha256": "138e080bfd2904a4069437d96cd4f435afccf5cfe41bfe573720912d48363cec"
+    },
+    {
+      "party_id": "psd",
+      "source": "Photos/EDG/PSDE.png",
+      "file": "app/images/leaders/psd.png",
+      "width": 1122,
+      "height": 1402,
+      "bytes": 2593986,
+      "sha256": "58a75505f1774c3e55948a9fa4d949d7f8a1be053dadb7f1a816c3a720609613"
+    },
+    {
+      "party_id": "pciv",
+      "source": "Photos/EDG/UC-PCiv.png",
+      "file": "app/images/leaders/pciv.png",
+      "width": 1122,
+      "height": 1402,
+      "bytes": 2481495,
+      "sha256": "e6d523dd381e68585f66d7fb3f27f5abef2c739a93ddd72fc98dbba76a97b2c4"
+    }
+  ],
+  "browser_test_command": "node .work/test_tv_assets_browser.cjs",
+  "browser_limitation": "Edge closed before the page could be loaded in the restricted environment.",
+  "sort_test_command": "node .work/test_tv_results.cjs --sort-only"
+}

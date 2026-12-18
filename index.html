@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Simulation vote Edgarville</title>
+</head>
+<body>
+  <p><a href="edgarville.html">Ouvrir Edgarville</a> · <a href="exandria.html">Ouvrir Exandria</a></p>
+  <script>
+  (function(){
+    const prefix='#simulation=',keys=['edgarville-election-v2','edgarville-election-parties-v1','edgarville-night-mode','edgarville-night-speed','edgarville-election-type-v1','edgarville-municipal-vote-v1','exandria-election-v1'];
+    let state={version:1,states:{},settings:{}};
+    if(location.hash.startsWith(prefix)){try{const saved=JSON.parse(decodeURIComponent(location.hash.slice(prefix.length)));if(saved.version===1&&saved.states&&saved.settings)state=saved;}catch(_){}}
+    for(const key of keys)try{const value=localStorage.getItem(key);if(value!==null)state.settings[key]=value;}catch(_){}
+    const country=new URLSearchParams(location.search).get('country')==='exandria'?'exandria':'edgarville';
+    const hasState=Object.keys(state.states).length||Object.keys(state.settings).length;
+    location.replace(country+'.html'+(hasState?prefix+encodeURIComponent(JSON.stringify(state)):''));
+  })();
+  </script>
+</body>
+</html>

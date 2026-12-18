@@ -1,0 +1,23 @@
+{
+  "status": "PASS",
+  "total_population": 1750010800,
+  "total_registered": 1277500000,
+  "mapped_registered": 1270604385,
+  "unmapped_registered": 6895615,
+  "excluded_percent": 27.000450511505413,
+  "registration_ratio": 0.7299954948849459,
+  "communes": 32543,
+  "districts": 173,
+  "population_geometry_and_rurality_unchanged": true,
+  "each_local_error_lt_one": true,
+  "national_total_exact": true,
+  "regional_and_district_totals_exact": true,
+  "commune_geometry_population_rurality_sha256": "fec2c0b71bb73ba24cd81747e3c4c1a268843d29f49ff3191f9b586f1ef9327e",
+  "full_turnout_matches_each_local_electorate": true,
+  "suffrages_above_registered_rejected": true,
+  "historical_votes_and_seats_preserved": true,
+  "new_elections_resume_exactly": true,
+  "profiles_and_national_count_show_registered": true,
+  "assembly_seats": 721,
+  "edgarville_data_unchanged": true
+}

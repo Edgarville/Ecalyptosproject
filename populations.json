@@ -1,0 +1,128 @@
+{
+  "source": "Populations fournies par l’utilisateur",
+  "province_population_known": 2245076816,
+  "overseas_abroad": {
+    "name": "Population d'outre-mer et étranger",
+    "population": 4923184,
+    "geographical_assignment": null,
+    "election_included": true,
+    "electorates": [
+      {
+        "id": "foreign-exandria",
+        "name": "Edgarvillois de l’Empire d’Exandria",
+        "registered": 1765220,
+        "seat_count": 3,
+        "estimated": false
+      },
+      {
+        "id": "foreign-rest-world",
+        "name": "Edgarvillois du reste du monde",
+        "registered": 3157964,
+        "seat_count": 4,
+        "estimated": true
+      }
+    ]
+  },
+  "known_total_including_overseas_abroad": 2250000000,
+  "population_complete": true,
+  "missing_province_ids": [],
+  "metropolis_counted_separately": false,
+  "provinces": [
+    {
+      "id": "province-01",
+      "name": "Grand-Duché d'Amedy-Ortembourg",
+      "population": 82798942
+    },
+    {
+      "id": "province-02",
+      "name": "Grand-Duché de Sainte-Croix",
+      "population": 84400007
+    },
+    {
+      "id": "province-03",
+      "name": "Principauté de Lanstrad",
+      "population": 201250329
+    },
+    {
+      "id": "province-04",
+      "name": "Grand-Duché de Gratadie",
+      "population": 188789305
+    },
+    {
+      "id": "province-05",
+      "name": "Royaume de Wattpadie",
+      "population": 169992441
+    },
+    {
+      "id": "province-06",
+      "name": "Grand-Duché d'Oceanside",
+      "population": 77564822
+    },
+    {
+      "id": "province-07",
+      "name": "Couronne de Thekovsky",
+      "population": 229183269
+    },
+    {
+      "id": "province-08",
+      "name": "Archiduché d'Edgarville",
+      "population": 329458221
+    },
+    {
+      "id": "province-09",
+      "name": "Royaume d'Amsteris",
+      "population": 150123852
+    },
+    {
+      "id": "province-10",
+      "name": "Grand-Duché d'Alexandria",
+      "population": 74521745
+    },
+    {
+      "id": "province-11",
+      "name": "Royaume d'Aqualandia",
+      "population": 122397713
+    },
+    {
+      "id": "province-12",
+      "name": "Grand-Duché de Silesia",
+      "population": 146951753
+    },
+    {
+      "id": "province-13",
+      "name": "Royaume du Menter",
+      "population": 189728101
+    },
+    {
+      "id": "province-14",
+      "name": "Duché d'Hydraïque",
+      "population": 2458961
+    },
+    {
+      "id": "province-15",
+      "name": "Grand-duché de Sorionne-Tentres",
+      "population": 195456555
+    },
+    {
+      "id": "province-16",
+      "name": "Principauté du Vatican",
+      "population": 800
+    }
+  ],
+  "metropolitan_areas": [
+    {
+      "id": "metropole-edgarville",
+      "name": "Métropole d'Edgarville",
+      "population": 107564798,
+      "province_ids": [
+        "province-08",
+        "province-16"
+      ],
+      "includes_vatican": true,
+      "counted_separately": false
+    }
+  ],
+  "total_registered": 2250000000,
+  "registered_equals_population": true,
+  "family_vote": true
+}

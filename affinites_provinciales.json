@@ -1,0 +1,285 @@
+{
+  "version": 1,
+  "categories": [
+    {
+      "id": "province-08",
+      "label": "Edgarville"
+    },
+    {
+      "id": "province-07",
+      "label": "Thekovsky"
+    },
+    {
+      "id": "province-15",
+      "label": "Sorionne"
+    },
+    {
+      "id": "province-05",
+      "label": "Wattpadie"
+    },
+    {
+      "id": "province-04",
+      "label": "Gratadie"
+    },
+    {
+      "id": "province-03",
+      "label": "Lanstrad"
+    },
+    {
+      "id": "province-13",
+      "label": "Menter"
+    },
+    {
+      "id": "province-02",
+      "label": "Sainte-Croix"
+    },
+    {
+      "id": "province-01",
+      "label": "Amedy-Ortembourg"
+    },
+    {
+      "id": "province-09",
+      "label": "Amsteris"
+    },
+    {
+      "id": "province-06",
+      "label": "Oceanside"
+    },
+    {
+      "id": "province-10",
+      "label": "Alexandria"
+    },
+    {
+      "id": "province-11",
+      "label": "Aqualandia"
+    },
+    {
+      "id": "province-12",
+      "label": "Silesia"
+    },
+    {
+      "id": "province-16",
+      "label": "Vatican"
+    },
+    {
+      "id": "province-14",
+      "label": "Hydraïque"
+    }
+  ],
+  "affinities": {
+    "cdu": {
+      "province-08": 2.5,
+      "province-07": 1.55,
+      "province-15": 0.7,
+      "province-05": 1.8,
+      "province-04": 1.6,
+      "province-03": 1.1,
+      "province-13": 2,
+      "province-02": 1,
+      "province-01": 1.4,
+      "province-09": 1,
+      "province-06": 1.1,
+      "province-10": 1,
+      "province-11": 0.8,
+      "province-12": 1.4,
+      "province-16": 5,
+      "province-14": 1.2
+    },
+    "pciv": {
+      "province-08": 1,
+      "province-07": 1,
+      "province-15": 3,
+      "province-05": 1,
+      "province-04": 0.8,
+      "province-03": 1.6,
+      "province-13": 0.6,
+      "province-02": 0.8,
+      "province-01": 0.4,
+      "province-09": 1.6,
+      "province-06": 1.3,
+      "province-10": 1.2,
+      "province-11": 2.2,
+      "province-12": 0.7,
+      "province-16": 0.5,
+      "province-14": 1.4
+    },
+    "lnr": {
+      "province-08": 2,
+      "province-07": 1,
+      "province-15": 0.5,
+      "province-05": 1.5,
+      "province-04": 1.8,
+      "province-03": 0.8,
+      "province-13": 1.8,
+      "province-02": 1.5,
+      "province-01": 4,
+      "province-09": 0.8,
+      "province-06": 0.7,
+      "province-10": 1,
+      "province-11": 0.8,
+      "province-12": 1.5,
+      "province-16": 1.6,
+      "province-14": 0.8
+    },
+    "harmonie": {
+      "province-08": 0.6,
+      "province-07": 0.7,
+      "province-15": 4,
+      "province-05": 1,
+      "province-04": 0.5,
+      "province-03": 1.2,
+      "province-13": 0.7,
+      "province-02": 0.8,
+      "province-01": 0.3,
+      "province-09": 1.4,
+      "province-06": 1,
+      "province-10": 0.8,
+      "province-11": 1.2,
+      "province-12": 0.8,
+      "province-16": 0.1,
+      "province-14": 1.3
+    },
+    "psd": {
+      "province-08": 1.5,
+      "province-07": 0.8,
+      "province-15": 2,
+      "province-05": 1,
+      "province-04": 2.5,
+      "province-03": 0.6,
+      "province-13": 3,
+      "province-02": 1.6,
+      "province-01": 1,
+      "province-09": 0.8,
+      "province-06": 2,
+      "province-10": 2.5,
+      "province-11": 0.5,
+      "province-12": 0.4,
+      "province-16": 0.2,
+      "province-14": 0.8
+    },
+    "pcn": {
+      "province-08": 3,
+      "province-07": 1.5,
+      "province-15": 0.4,
+      "province-05": 2.5,
+      "province-04": 1,
+      "province-03": 0.8,
+      "province-13": 3,
+      "province-02": 1,
+      "province-01": 5,
+      "province-09": 0.4,
+      "province-06": 0.4,
+      "province-10": 0.8,
+      "province-11": 0.7,
+      "province-12": 1.5,
+      "province-16": 1.5,
+      "province-14": 0.7
+    },
+    "dci": {
+      "province-08": 2.5,
+      "province-07": 1.8,
+      "province-15": 2.5,
+      "province-05": 2,
+      "province-04": 1.8,
+      "province-03": 2,
+      "province-13": 0.4,
+      "province-02": 1,
+      "province-01": 0.5,
+      "province-09": 0.8,
+      "province-06": 0.4,
+      "province-10": 0.5,
+      "province-11": 1,
+      "province-12": 1,
+      "province-16": 3,
+      "province-14": 2
+    },
+    "uihr": {
+      "province-08": 3,
+      "province-07": 0.8,
+      "province-15": 0.4,
+      "province-05": 1.5,
+      "province-04": 2,
+      "province-03": 0.7,
+      "province-13": 2,
+      "province-02": 2,
+      "province-01": 2,
+      "province-09": 0.5,
+      "province-06": 0.7,
+      "province-10": 1,
+      "province-11": 1,
+      "province-12": 1,
+      "province-16": 0.4,
+      "province-14": 1
+    },
+    "fnp": {
+      "province-08": 2,
+      "province-07": 3,
+      "province-15": 1,
+      "province-05": 3,
+      "province-04": 3,
+      "province-03": 0.4,
+      "province-13": 0.2,
+      "province-02": 2,
+      "province-01": 0.2,
+      "province-09": 0.7,
+      "province-06": 0.9,
+      "province-10": 0.7,
+      "province-11": 1.2,
+      "province-12": 1.2,
+      "province-16": 0.2,
+      "province-14": 1.1
+    },
+    "ap": {
+      "province-08": 3,
+      "province-07": 1,
+      "province-15": 0.7,
+      "province-05": 0.5,
+      "province-04": 4,
+      "province-03": 0.7,
+      "province-13": 3,
+      "province-02": 2,
+      "province-01": 2,
+      "province-09": 0.4,
+      "province-06": 0.7,
+      "province-10": 2,
+      "province-11": 0.4,
+      "province-12": 0.5,
+      "province-16": 0.1,
+      "province-14": 0.7
+    },
+    "ensemble": {
+      "province-08": 0.6,
+      "province-07": 0.8,
+      "province-15": 4,
+      "province-05": 1.2,
+      "province-04": 0.8,
+      "province-03": 1.8,
+      "province-13": 0.7,
+      "province-02": 0.8,
+      "province-01": 0.4,
+      "province-09": 1.1,
+      "province-06": 1.2,
+      "province-10": 1,
+      "province-11": 1.5,
+      "province-12": 0.8,
+      "province-16": 0.2,
+      "province-14": 1.1
+    }
+  },
+  "aliases": {
+    "HE": "harmonie",
+    "PSDE": "psd",
+    "CDU": "cdu",
+    "PCiv": "pciv",
+    "LNR": "lnr",
+    "PCN": "pcn",
+    "DCI": "dci",
+    "UIHR": "uihr",
+    "FNP": "fnp",
+    "AP": "ap",
+    "ENS": "ensemble"
+  },
+  "ties": "Identifiants des provinces triés, puis ordre stable des partis.",
+  "method": "national_to_provinces_ipf_min_cost",
+  "metropolitan_province_id": "province-08"
+}

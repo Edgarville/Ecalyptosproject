@@ -1,0 +1,41 @@
+{
+  "status": "PASS",
+  "grid_values_covered": {
+    "edgarville": 1201,
+    "exandria": 2501
+  },
+  "registered": {
+    "edgarville": 2250000000,
+    "exandria": 1277500000
+  },
+  "ranges": {
+    "exandria": [
+      70,
+      95
+    ],
+    "edgarville": [
+      85,
+      97
+    ]
+  },
+  "edgarville": {
+    "percent": 90.44,
+    "total_votes": 2034900000,
+    "assembly_seats": 397
+  },
+  "exandria": {
+    "percent": 71.33,
+    "total_votes": 911240750,
+    "assembly_seats": 721
+  },
+  "two_decimals": true,
+  "one_turnout_draw_per_election": true,
+  "seed_reproducibility": true,
+  "no_redraw_during_counting_or_navigation": true,
+  "partial_and_final_replay_exact": true,
+  "exandria_votes_bounded_by_registered": true,
+  "automatic_ui_totals": true,
+  "worker_turnout_metadata_verified": true,
+  "worker_engine_source_compiles_standalone": true,
+  "all_page_resources_verified": true
+}

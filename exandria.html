@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#f8f9f7">
+  <meta name="description" content="Carte vectorielle d’Edgarville : territoire, provinces, villes et lacs.">
+  <title>Empire d’Exandria — Simulation électorale</title>
+  <link rel="stylesheet" href="app/styles.css?v=weather-v5-1">
+</head>
+<body data-page-country="exandria" data-map-presentation="political" data-map-level="countries" data-city-names="visible">
+  <header>
+    <h1 class="identity"><span id="country-picker" class="country-picker"><button id="country-toggle" class="country-toggle" type="button" aria-label="Changer de pays — Edgarville" title="Edgarville" aria-haspopup="menu" aria-controls="country-menu" aria-expanded="false"><img id="active-country-flag" class="header-flag" src="app/images/image-1.png" width="96" height="54" alt="Drapeau d’Edgarville"><svg class="country-chevron" viewBox="0 0 16 16" aria-hidden="true"><path d="m4 6 4 4 4-4"/></svg></button><span id="country-menu" class="country-menu" role="menu" aria-label="Choisir un pays" hidden><button id="country-edgarville" type="button" class="country-option" role="menuitemradio" aria-checked="true" data-country="edgarville"><img src="app/images/image-1.png" width="60" height="34" alt=""><span>Edgarville</span><span class="country-option-check" aria-hidden="true">✓</span></button><button id="country-exandria" type="button" class="country-option" role="menuitemradio" aria-checked="false" data-country="exandria"><img src="app/images/image-2.png" width="60" height="34" alt=""><span>Empire d’Exandria</span><span class="country-option-check" aria-hidden="true">✓</span></button></span></span><span id="country-subtitle" class="subtitle">Carte du territoire</span></h1>
+    <div class="map-switches">
+      <div id="map-layer-picker" class="layer-switch" role="group" aria-label="Découpage affiché"><button id="mode-countries" type="button" aria-pressed="true">Pays</button><button id="mode-provinces" aria-pressed="false">Provinces</button><button id="mode-districts" aria-pressed="false">Circonscriptions</button><button id="mode-cantons" aria-pressed="false">Cantons</button></div>
+      <div id="exandria-layer-picker" class="layer-switch" role="group" aria-label="Découpage d’Exandria" hidden><button type="button" id="exandria-level-countries" aria-pressed="true">Pays</button><button type="button" id="exandria-level-regions" aria-pressed="false">Régions</button><button type="button" id="exandria-level-districts" aria-pressed="false">Districts</button></div><div id="map-presentation-picker" class="layer-switch" role="group" aria-label="Mode de la carte"><button id="presentation-political" aria-pressed="true">Politique</button><button id="presentation-geography" aria-pressed="false">Géographie</button><button id="presentation-weather" aria-pressed="false" title="Températures et circulation des masses d’air">Météo</button><button id="presentation-railway" aria-pressed="false" disabled title="Réseau ferroviaire disponible pour Edgarville">Ferroviaire</button></div>
+      <div id="map-city-label-picker" class="layer-switch" role="group" aria-label="Visibilité des villes"><button id="toggle-city-names" type="button" aria-pressed="true" aria-label="Masquer les villes et leurs noms" aria-controls="cities-layer exandria-cities-layer canton-capitals-layer neighbor-cities-layer" title="Afficher ou masquer les points et les noms des villes">Masquer les villes</button></div>
+    </div>
+    <div class="actions">
+      <button class="export" id="toggle-simulator" aria-controls="election-panel" aria-expanded="true">Simulation</button>
+      <button class="export" id="toggle-exandria-simulator" type="button" aria-controls="exandria-election-panel" aria-expanded="false" hidden>Simulation</button>
+      <div id="calendar-clock" class="calendar-clock" role="timer" aria-live="off" aria-label="Date du jour dans le calendrier fictif" title="1 mois réel = 1 an. Le 1er décembre 2026 à minuit (Paris) correspond au 1er janvier 2093.">
+        <svg class="calendar-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 11h18M8 15h2M14 15h2"/></svg>
+        <div><span class="calendar-kicker">Date du jour</span><time id="calendar-datetime" class="calendar-datetime"><span class="calendar-date">2093</span><span class="calendar-time">—</span></time></div>
+      </div>
+    </div>
+  </header>
+  <main id="viewport" tabindex="0" aria-label="Carte d’Edgarville. Utilisez les boutons ou les touches plus et moins pour zoomer, les flèches pour déplacer, et zéro pour recentrer.">
+    <div id="map-surface" class="map-surface">
+    <canvas id="map-navigation-preview" class="map-navigation-preview" aria-hidden="true"></canvas>
+    <svg id="map" xmlns="http://www.w3.org/2000/svg" role="group" aria-roledescription="carte interactive" aria-labelledby="map-title map-description">
+      <title id="map-title">Edgarville</title><desc id="map-description">Seize provinces nommées, 150 circonscriptions et 715 cantons hors métropole. Parmi les circonscriptions, sept dans la métropole d’Edgarville. Le Vatican est exclu du découpage électoral. Cliquez sur un territoire pour ouvrir sa fiche et sa carte miniature. Les circonscriptions ont une population égale au sein de chaque province, à un habitant près, hors métropole. Les lacs sont en bleu ciel.</desc>
+      <g id="world"><g id="territory-layer"></g><g id="subdivisions-layer"></g><g id="districts-layer"></g><g id="cantons-layer"></g><g id="communal-party-layer" display="none" aria-hidden="true" pointer-events="none"></g><g id="communal-rurality-layer" display="none" aria-hidden="true" pointer-events="none"></g><g id="communes-global-layer" display="none" aria-hidden="true" pointer-events="none"></g><g id="rurality-outlines-layer" display="none" aria-hidden="true" pointer-events="none"></g><g id="lakes-layer"></g><g id="metropolis-layer"></g><g id="railways-layer" display="none" pointer-events="none" aria-hidden="true"></g><g id="province-labels-layer"></g><g id="district-labels-layer"></g><g id="canton-labels-layer"></g><g id="metropolis-labels-layer"></g><g id="canton-capitals-layer" display="none" aria-hidden="true"></g><g id="cities-layer" display="none" aria-hidden="true"></g><g id="exandria-communes-layer" display="none" aria-hidden="true" pointer-events="none"></g><g id="exandria-regions-layer" display="none" aria-hidden="true"></g><g id="exandria-cities-layer" display="none" aria-hidden="true"></g></g>
+    </svg>
+    </div>
+    <svg id="province-seats-overlay" class="province-seats-overlay" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Sièges nationaux, provinciaux et de l’étranger"><g id="national-map-seats" pointer-events="none"></g><g id="province-seat-leaders"></g><g id="foreign-map-seats" pointer-events="none"></g><g id="province-seats-layer" pointer-events="none"></g></svg>
+    <svg id="exandria-seat-overlay" class="exandria-seat-overlay" xmlns="http://www.w3.org/2000/svg" role="group" aria-label="Sièges des districts et de la liste nationale d’Exandria" display="none" aria-hidden="true"></svg>
+    <div class="controls" role="group" aria-label="Navigation cartographique">
+      <button id="zoom-in" aria-label="Zoom avant" title="Zoom avant (+)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M12 5v14"/></svg></button>
+      <button id="zoom-out" aria-label="Zoom arrière" title="Zoom arrière (−)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/></svg></button>
+      <button id="fit" aria-label="Afficher tout le territoire" title="Recentrer la carte (0)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5m6 0h5v5m0 6v5h-5m-6 0H4v-5"/></svg></button>
+    </div>
+    <canvas id="weather-wind-canvas" class="weather-wind-canvas" aria-hidden="true" hidden></canvas>
+    <aside id="weather-panel" class="weather-panel" aria-label="Météo mondiale d’Ecalyptos" hidden>
+      <div class="weather-heading"><div><span class="weather-eyebrow">ECALYPTOS</span><strong>Météo mondiale</strong></div><span id="weather-status" class="weather-status">Préparation…</span><button id="weather-collapse" type="button" class="weather-collapse" aria-expanded="true" aria-controls="weather-body" aria-label="Replier les relevés météo">⌄</button></div>
+      <time id="weather-time" class="weather-time"></time>
+      <div id="weather-body">
+        <div class="weather-layers" role="group" aria-label="Données météo"><button id="weather-layer-temperature" type="button" aria-pressed="true">Température</button><button id="weather-layer-wind" type="button" aria-pressed="false">Vent</button><button id="weather-layer-precipitation" type="button" aria-pressed="false">Pluie/neige</button><button id="weather-layer-pressure" type="button" aria-pressed="false">Pression</button></div>
+        <div class="weather-forecast" role="group" aria-label="Horizon météo"><button id="weather-forecast-0" type="button" aria-pressed="true">Maintenant</button><button id="weather-forecast-24" type="button" aria-pressed="false">+24 h</button><button id="weather-forecast-72" type="button" aria-pressed="false">+72 h</button></div>
+        <div class="weather-temperature-key"><span id="weather-key-low">Masses d’air froid</span><span id="weather-key-high">Air chaud</span></div>
+        <div id="weather-color-scale" class="weather-color-scale" role="img" aria-label="Échelle de la couche météo sélectionnée"></div>
+        <div id="weather-scale-labels" class="weather-scale-labels" aria-hidden="true"></div><div id="weather-snow-key" class="weather-snow-key" hidden><i></i> Neige en bleu clair · mm/h en équivalent eau</div>
+        <div id="weather-local-note" class="weather-location" hidden>Moyenne horaire par secteur.</div>
+        <div id="weather-location" class="weather-location">Au centre de la carte</div><div id="weather-regime" class="weather-regime"></div><div id="weather-history" class="weather-location" role="status"></div><div id="weather-surface" class="weather-location"></div><div id="weather-process" class="weather-regime"></div>
+        <div class="weather-readings" aria-live="off"><div><span>Température</span><strong id="weather-temperature">—</strong></div><div><span>Vent venant de</span><strong id="weather-wind">—</strong></div><div><span>Pression</span><strong id="weather-pressure">—</strong></div><div><span>Humidité</span><strong id="weather-humidity">—</strong></div><div><span>Couverture nuageuse</span><strong id="weather-cloud">—</strong></div><div><span id="weather-precipitation-kind">Précipitations</span><strong id="weather-precipitation">—</strong></div></div>
+        <div class="weather-options"><button id="weather-cloud-toggle" type="button" aria-pressed="true" aria-controls="weather-cloud-raster">Nuages</button><button id="weather-front-toggle" type="button" aria-pressed="true" aria-controls="weather-fronts-layer">Fronts</button><button id="weather-major-toggle" type="button" aria-pressed="true" title="Limiter les villes au dézoom ; toutes réapparaissent au zoom">Grandes villes</button></div>
+        <button id="weather-flow-toggle" type="button" class="weather-flow-toggle" aria-pressed="true" aria-controls="weather-wind-canvas"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 8h13c5 0 5-6 1-6M3 12h16M3 16h10c5 0 5 6 1 6"/></svg><span id="weather-flow-label">Flux animés</span></button>
+      </div>
+    </aside>
+    <aside id="exandria-rurality-legend" class="exandria-rurality-legend" aria-label="Nomenclature de ruralité des communes" hidden><strong>Ruralité des communes</strong></aside>
+    <div class="map-scale" id="map-scale" role="img" title="Échelle calée sur Edgarville–Thekovsky : 1 545 km à vol d’oiseau." hidden><span id="scale-label"></span><i class="scale-bar" id="scale-bar" aria-hidden="true"></i></div>
+    <div id="rail-coverage" class="rail-coverage" hidden><strong>98,02 %</strong> de la population desservie<br>TER omnibus · TGV et Intercités<div class="train-service-controls"><button type="button" id="toggle-train-lines" aria-pressed="true">Masquer les lignes</button><details id="train-service-catalogue"><summary>Lignes TGV / Intercités / TER <span id="train-line-count"></span></summary><div class="train-line-filters"><input type="search" id="train-line-search" placeholder="Ville ou numéro" aria-label="Rechercher une ligne"><select id="train-line-kind" aria-label="Type de ligne"><option value="all">Toutes</option><option value="tgv">TGV</option><option value="ic">Intercités</option><option value="ter">TER</option></select></div><div id="train-line-detail" hidden></div><div id="train-line-list"></div><p id="ter-service-hint">TER : les tracés détaillés apparaissent en zoomant.</p></details></div><div class="tunnel-shortcuts"><button type="button" data-rail-tunnel="lgv-tunnel-edgarville-sainte-sophie">Edgarville — Sainte-Sophie ↗</button><button type="button" data-rail-tunnel="lgv-tunnel-taez-sorionne">Taez — Sorionne ↗</button></div></div>
+    <div id="railway-legend" class="railway-legend" aria-label="Légende ferroviaire" hidden><span class="railway-key"><i aria-hidden="true"><svg viewBox="0 0 27 11"><path d="M0 3H27M0 8H27" stroke="#202020" stroke-width="2.4"/><path d="M0 3H27M0 8H27" stroke="#fff" stroke-width="1.2" stroke-dasharray="5.5 5.5"/></svg></i>LGV / TGV</span><span class="railway-key"><i style="border-bottom:2px dashed #7650a5"></i>LGV souterraine</span><span id="railway-legend-intercity" class="railway-key intercity" hidden><i aria-hidden="true"><svg viewBox="0 0 27 11"><path d="M0 5.5H27" stroke="#202020" stroke-width="2.4"/><path d="M0 5.5H27" stroke="#fff" stroke-width="1.2" stroke-dasharray="5.5 5.5"/></svg></i>Intercités</span><span id="railway-legend-ter" class="railway-key ter" hidden><i aria-hidden="true"><svg viewBox="0 0 27 11"><path d="M0 5.5H27" stroke="#202020" stroke-width="1.1"/><path d="M0 5.5H27" stroke="#fff" stroke-width=".45" stroke-dasharray="3 3"/></svg></i>TER omnibus</span></div>
+    <div class="footer"><div id="country-mode-note" class="country-mode-note" hidden>Empire d’Exandria · Politique · 14 régions · 32 543 communes</div><div id="margin-legend" class="margin-legend" hidden><span>Avance sur le 2ᵉ</span><span>0</span><i aria-hidden="true"></i><span>≥ 50 pts</span></div><div class="legend"><i aria-hidden="true"></i><span id="city-count"></span></div><div class="help">Cliquer pour découvrir un territoire<br>Molette pour zoomer · Glisser ou Maj + molette pour défiler</div></div>
+  </main>
+  <div hidden aria-hidden="true"><div id="population-overview"><strong id="known-population"></strong><span id="overseas-population"></span><span id="population-note"></span></div><div id="district-note"></div></div>
+  <aside id="exandria-election-panel" class="exandria-election-panel" aria-labelledby="exandria-election-heading" hidden>
+    <div class="ex-election-toolbar"><span>EMPIRE D’EXANDRIA</span><button id="close-exandria-election-panel" type="button" aria-label="Fermer la simulation">×</button></div>
+    <h2 id="exandria-election-heading">Soirée électorale</h2>
+    <p class="ex-election-intro">721 députés · majorité absolue à 361 sièges</p>
+    <p id="exandria-registered-total" class="ex-election-note">1 277 500 000 inscrits</p>
+    <details id="exandria-election-settings" open>
+      <summary>Paramètres du scrutin</summary>
+      <form id="exandria-election-form">
+        <p id="exandria-participation-draw" class="ex-election-note">Participation tirée au lancement : de 70,00 à 95,00 % des inscrits.</p>
+        <div class="ex-election-settings-grid">
+          <label>Suffrages calculés<input id="exandria-total-votes" type="number" min="1" max="1277500000" step="1" readonly placeholder="Calculé au lancement"></label>
+          <label>Précision · D<input id="exandria-poll-precision" type="number" min="0" step="any" value="300" required></label>
+        </div>
+        <h3>Intentions de vote</h3>
+        <div id="exandria-party-inputs" class="exandria-party-inputs"></div>
+        <div id="exandria-poll-total" class="ex-election-poll-total" aria-live="polite">Total : 0 %</div>
+        <details class="ex-election-advanced"><summary>Réglages avancés</summary>
+          <div class="ex-election-settings-grid">
+            <label>Taille de l’échantillon<input id="exandria-poll-sample-size" type="number" min="1" max="9007199254740991" step="1" value="1000" required></label>
+            <label>Graine · facultative<input id="exandria-election-seed" type="number" min="0" max="4294967295" step="1" placeholder="Automatique"></label>
+          </div>
+          <p>Un seul tirage des voix nationales. Une valeur élevée de D rapproche le résultat du sondage.</p>
+          <details class="ex-election-affinities"><summary>Affinités par région</summary><div class="ex-affinity-scroll"><table><thead id="exandria-region-affinity-head"></thead><tbody id="exandria-region-affinity-inputs"></tbody></table></div></details>
+          <details class="ex-election-affinities"><summary>Affinités par ruralité</summary><div class="ex-affinity-scroll"><table><thead id="exandria-zone-affinity-head"></thead><tbody id="exandria-zone-affinity-inputs"></tbody></table></div></details>
+          <button type="button" id="exandria-reset-affinities" class="ex-secondary-button">Rétablir les coefficients de référence</button>
+        </details>
+        <p id="exandria-affinity-note" class="ex-election-note">Tableau provincial complet : 153 coefficients. Ruralité : 45 coefficients fournis ; zone mixte à compléter.</p>
+        <label class="ex-election-checkbox"><input id="exandria-night-mode" type="checkbox" checked> Dépouillement progressif</label>
+        <button id="exandria-launch-election" type="submit" class="ex-primary-button">Lancer la simulation</button>
+        <button id="exandria-cancel-election" type="button" class="ex-secondary-button" hidden>Annuler le calcul</button>
+        <p id="exandria-election-error" class="ex-election-error" role="alert" hidden></p>
+        <p id="exandria-election-progress" class="ex-election-note" role="status" hidden></p>
+      </form>
+    </details>
+    <section id="exandria-election-live" aria-labelledby="exandria-live-heading" hidden>
+      <div class="ex-election-result-heading"><h3 id="exandria-live-heading">Résultats nationaux</h3><span id="exandria-live-status"></span></div>
+      <div id="exandria-night-controls" class="ex-night-controls" hidden>
+        <button id="exandria-night-pause" type="button">Pause</button>
+        <label>Vitesse<select id="exandria-night-speed"><option value="1">× 1</option><option value="5">× 5</option><option value="10" selected>× 10</option><option value="50">× 50</option><option value="200">× 200</option></select></label>
+        <button id="exandria-night-finish" type="button">Terminer</button>
+      </div>
+      <progress id="exandria-counting-progress" max="100" value="0" aria-label="Avancement du dépouillement"></progress>
+      <p id="exandria-counting-label" class="ex-election-note" aria-live="polite"></p>
+      <section id="exandria-seat-summary" class="ex-seat-summary" aria-labelledby="exandria-seat-heading" hidden>
+        <div class="ex-election-result-heading"><h3 id="exandria-seat-heading">Assemblée</h3><strong id="exandria-assembly-count">0 / 721 sièges</strong></div>
+        <p id="exandria-assembly-majority" class="ex-election-note">Majorité absolue : 361</p>
+        <svg id="exandria-parliament-chart" xmlns="http://www.w3.org/2000/svg" width="360" height="185" viewBox="0 0 360 185" role="img" aria-label="Répartition des 721 sièges de l’Assemblée d’Exandria"></svg>
+        <div id="exandria-leading-party" class="leading-party" aria-live="polite"></div>
+        <table class="ex-seat-table"><caption>Sièges par mode d’attribution</caption><thead><tr><th>Liste</th><th title="Sièges dans les districts">Dist.</th><th title="Liste nationale">Nat.</th><th>Prime</th><th>Total</th></tr></thead><tbody id="exandria-seat-table-body"></tbody></table>
+        <p id="exandria-bonus-summary" class="ex-bonus-summary">Prime majoritaire de 150 sièges : en attente</p>
+      </section>
+
+      <div id="exandria-national-bar" class="ex-national-bar" aria-label="Répartition des voix dans l’ordre politique"></div>
+      <p id="exandria-participation-live" class="ex-election-note">Participation tirée au lancement</p>
+      <div id="exandria-national-results" class="ex-vote-results"></div>
+      <p id="exandria-election-integrity" class="ex-election-note"></p>
+      <details class="ex-region-details"><summary>Résultats des régions et territoires</summary><div id="exandria-region-results"></div></details>
+      <button id="exandria-export-results" type="button" class="ex-secondary-button">Exporter les résultats JSON</button>
+    </section>
+  </aside>
+  <div id="exandria-election-tooltip" class="exandria-vote-tooltip" role="tooltip" hidden></div>
+
+  <aside class="province-card exandria-region-card" id="exandria-region-card" aria-labelledby="exandria-region-card-name" hidden>
+    <button class="card-close" id="close-exandria-region-card" aria-label="Fermer la fiche du territoire" title="Fermer (Échap)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg></button>
+    <div class="card-kicker" id="exandria-region-card-number"></div>
+    <h2 id="exandria-region-card-name" tabindex="-1"></h2>
+    <div class="card-population"><div class="card-section">Population</div><div class="population-value" id="exandria-region-card-population"></div><div class="population-unit" id="exandria-population-unit">habitants</div></div>
+    <p id="exandria-region-card-registered" class="territorial-profile" hidden></p>
+    <svg class="card-map" id="exandria-region-card-map" xmlns="http://www.w3.org/2000/svg" role="img"></svg>
+    <div class="card-section" id="exandria-region-card-city-count"></div>
+    <p class="card-cities" id="exandria-region-card-cities"></p>
+    <div id="exandria-card-election-results" hidden></div>
+    <button class="enclave-link" id="exandria-city-parent-region" hidden>Ouvrir la fiche de la région</button>
+  </aside>
+
+  <aside class="province-card" id="province-card" aria-labelledby="province-card-name" hidden>
+    <button class="card-close" id="close-province-card" aria-label="Fermer la fiche de la province" title="Fermer (Échap)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg></button>
+    <div class="card-kicker" id="province-card-number"></div>
+    <h2 id="province-card-name" tabindex="-1"></h2>
+    <p class="card-district-count" id="card-district-count" hidden></p>
+    <div class="card-population" id="card-population"><div class="card-section">Population</div><div class="population-value" id="province-card-population"></div><div class="population-unit" id="province-population-unit">habitants</div><p class="metropolis-detail" id="province-metropolis" hidden></p></div>
+    <svg class="card-map" id="province-card-map" xmlns="http://www.w3.org/2000/svg" role="img"></svg>
+    <div class="card-section" id="province-card-city-count"></div>
+    <p class="card-cities" id="province-card-cities"></p>
+    <div class="capital-summary" id="canton-capital-summary" hidden><div class="card-section">Chef-lieu du canton</div><button class="enclave-link" id="show-canton-capital"></button><button type="button" class="enclave-link" id="show-canton-communes">Voir la carte des communes</button></div>
+    <div class="city-profile" id="city-profile" hidden><dl id="city-profile-details"></dl><p class="city-profile-note" id="city-profile-population-note">Population municipale non renseignée.</p><button class="enclave-link" id="show-city-canton" hidden>Ouvrir la fiche du canton</button><button class="enclave-link" id="show-city-province">Ouvrir la fiche de la province</button></div>
+    <div class="card-election-results" id="card-election-results" hidden></div>
+    <button class="enclave-link metro-link" id="show-metropolis" hidden>Voir les limites de la métropole</button>
+    <button class="enclave-link" id="show-vatican" hidden>Voir la Principauté du Vatican</button>
+    <button class="enclave-link" id="show-districts" hidden>Voir ses circonscriptions</button>
+    <button class="enclave-link" id="show-cantons" hidden>Voir les cantons concernés</button>
+    <button class="enclave-link" id="show-parent-district" hidden>Ouvrir la fiche de la circonscription</button>
+    <div id="territorial-district-links" hidden></div>
+    <button class="enclave-link" id="show-parent-province" hidden>Ouvrir la fiche de la province</button>
+  </aside>
+  <aside id="election-panel" class="election-panel" aria-labelledby="election-heading">
+    <div class="panel-toolbar"><span class="panel-kicker">SAINT-EMPIRE</span><button id="show-simulation-settings" type="button" aria-controls="simulation-settings" hidden>Paramètres</button><button id="show-live-results" type="button" aria-controls="sidebar-results" hidden>Le direct</button><button id="close-election-panel" type="button" aria-label="Fermer le panneau"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m7 7 10 10M17 7 7 17"/></svg></button></div>
+    <div id="simulation-settings">
+      <div class="election-heading"><h2 id="election-heading">Soirée électorale</h2><span class="assembly-tag">397 sièges</span></div>
+      <p class="election-intro">Configurez le sondage, puis lancez le direct.</p>
+      <details id="election-scenario" class="election-scenario" open>
+        <summary>Paramètres <span id="scenario-status">Prêt à lancer</span></summary>
+        <form id="election-form">
+          <div class="settings-grid">
+            <p id="election-participation-draw" class="method-note" style="grid-column:1/-1">Participation tirée au lancement : de 85,00 à 97,00 % des habitants, tous inscrits au titre du vote familial.</p>
+            <label class="draw-seed-label">Suffrages calculés<input id="total-votes" type="number" min="1" max="2250000000" step="1" readonly placeholder="Calculé au lancement"></label>
+            <label class="draw-seed-label" title="300 par défaut. Plus D est élevé, plus le résultat reste proche du sondage.">Précision du résultat · D<input id="poll-precision" type="number" min="0" step="any" value="300" required aria-describedby="precision-hint"></label>
+          </div>
+          <div class="settings-section-heading"><h3>Intentions de vote</h3><span id="party-count"></span></div>
+          <p id="roster-change-note" class="poll-total-note" hidden>Changer les partis remet la soirée à zéro.</p>
+          <div id="party-inputs" class="party-inputs"></div>
+          <button id="add-election-party" class="party-add" type="button" aria-expanded="false" aria-controls="party-composer"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>Ajouter un parti</button>
+          <div id="party-composer" class="party-composer" role="group" aria-label="Nouveau parti" hidden>
+            <strong class="party-composer-title">Nouveau parti</strong>
+            <label class="draw-seed-label">Nom<input id="new-party-name" type="text" maxlength="90" autocomplete="off" placeholder="Nom du parti"></label>
+            <div class="party-composer-grid">
+              <label class="draw-seed-label">Sigle<input id="new-party-short" type="text" maxlength="14" autocomplete="off" placeholder="Ex. PNE"></label>
+              <label class="draw-seed-label composer-color">Couleur<input id="new-party-color" type="color" value="#6b88a5"></label>
+              <label class="draw-seed-label">Score du sondage (%)<input id="new-party-score" type="number" min="0" max="100" step="any" value="0"></label>
+            </div>
+            <p id="party-composer-error" class="party-composer-error" role="alert" hidden></p>
+            <div class="party-composer-actions"><button id="confirm-election-party" type="button">Ajouter le parti</button><button id="cancel-election-party" type="button">Annuler</button></div>
+          </div>
+          <div id="roster-feedback" class="roster-feedback" role="status" hidden><span id="roster-feedback-text"></span><button id="undo-election-party" type="button">Annuler</button></div>
+          <div class="share-total"><span>Total</span><div class="poll-total-tools"><button id="normalize-shares" type="button">Normaliser</button><strong id="share-total">100 %</strong></div></div>
+          <div id="poll-composition" class="poll-composition" aria-hidden="true"></div>
+          <p id="poll-total-note" class="poll-total-note" hidden>Les scores seront ramenés à 100 % au lancement.</p>
+          <details class="settings-advanced">
+            <summary>Options avancées</summary>
+            <div class="settings-advanced-body">
+              <label class="settings-speed">Vitesse du dépouillement<select id="settings-night-speed"></select></label>
+              <div class="settings-grid">
+                <label class="draw-seed-label">Taille du sondage<input id="poll-sample-size" type="number" min="1" max="9007199254740991" step="1" value="1000" required></label>
+                <label class="draw-seed-label">Graine · facultative<input id="election-seed" type="number" min="0" max="4294967295" step="1" placeholder="Automatique"></label>
+              </div>
+              <p id="precision-hint" class="seed-help">D = 300 par défaut. Une valeur élevée rapproche le résultat du sondage.</p>
+              <details class="affinity-editor"><summary>Implantation dans les provinces</summary><div class="affinity-scroll"><table class="affinity-table"><thead id="province-affinity-head"></thead><tbody id="province-affinity-inputs"></tbody></table></div><button id="reset-province-affinities" type="button">Rétablir les coefficients provinciaux</button></details>
+              <details class="affinity-editor"><summary>Implantation locale</summary><div class="affinity-scroll"><table class="affinity-table"><thead id="affinity-head"></thead><tbody id="affinity-inputs"></tbody></table></div><p id="neutral-affinities-note" class="seed-help"></p><button id="reset-affinities" type="button">Rétablir les coefficients locaux</button></details>
+              <button id="reset-election" class="settings-reset" type="button">Rétablir les partis et les réglages</button>
+            </div>
+          </details>
+          <input id="night-mode" type="checkbox" checked hidden>
+          <div class="settings-footer">
+            <p class="election-error" id="election-error" role="alert" hidden></p>
+            <button class="simulate-button" type="submit"><span>Lancer la soirée électorale</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m-5-5 5 5-5 5"/></svg></button>
+            <p class="settings-footer-note">Résultats révélés au fil du dépouillement</p>
+          </div>
+        </form>
+      </details>
+      <p id="simulation-progress" class="method-note" role="status" hidden></p>
+
+      <div id="election-legacy-output" hidden>
+    <details class="result-details"><summary>Électorat de l’étranger · 7 sièges</summary><div id="foreign-electorate-description" class="method-note"></div><div class="province-table-scroll"><table class="province-results-table"><thead><tr><th>Parti</th><th>Exandria</th><th>Reste du monde</th></tr></thead><tbody id="foreign-affinity-results"></tbody></table></div></details>
+    <div class="map-display"><label for="election-map-mode">Couleurs de la carte</label><select id="election-map-mode"><option value="winner">Parti arrivé en tête</option><option value="rurality">Ruralité des communes</option><option value="neutral">Fond de carte</option></select><div id="rurality-legend" class="rurality-legend" hidden><span id="rurality-min-label">urbain (0)</span><i id="rurality-color-scale"></i><span id="rurality-max-label">Stade 5</span></div><p id="rurality-note" class="rurality-note" hidden>Vue générale : synthèse des communes. Zoomez en mode cantons pour le détail. La métropole conserve sa nomenclature spécifique.</p></div>
+    <section aria-labelledby="assembly-heading" class="assembly-results">
+      <div class="result-title"><h3 id="assembly-heading">La Diète</h3><span id="election-integrity" class="integrity-badge">Voix cohérentes</span></div>
+      <div id="parliament-home"><svg id="parliament-chart" xmlns="http://www.w3.org/2000/svg" width="360" height="185" viewBox="0 0 360 185" role="img" aria-label="Répartition des 397 sièges de la Diète"></svg></div>
+      <div class="assembly-caption"><span>Majorité absolue : <strong>199 sièges</strong></span><span id="national-vote-total"></span></div>
+      <div id="draw-seed-summary" class="draw-seed-summary"></div>
+      <div id="leading-party" class="leading-party"></div>
+      <div class="seat-table-wrap"><table class="seat-table"><caption>Sièges par mode de scrutin</caption><thead><tr><th>Parti</th><th>Voix %</th><th title="150 élus uninominaux">Circ.</th><th title="149 sièges provinciaux et le siège du Vatican">Prov.</th><th title="50 sièges nationaux à la méthode d’Hondt">N50</th><th title="40 sièges nationaux au plus fort reste">N40</th><th title="7 élus de l’étranger">Étr.</th><th>Total</th></tr></thead><tbody id="seat-results"></tbody><tfoot><tr><th>Total attribué</th><td id="seat-footer-percent">100</td><td id="seat-footer-0">150</td><td id="seat-footer-1">150</td><td id="seat-footer-2">50</td><td id="seat-footer-3">40</td><td id="seat-footer-4">7</td><td id="seat-footer-5">397</td></tr></tfoot></table></div>
+    </section>
+    <section class="national-blocks" aria-label="Sièges des listes nationales"><h3>Les listes nationales</h3><div class="national-block-title"><span>Méthode d’Hondt</span><strong>50 sièges</strong></div><div id="national-50" class="seat-squares"></div><div class="national-block-title"><span>Plus fort reste · quota de Hare</span><strong>40 sièges</strong></div><div id="national-40" class="seat-squares"></div></section>
+    <details class="result-details"><summary>Listes provinciales · 149 + 1 siège</summary><div class="province-table-scroll"><table class="province-results-table"><thead><tr><th>Province</th><th>Sièges</th><th>Répartition</th></tr></thead><tbody id="province-seat-results"></tbody></table></div><p class="method-note">L’Archiduché inclut la métropole. Le Vatican dispose d’un siège réservé. Hydraïque conserve son élu uninominal et reçoit 2 sièges provinciaux : un transféré de Sorionne-Tentres, un de Silesia.</p></details>
+    <details class="result-details"><summary>Profils des 715 cantons</summary><div class="profiles-scroll"><table class="profiles-table"><thead><tr><th>Canton</th><th>Profil</th><th>Stade</th><th>Éloignement</th></tr></thead><tbody id="canton-profile-results"></tbody></table></div><p class="method-note">Un stade par voisinage terrestre depuis une ville majeure ou un canton côtier urbain des circonscriptions 17, 20 et 21. Le calcul depuis Edgarville centre continue au-delà de la métropole ; seules ses catégories intérieures restent propres. Maximum : extrêmement rural (5).</p></details>
+    <details class="result-details"><summary>Résultats de l’étranger · 3 + 4 sièges</summary><div class="province-table-scroll"><table class="province-results-table"><thead><tr><th>Électorat</th><th>Inscrits</th><th>Voix</th><th>Sièges</th><th>Répartition</th></tr></thead><tbody id="foreign-seat-results"></tbody></table></div></details>
+    <details class="result-details"><summary>Synthèse des circonscriptions et métropole</summary><div class="profiles-scroll"><table class="profiles-table"><thead><tr><th>Circonscription</th><th>Profil</th><th>Stade moyen</th><th>Couronne</th></tr></thead><tbody id="district-profile-results"></tbody></table></div></details>
+    <details class="result-details"><summary>Règles et hypothèses du modèle</summary><div id="election-method" class="election-method"></div></details>
+    <p id="municipal-election-status" class="method-note" role="status">Préparation des résultats communaux…</p>
+
+
+      </div>
+    </div>
+    <section id="sidebar-results" aria-labelledby="live-assembly-heading" hidden>
+      <div class="result-title"><h2 id="live-assembly-heading">La Diète</h2><span id="sidebar-state"></span></div>
+      <section id="night-panel" class="night-panel" aria-label="Dépouillement" hidden>
+        <span id="night-state" hidden></span>
+        <div class="night-progress-label"><strong id="night-percent">0,00 %</strong><span id="night-total">En attente</span></div>
+        <div id="night-progress" class="night-progress" role="progressbar" aria-label="Voix dépouillées" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><i id="night-progress-fill"></i></div>
+        <p id="night-phase" class="method-note"></p>
+        <div class="night-actions"><button id="night-pause" type="button" disabled>Pause</button><button id="night-step" type="button" disabled>Un lot</button><button id="night-replay" type="button" disabled>Rejouer</button></div>
+        <label class="night-speed-label">Vitesse <select id="night-speed"><option value="0.25">0,25× · ralenti</option><option value="0.5">0,5×</option><option value="1">1× · un lot/seconde</option><option value="2">2×</option><option value="5">5×</option><option value="10">10×</option><option value="25">25×</option><option value="50">50×</option><option value="100">100×</option><option value="250">250×</option><option value="500">500×</option><option value="1000">1 000×</option></select></label>
+        <details class="night-last"><summary>Dernier dépouillement</summary><p id="night-batch" class="method-note"></p><ol id="night-last-list"></ol></details>
+        <span id="night-metropole-share" hidden></span><div id="night-vote-bar" class="night-vote-bar" hidden></div>
+      </section>
+      <div id="sidebar-parliament"></div>
+      <div class="sidebar-count"><span>Majorité : 199 sièges</span><span id="sidebar-seats"></span></div>
+      <section class="live-votes" aria-labelledby="sidebar-votes-heading"><div class="sidebar-count"><h3 id="sidebar-votes-heading">Voix nationales</h3><span id="sidebar-counted"></span></div><p id="election-participation-live" class="method-note">Participation tirée au lancement</p><div id="night-national-votes"></div></section>
+    <div class="election-exports"><button id="export-election-json">Résultats JSON</button><button id="export-election-csv">Détail CSV</button><button id="export-parliament-svg">Hémicycle SVG</button><button id="export-municipal-json" disabled>Communes JSON</button><button id="export-municipal-csv" disabled>Communes CSV</button></div>
+    </section>
+  </aside>
+  <div id="election-tooltip" class="election-tooltip" hidden></div>
+
+  <section class="communes-overlay" id="communes-dialog" role="dialog" aria-modal="true" aria-labelledby="communes-title" hidden>
+    <div class="communes-window">
+      <div class="communes-header">
+        <div><div class="communes-eyebrow">Découpage communal</div><h2 id="communes-title">Communes du canton</h2><p id="communes-subtitle"></p></div>
+        <div class="communes-actions"><button id="export-communes" class="export" disabled>Exporter GeoJSON</button><button id="close-communes" class="communes-close" aria-label="Fermer la carte des communes" title="Fermer (Échap)">×</button></div>
+      </div>
+      <div class="communes-content">
+        <div class="communes-map-wrap" id="communes-map-wrap">
+          <svg id="communes-map" xmlns="http://www.w3.org/2000/svg" role="group" aria-label="Carte des communes du canton" tabindex="0"><g id="communes-world"></g></svg>
+          <div class="communes-controls" role="group" aria-label="Navigation dans le canton"><button id="communes-zoom-in" aria-label="Agrandir">+</button><button id="communes-zoom-out" aria-label="Réduire">−</button><button id="communes-fit" aria-label="Recentrer le canton">⌖</button></div>
+          <div class="communes-status" id="communes-status" role="status" aria-live="polite">Chargement des communes…</div>
+          <div class="communes-error" id="communes-error" role="alert" hidden><p>Le découpage de ce canton n’a pas pu être chargé.</p><p>Conservez le dossier « communes » à côté du fichier index.html.</p><button id="communes-retry">Réessayer</button></div>
+          <div class="communes-map-footer"><span id="communes-scale"></span><span>Molette : zoom · Glisser : déplacer</span></div>
+        </div>
+        <aside class="communes-information">
+          <div class="communes-eyebrow">Le canton</div><div class="communes-total" id="communes-total"></div><p class="communes-context" id="communes-context"></p>
+          <div class="communes-selection" aria-live="polite"><div class="communes-eyebrow">Commune sélectionnée</div><h3 id="commune-name">Explorer la carte</h3><p id="commune-detail">Cliquez sur une commune pour afficher son nom et sa superficie.</p><p id="commune-cities"></p></div>
+          <div class="communes-legend"><i></i>Frontières communales<span id="communes-central-key" hidden>La grande commune centrale est indiquée en vert.</span><span>Zoomez pour lire les noms des communes.</span></div>
+          <button class="enclave-link" id="communes-return">Revenir à la carte générale</button>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <div class="toast" id="toast" role="status"></div>
+  <!-- Source géographique autonome. Les coordonnées sont conventionnelles et
+       représentent un monde fictif : elles n’indiquent aucun emplacement réel.
+       Pour ajouter des subdivisions, utiliser la couche subdivisions-layer et
+       window.Edgarville.setSubdivisions(featureCollection). -->
+  
+  <script>window.MapPageCountry="exandria";</script>
+  <script src="app/calendar-clock.js" defer></script>
+  <script src="app/page-navigation.js" defer></script>
+  <script src="app/map-styles.js?v=weather-v5-1" defer></script>
+  <script src="app/worker-sources.js" defer></script>
+  <script src="app/shared-data.js" defer></script>
+  <script src="app/exandria-data.js" defer></script>
+  <script src="app/far-east-data.js?v=sanqutresie-1" defer></script>
+  <script src="app/southern-continent-data.js" defer></script>
+  <script src="app/northern-continent-data.js?v=boreal-names-1" defer></script>
+  <script src="app/polar-continent-data.js?v=polar-country-names-1" defer></script>
+  <script src="app/western-places-data.js?v=western-names-1" defer></script>
+  <script src="app/eastern-places-data.js?v=eastern-cities-1" defer></script>
+  <script src="app/ice-cap-data.js?v=northern-8" defer></script>
+  <script src="app/world-placement.js?v=sunnington-1" defer></script>
+  <script id="metro-geometry" src="app/engines/metro-geometry.js" defer></script>
+  <script id="metro-frame-engine" src="app/engines/metro-frame-engine.js" defer></script>
+  <script id="participation-engine" src="app/engines/participation-engine.js" defer></script>
+  <script id="election-engine" src="app/engines/election-engine.js" defer></script>
+  <script id="municipal-election-engine" src="app/engines/municipal-election-engine.js" defer></script>
+  <script id="poll-engine" src="app/engines/poll-engine.js" defer></script>
+  <script id="election-night-engine" src="app/engines/election-night-engine.js" defer></script>
+  <script id="exandria-district-engine" src="app/engines/exandria-district-engine.js" defer></script>
+  <script id="exandria-seat-engine" src="app/engines/exandria-seat-engine.js" defer></script>
+  <script id="exandria-election-engine" src="app/engines/exandria-election-engine.js" defer></script>
+  <script src="app/planisphere.js" defer></script>
+  <script src="app/atlas-design-data.js?v=eastern-cities-1" defer></script>
+  <script src="app/weather-terrain-data.js?v=weather-v5-1" defer></script>
+  <script src="app/weather-surface-data.js?v=weather-v5-1" defer></script>
+  <script src="app/engines/weather-engine.js?v=weather-v5-1" defer></script>
+  <script src="app/weather-state.js?v=weather-v5-1" defer></script>
+  <script src="app/weather.js?v=weather-v5-1" defer></script>
+  <script src="app/atlas-design.js?v=weather-v5-1" defer></script>
+  <script src="app/runtime.js?v=weather-v5-1" defer></script>
+</body>
+</html>

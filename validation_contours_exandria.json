@@ -1,0 +1,278 @@
+{
+  "status": "PASS",
+  "regions": 14,
+  "communes": 32543,
+  "districts": 173,
+  "rurality_stages": 6,
+  "source_geometry_and_elections_unchanged": true,
+  "regions_validation": [
+    {
+      "region": 1,
+      "communes": 3589,
+      "empty_display_cells": 5,
+      "faces": 3588,
+      "gap_area": 0,
+      "overlap_area": 2.9103830456733704e-11,
+      "maximum_boundary_shift": 2.05795798296956,
+      "smooth_land_area": 69056.61841371963,
+      "source_digest": "fd61a2f291f6ea94fe83840086d1df59cff7552bfc250482eacf448bbf5fc067",
+      "bounds": [
+        203,
+        39,
+        637,
+        424.4
+      ],
+      "tiles": 72
+    },
+    {
+      "region": 2,
+      "communes": 4257,
+      "empty_display_cells": 5,
+      "faces": 4254,
+      "gap_area": 0,
+      "overlap_area": -2.6193447411060333e-10,
+      "maximum_boundary_shift": 2.1290629971808506,
+      "smooth_land_area": 84433.6123760635,
+      "source_digest": "13f04c20331972490e47411af87e0ea16444d0fa03e8d9c63f0736b66ad9667a",
+      "bounds": [
+        464.978,
+        318.388,
+        937.679422,
+        915.7787
+      ],
+      "tiles": 80
+    },
+    {
+      "region": 3,
+      "communes": 5471,
+      "empty_display_cells": 10,
+      "faces": 5465,
+      "gap_area": 0,
+      "overlap_area": -7.275957614183426e-11,
+      "maximum_boundary_shift": 2.1936231795495225,
+      "smooth_land_area": 102258.00503556478,
+      "source_digest": "8cfd822787f58d522e76b36406b761ca0670551b6f060533a35a4af5b9261f08",
+      "bounds": [
+        556.5316,
+        223.818876,
+        1005.257674,
+        765.114
+      ],
+      "tiles": 98
+    },
+    {
+      "region": 4,
+      "communes": 2389,
+      "empty_display_cells": 0,
+      "faces": 2397,
+      "gap_area": 0,
+      "overlap_area": -4.3655745685100555e-11,
+      "maximum_boundary_shift": 2.1258540184107058,
+      "smooth_land_area": 53650.24331542123,
+      "source_digest": "defd3065fbe0b5543c47eb2465b903069fe095994f1d05d37d1ead36814d5997",
+      "bounds": [
+        602,
+        87,
+        1075.9559,
+        327.8704
+      ],
+      "tiles": 53
+    },
+    {
+      "region": 5,
+      "communes": 4578,
+      "empty_display_cells": 3,
+      "faces": 4584,
+      "gap_area": 0,
+      "overlap_area": 8.731149137020111e-11,
+      "maximum_boundary_shift": 2.157293371935564,
+      "smooth_land_area": 95671.95821638283,
+      "source_digest": "3d07c85fd3877c51aee527b76ca98791fe759513bc8b5a0755d3ffac1588d241",
+      "bounds": [
+        957.9528,
+        176,
+        1321.4445,
+        747.021711
+      ],
+      "tiles": 91
+    },
+    {
+      "region": 6,
+      "communes": 449,
+      "empty_display_cells": 0,
+      "faces": 450,
+      "gap_area": 0,
+      "overlap_area": 0,
+      "maximum_boundary_shift": 9.999999974752427e-7,
+      "smooth_land_area": 8295.499986069937,
+      "source_digest": "cb9e1741211cc4e3ce8f8a45460aae79f6a45d5e8a6eea811651925ad928f330",
+      "bounds": [
+        1060,
+        45,
+        1293,
+        142
+      ],
+      "tiles": 16
+    },
+    {
+      "region": 7,
+      "communes": 2059,
+      "empty_display_cells": 0,
+      "faces": 2060,
+      "gap_area": 0,
+      "overlap_area": 9.458744898438454e-11,
+      "maximum_boundary_shift": 1.7753711922369513,
+      "smooth_land_area": 65179.436354537655,
+      "source_digest": "7e5225476f84a9682d650d78fae23ec555f9cf007d42626bcd63fd555b71d02c",
+      "bounds": [
+        1183.423,
+        226,
+        1455,
+        719
+      ],
+      "tiles": 64
+    },
+    {
+      "region": 8,
+      "communes": 953,
+      "empty_display_cells": 0,
+      "faces": 954,
+      "gap_area": 0,
+      "overlap_area": -7.275957614183426e-12,
+      "maximum_boundary_shift": 9.99999883788405e-7,
+      "smooth_land_area": 10984.999996648197,
+      "source_digest": "29ab364eba565c305adeb40ef50c45eeb199b56f474f2ec4c2aeff6ae04e6680",
+      "bounds": [
+        1277,
+        741,
+        1400,
+        912
+      ],
+      "tiles": 15
+    },
+    {
+      "region": 9,
+      "communes": 5108,
+      "empty_display_cells": 0,
+      "faces": 5115,
+      "gap_area": 0,
+      "overlap_area": 8.731149137020111e-11,
+      "maximum_boundary_shift": 2.1104175686086424,
+      "smooth_land_area": 105724.49979392445,
+      "source_digest": "357d49396d16c19beb5023b2c4510d885626ef419ea21409cdf6e2851c1375fb",
+      "bounds": [
+        918.9697,
+        650.37561,
+        1364,
+        1120
+      ],
+      "tiles": 93
+    },
+    {
+      "region": 10,
+      "communes": 1075,
+      "empty_display_cells": 0,
+      "faces": 1075,
+      "gap_area": 0,
+      "overlap_area": 0,
+      "maximum_boundary_shift": 2.1290629971808506,
+      "smooth_land_area": 18645.409707167655,
+      "source_digest": "8b1b53a84e72f50119c60fca7a2b1b2504059211984d7f765bc262bc50499695",
+      "bounds": [
+        866.15,
+        905.2427,
+        1003.001491,
+        1140
+      ],
+      "tiles": 25
+    },
+    {
+      "region": 11,
+      "communes": 322,
+      "empty_display_cells": 0,
+      "faces": 324,
+      "gap_area": 0,
+      "overlap_area": 0,
+      "maximum_boundary_shift": 9.99999883788405e-7,
+      "smooth_land_area": 4119.999999026622,
+      "source_digest": "2e0148c551ccc9131a55ddd51b7d6af87db7bbe9fecc517f3faa96432dc69250",
+      "bounds": [
+        917,
+        1142,
+        1201,
+        1340
+      ],
+      "tiles": 17
+    },
+    {
+      "region": 12,
+      "communes": 118,
+      "empty_display_cells": 0,
+      "faces": 121,
+      "gap_area": 0,
+      "overlap_area": -1.3642420526593924e-12,
+      "maximum_boundary_shift": 1.2004748326261816,
+      "smooth_land_area": 2392.7169908314154,
+      "source_digest": "f3694ba9ea2292c91e721f16b96b881dec53a15c3c972660f9e207584fac2471",
+      "bounds": [
+        -1925,
+        848,
+        -1677.13436,
+        1053
+      ],
+      "tiles": 9
+    },
+    {
+      "region": 14,
+      "communes": 330,
+      "empty_display_cells": 0,
+      "faces": 334,
+      "gap_area": 0,
+      "overlap_area": 1.8189894035458565e-12,
+      "maximum_boundary_shift": 1.9927628173267675,
+      "smooth_land_area": 11064.07240279801,
+      "source_digest": "c7e8d8ee68241293f21ae0167b2a5829baab14cd3e939ec4786927bb2b39b545",
+      "bounds": [
+        3228,
+        1160.160494,
+        3334.776503,
+        1332
+      ],
+      "tiles": 16
+    },
+    {
+      "region": 15,
+      "communes": 1845,
+      "empty_display_cells": 1,
+      "faces": 1851,
+      "gap_area": 0,
+      "overlap_area": -1.4551915228366852e-11,
+      "maximum_boundary_shift": 2.184313431419812,
+      "smooth_land_area": 92785.13668334737,
+      "source_digest": "b8b4a1c5664c35c61a6afe93a7e1cbce3c688d6ce3cf1c0e5c21432b6c946cf0",
+      "bounds": [
+        1740,
+        587.054428,
+        2225,
+        999.897659
+      ],
+      "tiles": 88
+    }
+  ],
+  "ui_validation": {
+    "continuous_region_hit_shapes_and_mini_maps": true,
+    "continuous_country_previews": true,
+    "updated_district_previews": true,
+    "new_coastal_land_clickable": true,
+    "geography_and_all_rurality_categories": true,
+    "city_points_still_hidden": true,
+    "result_tooltips_and_counted_seats": true,
+    "source_geometries_populations_and_elections_preserved": true
+  },
+  "rurality_render": {
+    "path_bytes": 2887746,
+    "internal_simplification_tolerance": 0.12,
+    "coasts_preserved": true,
+    "land_outline_area_error": 0
+  }
+}

@@ -1,0 +1,1057 @@
+{
+  "status": "PASS",
+  "districts": 173,
+  "communes": 32543,
+  "border_samples": 528439,
+  "maximum_distance_to_commune_boundary": 0.00007071067802051619,
+  "previous_analema_maximum_distance": 0.271592881622477,
+  "independent_simplification_removed": true,
+  "assignments_and_populations_unchanged": true,
+  "district_checks": [
+    {
+      "district": "exandria-district-014",
+      "communes_checked": 38,
+      "border_samples": 699,
+      "maximum_distance_to_commune_boundary": 0.00006392230460397859
+    },
+    {
+      "district": "exandria-district-004",
+      "communes_checked": 46,
+      "border_samples": 1121,
+      "maximum_distance_to_commune_boundary": 0.00006554570748166757
+    },
+    {
+      "district": "exandria-district-008",
+      "communes_checked": 59,
+      "border_samples": 1459,
+      "maximum_distance_to_commune_boundary": 0.00006789698077639101
+    },
+    {
+      "district": "exandria-district-161",
+      "communes_checked": 369,
+      "border_samples": 2433,
+      "maximum_distance_to_commune_boundary": 0.00006716218011900518
+    },
+    {
+      "district": "exandria-district-006",
+      "communes_checked": 530,
+      "border_samples": 7206,
+      "maximum_distance_to_commune_boundary": 0.00007000714255633945
+    },
+    {
+      "district": "exandria-district-018",
+      "communes_checked": 392,
+      "border_samples": 4117,
+      "maximum_distance_to_commune_boundary": 0.00007050097782496112
+    },
+    {
+      "district": "exandria-district-019",
+      "communes_checked": 484,
+      "border_samples": 3558,
+      "maximum_distance_to_commune_boundary": 0.00006645948216038545
+    },
+    {
+      "district": "exandria-district-002",
+      "communes_checked": 361,
+      "border_samples": 4342,
+      "maximum_distance_to_commune_boundary": 0.00006929244813146679
+    },
+    {
+      "district": "exandria-district-007",
+      "communes_checked": 293,
+      "border_samples": 6162,
+      "maximum_distance_to_commune_boundary": 0.00006859300254615831
+    },
+    {
+      "district": "exandria-district-072",
+      "communes_checked": 373,
+      "border_samples": 4700,
+      "maximum_distance_to_commune_boundary": 0.00007000714247676678
+    },
+    {
+      "district": "exandria-district-010",
+      "communes_checked": 48,
+      "border_samples": 1363,
+      "maximum_distance_to_commune_boundary": 0.00006785605899487178
+    },
+    {
+      "district": "exandria-district-017",
+      "communes_checked": 122,
+      "border_samples": 2471,
+      "maximum_distance_to_commune_boundary": 0.00006660330321368062
+    },
+    {
+      "district": "exandria-district-016",
+      "communes_checked": 90,
+      "border_samples": 1509,
+      "maximum_distance_to_commune_boundary": 0.00007050097782496112
+    },
+    {
+      "district": "exandria-district-009",
+      "communes_checked": 91,
+      "border_samples": 2003,
+      "maximum_distance_to_commune_boundary": 0.00006785605899487178
+    },
+    {
+      "district": "exandria-district-013",
+      "communes_checked": 149,
+      "border_samples": 2838,
+      "maximum_distance_to_commune_boundary": 0.00007000714247676678
+    },
+    {
+      "district": "exandria-district-003",
+      "communes_checked": 57,
+      "border_samples": 1457,
+      "maximum_distance_to_commune_boundary": 0.00006325345836778947
+    },
+    {
+      "district": "exandria-district-001",
+      "communes_checked": 143,
+      "border_samples": 2516,
+      "maximum_distance_to_commune_boundary": 0.00006929244813146679
+    },
+    {
+      "district": "exandria-district-012",
+      "communes_checked": 99,
+      "border_samples": 3860,
+      "maximum_distance_to_commune_boundary": 0.00007000714247676678
+    },
+    {
+      "district": "exandria-district-015",
+      "communes_checked": 44,
+      "border_samples": 1137,
+      "maximum_distance_to_commune_boundary": 0.00006505209111851247
+    },
+    {
+      "district": "exandria-district-011",
+      "communes_checked": 175,
+      "border_samples": 4100,
+      "maximum_distance_to_commune_boundary": 0.00007000714255633945
+    },
+    {
+      "district": "exandria-district-005",
+      "communes_checked": 82,
+      "border_samples": 1989,
+      "maximum_distance_to_commune_boundary": 0.00006833791539382638
+    },
+    {
+      "district": "exandria-district-079",
+      "communes_checked": 485,
+      "border_samples": 5203,
+      "maximum_distance_to_commune_boundary": 0.00007000714247676678
+    },
+    {
+      "district": "exandria-district-037",
+      "communes_checked": 53,
+      "border_samples": 1145,
+      "maximum_distance_to_commune_boundary": 0.00006726812022608813
+    },
+    {
+      "district": "exandria-district-030",
+      "communes_checked": 44,
+      "border_samples": 1137,
+      "maximum_distance_to_commune_boundary": 0.00006789698077639101
+    },
+    {
+      "district": "exandria-district-024",
+      "communes_checked": 22,
+      "border_samples": 881,
+      "maximum_distance_to_commune_boundary": 0.00006720863038919809
+    },
+    {
+      "district": "exandria-district-042",
+      "communes_checked": 418,
+      "border_samples": 4434,
+      "maximum_distance_to_commune_boundary": 0.00006931089379040463
+    },
+    {
+      "district": "exandria-district-138",
+      "communes_checked": 201,
+      "border_samples": 5262,
+      "maximum_distance_to_commune_boundary": 0.00006859300254615831
+    },
+    {
+      "district": "exandria-district-036",
+      "communes_checked": 420,
+      "border_samples": 8066,
+      "maximum_distance_to_commune_boundary": 0.00006859300254615831
+    },
+    {
+      "district": "exandria-district-057",
+      "communes_checked": 343,
+      "border_samples": 5983,
+      "maximum_distance_to_commune_boundary": 0.00006931089379040463
+    },
+    {
+      "district": "exandria-district-027",
+      "communes_checked": 449,
+      "border_samples": 6316,
+      "maximum_distance_to_commune_boundary": 0.00006862127914314028
+    },
+    {
+      "district": "exandria-district-043",
+      "communes_checked": 216,
+      "border_samples": 4706,
+      "maximum_distance_to_commune_boundary": 0.00006719107333938905
+    },
+    {
+      "district": "exandria-district-033",
+      "communes_checked": 305,
+      "border_samples": 3586,
+      "maximum_distance_to_commune_boundary": 0.00006788225098329982
+    },
+    {
+      "district": "exandria-district-045",
+      "communes_checked": 333,
+      "border_samples": 5965,
+      "maximum_distance_to_commune_boundary": 0.00006860682751544884
+    },
+    {
+      "district": "exandria-district-020",
+      "communes_checked": 397,
+      "border_samples": 4978,
+      "maximum_distance_to_commune_boundary": 0.00006789698077639101
+    },
+    {
+      "district": "exandria-district-041",
+      "communes_checked": 288,
+      "border_samples": 6551,
+      "maximum_distance_to_commune_boundary": 0.00006720863042810377
+    },
+    {
+      "district": "exandria-district-023",
+      "communes_checked": 172,
+      "border_samples": 3122,
+      "maximum_distance_to_commune_boundary": 0.00006862127914314028
+    },
+    {
+      "district": "exandria-district-028",
+      "communes_checked": 289,
+      "border_samples": 3794,
+      "maximum_distance_to_commune_boundary": 0.00006788225098329982
+    },
+    {
+      "district": "exandria-district-025",
+      "communes_checked": 129,
+      "border_samples": 2771,
+      "maximum_distance_to_commune_boundary": 0.0000685443257783374
+    },
+    {
+      "district": "exandria-district-035",
+      "communes_checked": 266,
+      "border_samples": 3140,
+      "maximum_distance_to_commune_boundary": 0.00006859300254615831
+    },
+    {
+      "district": "exandria-district-034",
+      "communes_checked": 194,
+      "border_samples": 4673,
+      "maximum_distance_to_commune_boundary": 0.0000678379810169586
+    },
+    {
+      "district": "exandria-district-039",
+      "communes_checked": 85,
+      "border_samples": 2201,
+      "maximum_distance_to_commune_boundary": 0.00006929646454210237
+    },
+    {
+      "district": "exandria-district-040",
+      "communes_checked": 278,
+      "border_samples": 3558,
+      "maximum_distance_to_commune_boundary": 0.00006929646454210237
+    },
+    {
+      "district": "exandria-district-026",
+      "communes_checked": 120,
+      "border_samples": 2017,
+      "maximum_distance_to_commune_boundary": 0.00006720863038919809
+    },
+    {
+      "district": "exandria-district-031",
+      "communes_checked": 57,
+      "border_samples": 1329,
+      "maximum_distance_to_commune_boundary": 0.00006593817326080786
+    },
+    {
+      "district": "exandria-district-021",
+      "communes_checked": 87,
+      "border_samples": 2257,
+      "maximum_distance_to_commune_boundary": 0.00006859300262737148
+    },
+    {
+      "district": "exandria-district-038",
+      "communes_checked": 35,
+      "border_samples": 1187,
+      "maximum_distance_to_commune_boundary": 0.00006551989387838932
+    },
+    {
+      "district": "exandria-district-144",
+      "communes_checked": 336,
+      "border_samples": 6451,
+      "maximum_distance_to_commune_boundary": 0.00006931089379040463
+    },
+    {
+      "district": "exandria-district-029",
+      "communes_checked": 51,
+      "border_samples": 1249,
+      "maximum_distance_to_commune_boundary": 0.0000654173919286442
+    },
+    {
+      "district": "exandria-district-022",
+      "communes_checked": 64,
+      "border_samples": 1569,
+      "maximum_distance_to_commune_boundary": 0.0000685443257783374
+    },
+    {
+      "district": "exandria-district-032",
+      "communes_checked": 47,
+      "border_samples": 1553,
+      "maximum_distance_to_commune_boundary": 0.00006789698077639101
+    },
+    {
+      "district": "exandria-district-158",
+      "communes_checked": 191,
+      "border_samples": 2602,
+      "maximum_distance_to_commune_boundary": 0.00006826663341530868
+    },
+    {
+      "district": "exandria-district-064",
+      "communes_checked": 27,
+      "border_samples": 945,
+      "maximum_distance_to_commune_boundary": 0.00006511528238062426
+    },
+    {
+      "district": "exandria-district-173",
+      "communes_checked": 48,
+      "border_samples": 1201,
+      "maximum_distance_to_commune_boundary": 0.00006789698077639101
+    },
+    {
+      "district": "exandria-district-049",
+      "communes_checked": 19,
+      "border_samples": 849,
+      "maximum_distance_to_commune_boundary": 0.00006685858651583869
+    },
+    {
+      "district": "exandria-district-046",
+      "communes_checked": 446,
+      "border_samples": 6975,
+      "maximum_distance_to_commune_boundary": 0.00007000714247676678
+    },
+    {
+      "district": "exandria-district-067",
+      "communes_checked": 266,
+      "border_samples": 6464,
+      "maximum_distance_to_commune_boundary": 0.00006964575627567025
+    },
+    {
+      "district": "exandria-district-052",
+      "communes_checked": 367,
+      "border_samples": 6421,
+      "maximum_distance_to_commune_boundary": 0.00006700356164039972
+    },
+    {
+      "district": "exandria-district-073",
+      "communes_checked": 174,
+      "border_samples": 4915,
+      "maximum_distance_to_commune_boundary": 0.0000672086304099196
+    },
+    {
+      "district": "exandria-district-044",
+      "communes_checked": 244,
+      "border_samples": 5025,
+      "maximum_distance_to_commune_boundary": 0.00007000714247676678
+    },
+    {
+      "district": "exandria-district-068",
+      "communes_checked": 466,
+      "border_samples": 5612,
+      "maximum_distance_to_commune_boundary": 0.00006730853262976454
+    },
+    {
+      "district": "exandria-district-054",
+      "communes_checked": 415,
+      "border_samples": 5299,
+      "maximum_distance_to_commune_boundary": 0.00006859300254615831
+    },
+    {
+      "district": "exandria-district-069",
+      "communes_checked": 604,
+      "border_samples": 7488,
+      "maximum_distance_to_commune_boundary": 0.00006859300254615831
+    },
+    {
+      "district": "exandria-district-053",
+      "communes_checked": 607,
+      "border_samples": 6547,
+      "maximum_distance_to_commune_boundary": 0.00006726812022608813
+    },
+    {
+      "district": "exandria-district-055",
+      "communes_checked": 98,
+      "border_samples": 1189,
+      "maximum_distance_to_commune_boundary": 0.00006789698077639101
+    },
+    {
+      "district": "exandria-district-056",
+      "communes_checked": 102,
+      "border_samples": 1987,
+      "maximum_distance_to_commune_boundary": 0.00006772116195882085
+    },
+    {
+      "district": "exandria-district-062",
+      "communes_checked": 186,
+      "border_samples": 2365,
+      "maximum_distance_to_commune_boundary": 0.00006648308054726609
+    },
+    {
+      "district": "exandria-district-066",
+      "communes_checked": 63,
+      "border_samples": 1441,
+      "maximum_distance_to_commune_boundary": 0.00006789698077639101
+    },
+    {
+      "district": "exandria-district-047",
+      "communes_checked": 103,
+      "border_samples": 2385,
+      "maximum_distance_to_commune_boundary": 0.0000670401647110596
+    },
+    {
+      "district": "exandria-district-065",
+      "communes_checked": 68,
+      "border_samples": 1259,
+      "maximum_distance_to_commune_boundary": 0.00006789698077639101
+    },
+    {
+      "district": "exandria-district-058",
+      "communes_checked": 60,
+      "border_samples": 3073,
+      "maximum_distance_to_commune_boundary": 0.00006717160184671556
+    },
+    {
+      "district": "exandria-district-060",
+      "communes_checked": 219,
+      "border_samples": 2555,
+      "maximum_distance_to_commune_boundary": 0.00006614670976938274
+    },
+    {
+      "district": "exandria-district-051",
+      "communes_checked": 96,
+      "border_samples": 1825,
+      "maximum_distance_to_commune_boundary": 0.00006726812022608813
+    },
+    {
+      "district": "exandria-district-050",
+      "communes_checked": 103,
+      "border_samples": 1813,
+      "maximum_distance_to_commune_boundary": 0.00006584447225394992
+    },
+    {
+      "district": "exandria-district-063",
+      "communes_checked": 23,
+      "border_samples": 651,
+      "maximum_distance_to_commune_boundary": 0.00006576473218455772
+    },
+    {
+      "district": "exandria-district-059",
+      "communes_checked": 39,
+      "border_samples": 2637,
+      "maximum_distance_to_commune_boundary": 0.00006964575627567025
+    },
+    {
+      "district": "exandria-district-048",
+      "communes_checked": 100,
+      "border_samples": 1923,
+      "maximum_distance_to_commune_boundary": 0.00006578047433027655
+    },
+    {
+      "district": "exandria-district-061",
+      "communes_checked": 17,
+      "border_samples": 1733,
+      "maximum_distance_to_commune_boundary": 0.00006717160184671556
+    },
+    {
+      "district": "exandria-district-071",
+      "communes_checked": 130,
+      "border_samples": 2861,
+      "maximum_distance_to_commune_boundary": 0.00006782768682552552
+    },
+    {
+      "district": "exandria-district-077",
+      "communes_checked": 185,
+      "border_samples": 3952,
+      "maximum_distance_to_commune_boundary": 0.00006808312372033189
+    },
+    {
+      "district": "exandria-district-082",
+      "communes_checked": 148,
+      "border_samples": 1777,
+      "maximum_distance_to_commune_boundary": 0.00006808714750037707
+    },
+    {
+      "district": "exandria-district-074",
+      "communes_checked": 116,
+      "border_samples": 2097,
+      "maximum_distance_to_commune_boundary": 0.00007000714247676678
+    },
+    {
+      "district": "exandria-district-080",
+      "communes_checked": 72,
+      "border_samples": 945,
+      "maximum_distance_to_commune_boundary": 0.00006663168749332654
+    },
+    {
+      "district": "exandria-district-070",
+      "communes_checked": 133,
+      "border_samples": 1715,
+      "maximum_distance_to_commune_boundary": 0.0000660526184345135
+    },
+    {
+      "district": "exandria-district-076",
+      "communes_checked": 88,
+      "border_samples": 1282,
+      "maximum_distance_to_commune_boundary": 0.00006579513661369575
+    },
+    {
+      "district": "exandria-district-104",
+      "communes_checked": 519,
+      "border_samples": 7331,
+      "maximum_distance_to_commune_boundary": 0.00006730853262976454
+    },
+    {
+      "district": "exandria-district-075",
+      "communes_checked": 168,
+      "border_samples": 3170,
+      "maximum_distance_to_commune_boundary": 0.00006808312372033189
+    },
+    {
+      "district": "exandria-district-078",
+      "communes_checked": 149,
+      "border_samples": 3025,
+      "maximum_distance_to_commune_boundary": 0.0000686221538446374
+    },
+    {
+      "district": "exandria-district-081",
+      "communes_checked": 113,
+      "border_samples": 3250,
+      "maximum_distance_to_commune_boundary": 0.00006808714750037707
+    },
+    {
+      "district": "exandria-district-105",
+      "communes_checked": 92,
+      "border_samples": 1731,
+      "maximum_distance_to_commune_boundary": 0.00006663946008487779
+    },
+    {
+      "district": "exandria-district-100",
+      "communes_checked": 39,
+      "border_samples": 865,
+      "maximum_distance_to_commune_boundary": 0.00006576473218455772
+    },
+    {
+      "district": "exandria-district-096",
+      "communes_checked": 38,
+      "border_samples": 711,
+      "maximum_distance_to_commune_boundary": 0.00006709298429535602
+    },
+    {
+      "district": "exandria-district-092",
+      "communes_checked": 105,
+      "border_samples": 1487,
+      "maximum_distance_to_commune_boundary": 0.00006767136345642878
+    },
+    {
+      "district": "exandria-district-147",
+      "communes_checked": 348,
+      "border_samples": 4336,
+      "maximum_distance_to_commune_boundary": 0.00006789698085508791
+    },
+    {
+      "district": "exandria-district-088",
+      "communes_checked": 35,
+      "border_samples": 1609,
+      "maximum_distance_to_commune_boundary": 0.00007000714239557017
+    },
+    {
+      "district": "exandria-district-153",
+      "communes_checked": 183,
+      "border_samples": 2687,
+      "maximum_distance_to_commune_boundary": 0.00006828045767229963
+    },
+    {
+      "district": "exandria-district-103",
+      "communes_checked": 583,
+      "border_samples": 5460,
+      "maximum_distance_to_commune_boundary": 0.00006929646470287984
+    },
+    {
+      "district": "exandria-district-098",
+      "communes_checked": 166,
+      "border_samples": 3373,
+      "maximum_distance_to_commune_boundary": 0.00006788225106368855
+    },
+    {
+      "district": "exandria-district-086",
+      "communes_checked": 222,
+      "border_samples": 4988,
+      "maximum_distance_to_commune_boundary": 0.00007071067802051619
+    },
+    {
+      "district": "exandria-district-090",
+      "communes_checked": 95,
+      "border_samples": 2951,
+      "maximum_distance_to_commune_boundary": 0.00006596058885613504
+    },
+    {
+      "district": "exandria-district-099",
+      "communes_checked": 428,
+      "border_samples": 6562,
+      "maximum_distance_to_commune_boundary": 0.00006929646470287984
+    },
+    {
+      "district": "exandria-district-094",
+      "communes_checked": 225,
+      "border_samples": 3884,
+      "maximum_distance_to_commune_boundary": 0.00006864179928942987
+    },
+    {
+      "district": "exandria-district-148",
+      "communes_checked": 260,
+      "border_samples": 5245,
+      "maximum_distance_to_commune_boundary": 0.00006706392847035467
+    },
+    {
+      "district": "exandria-district-083",
+      "communes_checked": 212,
+      "border_samples": 5898,
+      "maximum_distance_to_commune_boundary": 0.00007071067802051619
+    },
+    {
+      "district": "exandria-district-095",
+      "communes_checked": 215,
+      "border_samples": 2491,
+      "maximum_distance_to_commune_boundary": 0.00006709298429535602
+    },
+    {
+      "district": "exandria-district-091",
+      "communes_checked": 232,
+      "border_samples": 3539,
+      "maximum_distance_to_commune_boundary": 0.00006823311818629927
+    },
+    {
+      "district": "exandria-district-101",
+      "communes_checked": 244,
+      "border_samples": 2717,
+      "maximum_distance_to_commune_boundary": 0.00006579513659296105
+    },
+    {
+      "district": "exandria-district-093",
+      "communes_checked": 200,
+      "border_samples": 2331,
+      "maximum_distance_to_commune_boundary": 0.00006823311818629927
+    },
+    {
+      "district": "exandria-district-107",
+      "communes_checked": 342,
+      "border_samples": 4424,
+      "maximum_distance_to_commune_boundary": 0.00006459283431884555
+    },
+    {
+      "district": "exandria-district-102",
+      "communes_checked": 185,
+      "border_samples": 2333,
+      "maximum_distance_to_commune_boundary": 0.00006576473218455772
+    },
+    {
+      "district": "exandria-district-097",
+      "communes_checked": 73,
+      "border_samples": 1793,
+      "maximum_distance_to_commune_boundary": 0.00006717514420389632
+    },
+    {
+      "district": "exandria-district-085",
+      "communes_checked": 28,
+      "border_samples": 2066,
+      "maximum_distance_to_commune_boundary": 0.00006873509111348885
+    },
+    {
+      "district": "exandria-district-087",
+      "communes_checked": 13,
+      "border_samples": 1681,
+      "maximum_distance_to_commune_boundary": 0.00006717886563420153
+    },
+    {
+      "district": "exandria-district-106",
+      "communes_checked": 91,
+      "border_samples": 1763,
+      "maximum_distance_to_commune_boundary": 0.00006648308062934664
+    },
+    {
+      "district": "exandria-district-089",
+      "communes_checked": 28,
+      "border_samples": 2783,
+      "maximum_distance_to_commune_boundary": 0.00007000714239557017
+    },
+    {
+      "district": "exandria-district-084",
+      "communes_checked": 9,
+      "border_samples": 1046,
+      "maximum_distance_to_commune_boundary": 0.00006873509111348885
+    },
+    {
+      "district": "exandria-district-113",
+      "communes_checked": 72,
+      "border_samples": 900,
+      "maximum_distance_to_commune_boundary": 0.00006466065263805327
+    },
+    {
+      "district": "exandria-district-108",
+      "communes_checked": 260,
+      "border_samples": 1058,
+      "maximum_distance_to_commune_boundary": 0.00006443994399978074
+    },
+    {
+      "district": "exandria-district-109",
+      "communes_checked": 92,
+      "border_samples": 945,
+      "maximum_distance_to_commune_boundary": 0.00006443994399978074
+    },
+    {
+      "district": "exandria-district-119",
+      "communes_checked": 76,
+      "border_samples": 737,
+      "maximum_distance_to_commune_boundary": 0.0000643816744871179
+    },
+    {
+      "district": "exandria-district-117",
+      "communes_checked": 185,
+      "border_samples": 2562,
+      "maximum_distance_to_commune_boundary": 0.00006594694828281843
+    },
+    {
+      "district": "exandria-district-115",
+      "communes_checked": 222,
+      "border_samples": 2964,
+      "maximum_distance_to_commune_boundary": 0.00006788225106368855
+    },
+    {
+      "district": "exandria-district-116",
+      "communes_checked": 392,
+      "border_samples": 3619,
+      "maximum_distance_to_commune_boundary": 0.00006726812014158535
+    },
+    {
+      "district": "exandria-district-111",
+      "communes_checked": 122,
+      "border_samples": 3170,
+      "maximum_distance_to_commune_boundary": 0.00006661863718500562
+    },
+    {
+      "district": "exandria-district-110",
+      "communes_checked": 184,
+      "border_samples": 3364,
+      "maximum_distance_to_commune_boundary": 0.00006492423378162667
+    },
+    {
+      "district": "exandria-district-114",
+      "communes_checked": 399,
+      "border_samples": 6002,
+      "maximum_distance_to_commune_boundary": 0.00006929962823460716
+    },
+    {
+      "district": "exandria-district-168",
+      "communes_checked": 367,
+      "border_samples": 6320,
+      "maximum_distance_to_commune_boundary": 0.00006789698077639101
+    },
+    {
+      "district": "exandria-district-118",
+      "communes_checked": 92,
+      "border_samples": 2963,
+      "maximum_distance_to_commune_boundary": 0.00006594694828281843
+    },
+    {
+      "district": "exandria-district-112",
+      "communes_checked": 107,
+      "border_samples": 2514,
+      "maximum_distance_to_commune_boundary": 0.00006661863718500562
+    },
+    {
+      "district": "exandria-district-123",
+      "communes_checked": 19,
+      "border_samples": 498,
+      "maximum_distance_to_commune_boundary": 0.00006652818950658416
+    },
+    {
+      "district": "exandria-district-121",
+      "communes_checked": 329,
+      "border_samples": 2694,
+      "maximum_distance_to_commune_boundary": 0.00006929646454210237
+    },
+    {
+      "district": "exandria-district-120",
+      "communes_checked": 225,
+      "border_samples": 2773,
+      "maximum_distance_to_commune_boundary": 0.00006929646454210237
+    },
+    {
+      "district": "exandria-district-122",
+      "communes_checked": 70,
+      "border_samples": 866,
+      "maximum_distance_to_commune_boundary": 0.00006398803479559957
+    },
+    {
+      "district": "exandria-district-124",
+      "communes_checked": 57,
+      "border_samples": 1154,
+      "maximum_distance_to_commune_boundary": 0.00006652818950658416
+    },
+    {
+      "district": "exandria-district-142",
+      "communes_checked": 321,
+      "border_samples": 1698,
+      "maximum_distance_to_commune_boundary": 0.00006552294860072084
+    },
+    {
+      "district": "exandria-district-143",
+      "communes_checked": 620,
+      "border_samples": 8705,
+      "maximum_distance_to_commune_boundary": 0.00007071067802051619
+    },
+    {
+      "district": "exandria-district-151",
+      "communes_checked": 104,
+      "border_samples": 2353,
+      "maximum_distance_to_commune_boundary": 0.00006718377785826455
+    },
+    {
+      "district": "exandria-district-149",
+      "communes_checked": 77,
+      "border_samples": 1617,
+      "maximum_distance_to_commune_boundary": 0.00006736385534773688
+    },
+    {
+      "district": "exandria-district-141",
+      "communes_checked": 107,
+      "border_samples": 1793,
+      "maximum_distance_to_commune_boundary": 0.00006616202127443551
+    },
+    {
+      "district": "exandria-district-145",
+      "communes_checked": 89,
+      "border_samples": 1042,
+      "maximum_distance_to_commune_boundary": 0.00006789698085508791
+    },
+    {
+      "district": "exandria-district-136",
+      "communes_checked": 63,
+      "border_samples": 1186,
+      "maximum_distance_to_commune_boundary": 0.00006552294860072084
+    },
+    {
+      "district": "exandria-district-131",
+      "communes_checked": 74,
+      "border_samples": 1393,
+      "maximum_distance_to_commune_boundary": 0.00006931089362966064
+    },
+    {
+      "district": "exandria-district-129",
+      "communes_checked": 137,
+      "border_samples": 2340,
+      "maximum_distance_to_commune_boundary": 0.00006862215376180202
+    },
+    {
+      "district": "exandria-district-127",
+      "communes_checked": 103,
+      "border_samples": 674,
+      "maximum_distance_to_commune_boundary": 0.0000629983829852139
+    },
+    {
+      "district": "exandria-district-125",
+      "communes_checked": 73,
+      "border_samples": 951,
+      "maximum_distance_to_commune_boundary": 0.00006862215376180202
+    },
+    {
+      "district": "exandria-district-134",
+      "communes_checked": 261,
+      "border_samples": 6338,
+      "maximum_distance_to_commune_boundary": 0.00007000714247676678
+    },
+    {
+      "district": "exandria-district-132",
+      "communes_checked": 277,
+      "border_samples": 2931,
+      "maximum_distance_to_commune_boundary": 0.00006794115098826203
+    },
+    {
+      "district": "exandria-district-137",
+      "communes_checked": 292,
+      "border_samples": 5538,
+      "maximum_distance_to_commune_boundary": 0.00006720016626572498
+    },
+    {
+      "district": "exandria-district-130",
+      "communes_checked": 135,
+      "border_samples": 3714,
+      "maximum_distance_to_commune_boundary": 0.00007000714239557017
+    },
+    {
+      "district": "exandria-district-140",
+      "communes_checked": 252,
+      "border_samples": 4997,
+      "maximum_distance_to_commune_boundary": 0.00006931089379040463
+    },
+    {
+      "district": "exandria-district-135",
+      "communes_checked": 288,
+      "border_samples": 4897,
+      "maximum_distance_to_commune_boundary": 0.00007000714239557017
+    },
+    {
+      "district": "exandria-district-160",
+      "communes_checked": 390,
+      "border_samples": 3831,
+      "maximum_distance_to_commune_boundary": 0.00006806780286044655
+    },
+    {
+      "district": "exandria-district-128",
+      "communes_checked": 71,
+      "border_samples": 1186,
+      "maximum_distance_to_commune_boundary": 0.00006862215376180202
+    },
+    {
+      "district": "exandria-district-139",
+      "communes_checked": 81,
+      "border_samples": 1859,
+      "maximum_distance_to_commune_boundary": 0.00006576473218455772
+    },
+    {
+      "district": "exandria-district-150",
+      "communes_checked": 202,
+      "border_samples": 3213,
+      "maximum_distance_to_commune_boundary": 0.00006995043422824137
+    },
+    {
+      "district": "exandria-district-152",
+      "communes_checked": 76,
+      "border_samples": 2209,
+      "maximum_distance_to_commune_boundary": 0.00006828045767229963
+    },
+    {
+      "district": "exandria-district-154",
+      "communes_checked": 283,
+      "border_samples": 3237,
+      "maximum_distance_to_commune_boundary": 0.00006862215376180202
+    },
+    {
+      "district": "exandria-district-133",
+      "communes_checked": 118,
+      "border_samples": 2993,
+      "maximum_distance_to_commune_boundary": 0.00006931089362966064
+    },
+    {
+      "district": "exandria-district-146",
+      "communes_checked": 195,
+      "border_samples": 4257,
+      "maximum_distance_to_commune_boundary": 0.00006995043422824137
+    },
+    {
+      "district": "exandria-district-126",
+      "communes_checked": 71,
+      "border_samples": 1338,
+      "maximum_distance_to_commune_boundary": 0.00006648308062934664
+    },
+    {
+      "district": "exandria-district-157",
+      "communes_checked": 130,
+      "border_samples": 1907,
+      "maximum_distance_to_commune_boundary": 0.0000678969808584367
+    },
+    {
+      "district": "exandria-district-155",
+      "communes_checked": 159,
+      "border_samples": 2307,
+      "maximum_distance_to_commune_boundary": 0.00007000714247676678
+    },
+    {
+      "district": "exandria-district-156",
+      "communes_checked": 192,
+      "border_samples": 3684,
+      "maximum_distance_to_commune_boundary": 0.00006857911265174295
+    },
+    {
+      "district": "exandria-district-159",
+      "communes_checked": 102,
+      "border_samples": 610,
+      "maximum_distance_to_commune_boundary": 0.00006341135544941582
+    },
+    {
+      "district": "exandria-district-163",
+      "communes_checked": 385,
+      "border_samples": 5287,
+      "maximum_distance_to_commune_boundary": 0.00006929646454210237
+    },
+    {
+      "district": "exandria-district-162",
+      "communes_checked": 201,
+      "border_samples": 1319,
+      "maximum_distance_to_commune_boundary": 0.0000643371998504418
+    },
+    {
+      "district": "exandria-district-172",
+      "communes_checked": 81,
+      "border_samples": 1137,
+      "maximum_distance_to_commune_boundary": 0.00006361666028178977
+    },
+    {
+      "district": "exandria-district-170",
+      "communes_checked": 214,
+      "border_samples": 2190,
+      "maximum_distance_to_commune_boundary": 0.0000658559032224262
+    },
+    {
+      "district": "exandria-district-167",
+      "communes_checked": 168,
+      "border_samples": 3345,
+      "maximum_distance_to_commune_boundary": 0.00006616832963238566
+    },
+    {
+      "district": "exandria-district-164",
+      "communes_checked": 137,
+      "border_samples": 1610,
+      "maximum_distance_to_commune_boundary": 0.00006929646454210237
+    },
+    {
+      "district": "exandria-district-169",
+      "communes_checked": 297,
+      "border_samples": 5663,
+      "maximum_distance_to_commune_boundary": 0.00006859300254615831
+    },
+    {
+      "district": "exandria-district-171",
+      "communes_checked": 173,
+      "border_samples": 3457,
+      "maximum_distance_to_commune_boundary": 0.00006648577687993117
+    },
+    {
+      "district": "exandria-district-165",
+      "communes_checked": 151,
+      "border_samples": 4102,
+      "maximum_distance_to_commune_boundary": 0.00006788225106368855
+    },
+    {
+      "district": "exandria-district-166",
+      "communes_checked": 207,
+      "border_samples": 4966,
+      "maximum_distance_to_commune_boundary": 0.00006859300254615831
+    }
+  ],
+  "ui_validation": {
+    "district_map_border": true,
+    "selected_district_border": true,
+    "analema_mini_map_same_border": true,
+    "city_and_region_interactions": true,
+    "geometry_and_election_data_preserved": true
+  }
+}

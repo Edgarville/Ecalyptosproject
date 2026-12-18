@@ -1,0 +1,165 @@
+{
+  "version": 7,
+  "horizontal_period": 7421.754550502456,
+  "horizontal_origin": 0,
+  "vertical_repeat": false,
+  "display_bounds": [
+    0,
+    -500,
+    7421.754550502456,
+    3204.6731884778824
+  ],
+  "arctic_reference_world": [
+    6115.299999999999,
+    -335.34785828987174
+  ],
+  "arctic_coast_world": [
+    6115.299999999999,
+    -427.9461683398088
+  ],
+  "arctic_distance_km": 500,
+  "antarctic_reference_world": [
+    5975,
+    2741.17
+  ],
+  "antarctic_coast_world": [
+    5975,
+    2926.366620099874
+  ],
+  "antarctic_distance_km": 1000,
+  "tropics": {
+    "latitude_degrees": 23.44,
+    "projection": "180 latitude degrees across the Earth-sized meridian",
+    "world_offset_from_equator": 482.43077521067534,
+    "north_world_y": 869.9058190282658,
+    "south_world_y": 1834.7673694496166
+  },
+  "polar_circles": {
+    "latitude_degrees": 66.56,
+    "projection": "180 latitude degrees across the Earth-sized meridian",
+    "world_offset_from_equator": 1369.9058190282658,
+    "north_world_y": -17.569224789324608,
+    "south_world_y": 2722.2424132672068
+  },
+  "geographic_reference": {
+    "projection": "equirectangular",
+    "aspect_ratio": 2.003349330133973,
+    "north_pole_world_y": -500,
+    "south_pole_world_y": 3204.6731884778824,
+    "equator_world_y": 1352.3365942389412,
+    "pole_to_pole_world": 3704.6731884778824,
+    "pole_to_pole_km": 20004,
+    "world_units_per_latitude_degree": 20.58151771376601,
+    "anchor_policy": "earth_dimensions",
+    "kilometre_scale_unchanged": true,
+    "horizontal_extent_policy": "compact_continents",
+    "equatorial_circumference_km": 40075,
+    "reference_dimensions": {
+      "equatorial_circumference_km": 40075,
+      "surface_pole_to_pole_km": 20004,
+      "precision": "nearest_kilometre",
+      "reference_url": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/earthfact.html"
+    }
+  },
+  "continent_layout": {
+    "policy": "rigid_translations",
+    "main_and_menter_unchanged": false,
+    "additional_placements": [
+      {
+        "sourceId": "continent-extreme-orient",
+        "sourceBounds": [
+          3600,
+          300,
+          5648,
+          1700
+        ],
+        "translation": [
+          124.28,
+          789.82
+        ]
+      },
+      {
+        "sourceId": "continent-austral",
+        "sourceBounds": [
+          2900,
+          1780,
+          4538.4,
+          2856
+        ],
+        "translation": [
+          517.568,
+          -1860.8
+        ]
+      },
+      {
+        "sourceId": "continent-boreal",
+        "sourceBounds": [
+          2176.7,
+          -434.5,
+          3527.8,
+          521.2
+        ],
+        "translation": [
+          370.368,
+          2113.024
+        ]
+      },
+      {
+        "sourceId": "continent-polaire",
+        "sourceBounds": [
+          3680,
+          -1200,
+          5420.8,
+          89.45
+        ],
+        "translation": [
+          1553.55,
+          623.7521417101282
+        ]
+      },
+      {
+        "sourceId": "continent-principal",
+        "sourceBounds": [
+          0,
+          0,
+          1600,
+          2047
+        ],
+        "translation": [
+          0,
+          -307.11704972104144
+        ]
+      }
+    ],
+    "hydra_translation": [
+      7564,
+      1163.25
+    ],
+    "swapped_archipelagos": {
+      "source_ids": [
+        "continent-austral",
+        "continent-boreal"
+      ],
+      "boreal_west_adjustment_world": 62
+    },
+    "menter_unchanged": true,
+    "northern_alignment": {
+      "manlim": {
+        "latitude": 77,
+        "cityId": "exandria-city-manlim"
+      },
+      "hemizdore": {
+        "latitude": 82,
+        "cityId": "continent-polaire-ville-hemizdore"
+      },
+      "arcticDistanceKm": 500,
+      "layoutPolicy": "rigid_translations"
+    }
+  },
+  "navigation": {
+    "maximum_polar_margin_km": 1000,
+    "vertical_pan_clamped": true,
+    "horizontal_repeat": true,
+    "polar_margin_fill": "ice"
+  }
+}

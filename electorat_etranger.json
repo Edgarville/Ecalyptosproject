@@ -1,0 +1,58 @@
+{
+  "total_registered": 4923184,
+  "seat_method": "dhondt",
+  "turnout_basis": "same_expressed_vote_rate_as_domestic_model",
+  "national_votes_included": true,
+  "variation": "coefficients_only_no_geographic_noise",
+  "rest_world_registered_assumption": "4923184 - 1765220 : solde de la catégorie existante outre-mer et étranger",
+  "regions": [
+    {
+      "id": "foreign-exandria",
+      "name": "Edgarvillois de l’Empire d’Exandria",
+      "feature_id": "exandria",
+      "registered": 1765220,
+      "seat_count": 3,
+      "position": [
+        8,
+        18
+      ],
+      "affinities": {
+        "cdu": 2,
+        "pciv": 2,
+        "lnr": 0.7,
+        "ap": 0.1,
+        "dci": 3,
+        "psd": 3,
+        "uihr": 0.3,
+        "ensemble": 1.5,
+        "harmonie": 2,
+        "fnp": 0.2,
+        "pcn": 1
+      }
+    },
+    {
+      "id": "foreign-rest-world",
+      "name": "Edgarvillois du reste du monde",
+      "feature_id": null,
+      "registered": 3157964,
+      "seat_count": 4,
+      "position": [
+        -8.5,
+        3
+      ],
+      "affinities": {
+        "cdu": 3,
+        "pciv": 2.5,
+        "lnr": 2,
+        "ap": 0.1,
+        "dci": 1,
+        "psd": 3,
+        "uihr": 0.3,
+        "ensemble": 0.5,
+        "harmonie": 2,
+        "fnp": 0.2,
+        "pcn": 1.5
+      }
+    }
+  ]
+}

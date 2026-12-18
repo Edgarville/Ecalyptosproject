@@ -1,0 +1,3186 @@
+{
+  "version": 3,
+  "reference": "image(20261212-143451).png",
+  "palette": [
+    "#c7cbb0",
+    "#dec587",
+    "#b6a0ad",
+    "#b4c6ad",
+    "#e9dba3",
+    "#c68f86",
+    "#bab1ca",
+    "#9fb7a5",
+    "#c1bba4",
+    "#d6b3a5",
+    "#e2cd9b",
+    "#a8bdb8"
+  ],
+  "sea": "#a7c4bf",
+  "ink": "#2e3027",
+  "countries": [
+    {
+      "id": "edgarville",
+      "name": "SAINT-EMPIRE EDGARVILLOIS",
+      "tone": 0,
+      "label_position": [
+        5.1970039,
+        10.8348711
+      ],
+      "label_bounds": [
+        0.64,
+        7.4115,
+        9.2155,
+        17.2585
+      ]
+    },
+    {
+      "id": "continent-extreme-orient-pays-nord-ouest",
+      "name": "GRANDE COMTÉE",
+      "tone": 9,
+      "label_position": [
+        43.4638672,
+        13.4696359
+      ],
+      "label_bounds": [
+        39.2218,
+        10.4872,
+        45.3746,
+        15.5628
+      ]
+    },
+    {
+      "id": "continent-extreme-orient-pays-nord-est",
+      "name": "PRARY",
+      "tone": 8,
+      "label_position": [
+        46.4658309,
+        12.6209496
+      ],
+      "label_bounds": [
+        44.81,
+        10.9836,
+        47.9964,
+        15.5646
+      ]
+    },
+    {
+      "id": "continent-extreme-orient-pays-est",
+      "name": "LYSTER",
+      "tone": 11,
+      "label_position": [
+        50.1943438,
+        10.1201187
+      ],
+      "label_bounds": [
+        47.0336,
+        7.91,
+        53.5328,
+        12.4064
+      ]
+    },
+    {
+      "id": "continent-extreme-orient-pays-ouest",
+      "name": "ROYAUME DE VILLERMINIA",
+      "tone": 3,
+      "label_position": [
+        41.2107141,
+        10.1362359
+      ],
+      "label_bounds": [
+        40.3518,
+        9.07,
+        43.7346,
+        12.0746
+      ]
+    },
+    {
+      "id": "continent-extreme-orient-pays-sunnington",
+      "name": "SUNNINGTON",
+      "tone": 4,
+      "label_position": [
+        45.6055336,
+        9.0148742
+      ],
+      "label_bounds": [
+        40.4,
+        5.3072,
+        51.7656,
+        11.99
+      ]
+    },
+    {
+      "id": "continent-extreme-orient-pays-sud-est",
+      "name": "",
+      "tone": 8,
+      "label_position": [
+        50.0675,
+        8.2434
+      ],
+      "label_bounds": [
+        49.63,
+        7.8718,
+        51.03,
+        8.79
+      ]
+    },
+    {
+      "id": "continent-extreme-orient-pays-iles-bleues",
+      "name": "KENATTA",
+      "tone": 1,
+      "label_position": [
+        49.6892859,
+        13.8392203
+      ],
+      "label_bounds": [
+        48.2008,
+        12.1836,
+        51.3146,
+        15.6864
+      ]
+    },
+    {
+      "id": "continent-extreme-orient-pays-ouest-brun",
+      "name": "SANQUTRÉSIE",
+      "tone": 3,
+      "label_position": [
+        40.111319642,
+        8.216091915
+      ],
+      "label_bounds": [
+        39.312852255,
+        7.966181453,
+        40.420488651,
+        9.313067311
+      ]
+    },
+    {
+      "id": "continent-extreme-orient-pays-ile-sud-ouest",
+      "name": "ILE DE LUZCA",
+      "tone": 11,
+      "label_position": [
+        41.8009562,
+        5.6056687
+      ],
+      "label_bounds": [
+        40.4444,
+        4.5272,
+        43.8828,
+        6.711
+      ]
+    },
+    {
+      "id": "continent-extreme-orient-pays-iles-ladrid",
+      "name": "",
+      "tone": 2,
+      "label_position": [
+        52.9347331,
+        5.9233
+      ],
+      "label_bounds": [
+        52.8436,
+        5.8454,
+        53.0146,
+        6.0046
+      ]
+    },
+    {
+      "id": "continent-austral-pays-nord",
+      "name": "",
+      "tone": 1,
+      "label_position": [
+        39.2774163,
+        -1.4191063
+      ],
+      "label_bounds": [
+        37.97376,
+        -2.69,
+        40.47056,
+        0.13912
+      ]
+    },
+    {
+      "id": "continent-austral-pays-sud",
+      "name": "",
+      "tone": 2,
+      "label_position": [
+        35.337125,
+        -5.766125
+      ],
+      "label_bounds": [
+        32.016,
+        -6.85,
+        37.232,
+        -4.234
+      ]
+    },
+    {
+      "id": "continent-boreal-pays-dymamo",
+      "name": "SERVIN",
+      "tone": 6,
+      "label_position": [
+        27.9479725,
+        21.7405175
+      ],
+      "label_bounds": [
+        24.44288,
+        19.60632,
+        29.37312,
+        23.79768
+      ]
+    },
+    {
+      "id": "continent-boreal-pays-danzing",
+      "name": "ARCHIPEL ETA",
+      "tone": 5,
+      "label_position": [
+        22.80114,
+        21.59714
+      ],
+      "label_bounds": [
+        22.552,
+        21.00632,
+        23.18768,
+        21.88568
+      ]
+    },
+    {
+      "id": "continent-boreal-pays-holy",
+      "name": "HOLY",
+      "tone": 8,
+      "label_position": [
+        33.623135,
+        24.211155
+      ],
+      "label_bounds": [
+        33.02544,
+        23.41144,
+        34.28656,
+        24.81368
+      ]
+    },
+    {
+      "id": "continent-boreal-pays-coral",
+      "name": "BALNERY",
+      "tone": 4,
+      "label_position": [
+        24.8858788,
+        16.8794113
+      ],
+      "label_bounds": [
+        23.0312,
+        15.53288,
+        26.39856,
+        17.93656
+      ]
+    },
+    {
+      "id": "continent-boreal-pays-filot",
+      "name": "RÉPUBLIQUE FILOTIENNE",
+      "tone": 7,
+      "label_position": [
+        29.6979837,
+        18.6829187
+      ],
+      "label_bounds": [
+        28.8072,
+        17.91688,
+        30.41312,
+        19.37368
+      ]
+    },
+    {
+      "id": "continent-boreal-pays-meridgo",
+      "name": "ILES MILINENNES",
+      "tone": 9,
+      "label_position": [
+        27.3241825,
+        17.4996375
+      ],
+      "label_bounds": [
+        27.00144,
+        17.21944,
+        27.62256,
+        17.99912
+      ]
+    },
+    {
+      "id": "continent-boreal-pays-baffen",
+      "name": "ILES SOLENAYS",
+      "tone": 3,
+      "label_position": [
+        29.68044,
+        16.67076
+      ],
+      "label_bounds": [
+        29.41376,
+        16.43976,
+        29.89168,
+        17.03112
+      ]
+    },
+    {
+      "id": "continent-boreal-pays-truman",
+      "name": "TUMAN",
+      "tone": 10,
+      "label_position": [
+        33.8745781,
+        17.7943881
+      ],
+      "label_bounds": [
+        31.608,
+        16.33288,
+        35.27712,
+        21.03912
+      ]
+    },
+    {
+      "id": "continent-polaire-pays-litwak",
+      "name": "UNDERWOOD",
+      "tone": 10,
+      "label_position": [
+        43.3378673,
+        26.0686347
+      ],
+      "label_bounds": [
+        38.59503,
+        22.42062,
+        46.0735,
+        30.57688
+      ]
+    },
+    {
+      "id": "continent-polaire-pays-polaris",
+      "name": "NORTHEDIL",
+      "tone": 2,
+      "label_position": [
+        50.6897049,
+        26.0559973
+      ],
+      "label_bounds": [
+        45.62606,
+        22.0405,
+        53.96235,
+        30.29944
+      ]
+    },
+    {
+      "id": "continent-polaire-pays-galice",
+      "name": "CALICO",
+      "tone": 6,
+      "label_position": [
+        48.8797186,
+        21.882135
+      ],
+      "label_bounds": [
+        47.97206,
+        20.62406,
+        52.763,
+        23.3835
+      ]
+    },
+    {
+      "id": "continent-polaire-pays-roxane",
+      "name": "POLDOVAR",
+      "tone": 7,
+      "label_position": [
+        51.212082,
+        22.467888
+      ],
+      "label_bounds": [
+        49.822,
+        21.81406,
+        52.763,
+        22.96088
+      ]
+    },
+    {
+      "id": "continent-polaire-pays-luvonskaya",
+      "name": "AQUALED NORD",
+      "tone": 11,
+      "label_position": [
+        38.9307109,
+        22.9620541
+      ],
+      "label_bounds": [
+        37.9645,
+        21.26462,
+        42.9115,
+        24.11841
+      ]
+    },
+    {
+      "id": "continent-polaire-pays-ste-marie",
+      "name": "AQUALED SUD",
+      "tone": 0,
+      "label_position": [
+        39.9009667,
+        21.0347196
+      ],
+      "label_bounds": [
+        38.483,
+        19.83203,
+        43.29094,
+        22.06838
+      ]
+    },
+    {
+      "id": "continent-polaire-pays-hemizdore",
+      "name": "EMPIRE DU FAREL",
+      "tone": 5,
+      "label_position": [
+        45.6606404,
+        29.2690262
+      ],
+      "label_bounds": [
+        44.7985,
+        28.3815,
+        46.55188,
+        30.24385
+      ]
+    },
+    {
+      "id": "continent-polaire-pays-nublan",
+      "name": "ILE NUBLAR",
+      "tone": 6,
+      "label_position": [
+        46.6369252,
+        23.3860845
+      ],
+      "label_bounds": [
+        45.73809,
+        21.65324,
+        48.04244,
+        24.24744
+      ]
+    },
+    {
+      "id": "exandria",
+      "name": "Empire d’Exandria",
+      "tone": 2,
+      "label_position": [
+        9.1091797,
+        15.7166016
+      ],
+      "label_bounds": [
+        2.03,
+        9.07,
+        14.55,
+        19.6
+      ]
+    },
+    {
+      "id": "tentres",
+      "name": "TENTRES",
+      "tone": 1,
+      "label_position": [
+        11.4379453,
+        6.4906484
+      ],
+      "label_bounds": [
+        9.52,
+        5.258,
+        13.646,
+        7.82
+      ]
+    },
+    {
+      "id": "vesperal",
+      "name": "Vesperal",
+      "tone": 5,
+      "label_position": [
+        23.4176563,
+        11.2048437
+      ],
+      "label_bounds": [
+        20.12,
+        7.49,
+        28.16,
+        14.48
+      ]
+    },
+    {
+      "id": "dow",
+      "name": "République de Dow",
+      "tone": 3,
+      "label_position": [
+        24.1568359,
+        7.7983984
+      ],
+      "label_bounds": [
+        22.75,
+        6.83,
+        26.18,
+        8.74
+      ]
+    },
+    {
+      "id": "bavaria",
+      "name": "République de Bavaria",
+      "tone": 4,
+      "label_position": [
+        29.4514844,
+        5.7147969
+      ],
+      "label_bounds": [
+        26.68,
+        3.51,
+        33.28,
+        8.0485
+      ]
+    },
+    {
+      "id": "continent-occidental-pays-rouge",
+      "name": "FÉDERATION ELENIQUE",
+      "tone": 5,
+      "label_position": [
+        -15.5454102,
+        8.2527148
+      ],
+      "label_bounds": [
+        -18.95,
+        6.5,
+        -12.77,
+        14.17
+      ]
+    },
+    {
+      "id": "continent-occidental-pays-bleu",
+      "name": "ETHEN",
+      "tone": 10,
+      "label_position": [
+        -10.2523579,
+        12.0197004
+      ],
+      "label_bounds": [
+        -14.88,
+        10.16,
+        -5.4403475,
+        14.58
+      ]
+    },
+    {
+      "id": "continent-occidental-pays-turquoise",
+      "name": "EFLEA",
+      "tone": 1,
+      "label_position": [
+        -11.1155859,
+        8.6099609
+      ],
+      "label_bounds": [
+        -14.64,
+        6.31,
+        -6.62,
+        10.44
+      ]
+    },
+    {
+      "id": "continent-occidental-pays-jaune",
+      "name": "MELITSEN",
+      "tone": 0,
+      "label_position": [
+        -5.277793,
+        9.6934961
+      ],
+      "label_bounds": [
+        -7.88,
+        7.12,
+        -2.93,
+        12.13
+      ]
+    },
+    {
+      "id": "continent-occidental-pays-gris",
+      "name": "",
+      "tone": 9,
+      "label_position": [
+        -3.1397656,
+        9.6712306
+      ],
+      "label_bounds": [
+        -4.13,
+        9.09293,
+        -2.44,
+        10.54
+      ]
+    },
+    {
+      "id": "continent-occidental-pays-jaune-clair",
+      "name": "TIGREAL",
+      "tone": 4,
+      "label_position": [
+        -18.9506719,
+        5.7362656
+      ],
+      "label_bounds": [
+        -19.45,
+        5.1608,
+        -18.36,
+        6.33
+      ]
+    }
+  ],
+  "cities": [
+    {
+      "id": "gofe",
+      "name": "Marisérène",
+      "country_id": "edgarville",
+      "position": [
+        3.69,
+        16.12
+      ],
+      "capital": false
+    },
+    {
+      "id": "panama",
+      "name": "Communia",
+      "country_id": "edgarville",
+      "position": [
+        2.98,
+        15.69
+      ],
+      "capital": false
+    },
+    {
+      "id": "overlord",
+      "name": "Veritas",
+      "country_id": "edgarville",
+      "position": [
+        2.98,
+        14.3
+      ],
+      "capital": false
+    },
+    {
+      "id": "siena",
+      "name": "Siena",
+      "country_id": "edgarville",
+      "position": [
+        4.75,
+        15.02
+      ],
+      "capital": false
+    },
+    {
+      "id": "echo",
+      "name": "Choeur-des-Vents",
+      "country_id": "edgarville",
+      "position": [
+        3.42,
+        12.5
+      ],
+      "capital": false
+    },
+    {
+      "id": "jumo",
+      "name": "Sainte-Auriane",
+      "country_id": "edgarville",
+      "position": [
+        1.02,
+        11.78
+      ],
+      "capital": false
+    },
+    {
+      "id": "lamsrad",
+      "name": "Lanstrad",
+      "country_id": "edgarville",
+      "position": [
+        1.32,
+        11.21
+      ],
+      "capital": false
+    },
+    {
+      "id": "omega",
+      "name": "Sainte-Ophélie",
+      "country_id": "edgarville",
+      "position": [
+        6.43,
+        12.77
+      ],
+      "capital": false
+    },
+    {
+      "id": "osteon",
+      "name": "Laudes-sur-Ciel",
+      "country_id": "edgarville",
+      "position": [
+        7.13,
+        12.01
+      ],
+      "capital": false
+    },
+    {
+      "id": "colthea",
+      "name": "Saint-Aube",
+      "country_id": "edgarville",
+      "position": [
+        4.3,
+        10.78
+      ],
+      "capital": false
+    },
+    {
+      "id": "torivon",
+      "name": "Saint-Sauveur",
+      "country_id": "edgarville",
+      "position": [
+        8.57,
+        10.41
+      ],
+      "capital": false
+    },
+    {
+      "id": "luzon",
+      "name": "Luzon",
+      "country_id": "edgarville",
+      "position": [
+        4.96,
+        9.58
+      ],
+      "capital": false
+    },
+    {
+      "id": "raze",
+      "name": "Montsacré",
+      "country_id": "edgarville",
+      "position": [
+        2.78,
+        9.2
+      ],
+      "capital": false
+    },
+    {
+      "id": "himta",
+      "name": "Mitre",
+      "country_id": "edgarville",
+      "position": [
+        8.39,
+        9.54
+      ],
+      "capital": false
+    },
+    {
+      "id": "dresdon",
+      "name": "Dresden",
+      "country_id": "edgarville",
+      "position": [
+        6.6,
+        9.01
+      ],
+      "capital": false
+    },
+    {
+      "id": "schwega",
+      "name": "Saint-Rémi Les Eaux",
+      "country_id": "edgarville",
+      "position": [
+        8.18,
+        8.96
+      ],
+      "capital": false
+    },
+    {
+      "id": "hilltop",
+      "name": "Port-de-Sion",
+      "country_id": "edgarville",
+      "position": [
+        2.4,
+        8.39
+      ],
+      "capital": false
+    },
+    {
+      "id": "santa-sana",
+      "name": "Sainte-Sophie",
+      "country_id": "edgarville",
+      "position": [
+        2.75,
+        7.48
+      ],
+      "capital": false
+    },
+    {
+      "id": "amaiana",
+      "name": "Saint-Anne",
+      "country_id": "edgarville",
+      "position": [
+        4.879715,
+        7.881554
+      ],
+      "capital": false
+    },
+    {
+      "id": "enable",
+      "name": "Saint-Erasme",
+      "country_id": "edgarville",
+      "position": [
+        6.18,
+        7.81
+      ],
+      "capital": false
+    },
+    {
+      "id": "chemo",
+      "name": "Saint-Crême",
+      "country_id": "edgarville",
+      "position": [
+        7.108129,
+        8.00185
+      ],
+      "capital": false
+    },
+    {
+      "id": "alexandria",
+      "name": "Alexandria",
+      "country_id": "edgarville",
+      "position": [
+        0.666225,
+        9.451046
+      ],
+      "capital": false
+    },
+    {
+      "id": "edgarville",
+      "name": "Edgarville",
+      "country_id": "edgarville",
+      "position": [
+        3.82,
+        5.44
+      ],
+      "capital": true
+    },
+    {
+      "id": "tchebovsky",
+      "name": "Thekovsky",
+      "country_id": "edgarville",
+      "position": [
+        6.676362,
+        5.272179
+      ],
+      "capital": false
+    },
+    {
+      "id": "taez",
+      "name": "Taez",
+      "country_id": "edgarville",
+      "position": [
+        11.39,
+        4.2
+      ],
+      "capital": false
+    },
+    {
+      "id": "johanez",
+      "name": "Johanez",
+      "country_id": "edgarville",
+      "position": [
+        11.037537,
+        2.605754
+      ],
+      "capital": false
+    },
+    {
+      "id": "anat",
+      "name": "Anat",
+      "country_id": "edgarville",
+      "position": [
+        10.958326,
+        0.851993
+      ],
+      "capital": false
+    },
+    {
+      "id": "soniomme",
+      "name": "Sorionne",
+      "country_id": "edgarville",
+      "position": [
+        12.38,
+        4.31
+      ],
+      "capital": false
+    },
+    {
+      "id": "shane",
+      "name": "Saint-Orien",
+      "country_id": "edgarville",
+      "position": [
+        27.37,
+        13.16
+      ],
+      "capital": false
+    },
+    {
+      "id": "conbat",
+      "name": "Saint-Céléstin-Les-Flammes",
+      "country_id": "edgarville",
+      "position": [
+        30.47,
+        11.84
+      ],
+      "capital": false
+    },
+    {
+      "id": "porton",
+      "name": "Port-Céleste",
+      "country_id": "edgarville",
+      "position": [
+        31.896152,
+        12.204606
+      ],
+      "capital": false
+    },
+    {
+      "id": "ragan",
+      "name": "Roseroc",
+      "country_id": "edgarville",
+      "position": [
+        28.47,
+        10.6
+      ],
+      "capital": false
+    },
+    {
+      "id": "ponta-nova",
+      "name": "Ponta Nova",
+      "country_id": "edgarville",
+      "position": [
+        30.06,
+        8.85
+      ],
+      "capital": false
+    },
+    {
+      "id": "esperanza",
+      "name": "Glorémont",
+      "country_id": "edgarville",
+      "position": [
+        19.89,
+        8.42
+      ],
+      "capital": false
+    },
+    {
+      "id": "sanctuary",
+      "name": "Sanctérive",
+      "country_id": "edgarville",
+      "position": [
+        21.95,
+        7.31
+      ],
+      "capital": false
+    },
+    {
+      "id": "shadow",
+      "name": "Finovare",
+      "country_id": "edgarville",
+      "position": [
+        19.95,
+        6.3
+      ],
+      "capital": false
+    },
+    {
+      "id": "nautica",
+      "name": "Navédor",
+      "country_id": "edgarville",
+      "position": [
+        26.36,
+        6.6
+      ],
+      "capital": false
+    },
+    {
+      "id": "sub",
+      "name": "Abbaye-La-Foi",
+      "country_id": "edgarville",
+      "position": [
+        25.210225,
+        5.651461
+      ],
+      "capital": false
+    },
+    {
+      "id": "rawen",
+      "name": "Rawen",
+      "country_id": "edgarville",
+      "position": [
+        19.544274,
+        4.730767
+      ],
+      "capital": false
+    },
+    {
+      "id": "huap",
+      "name": "Saint-Réverien",
+      "country_id": "edgarville",
+      "position": [
+        20.72,
+        4.9
+      ],
+      "capital": false
+    },
+    {
+      "id": "self",
+      "name": "Sainte-Solange",
+      "country_id": "edgarville",
+      "position": [
+        22.03,
+        4.49
+      ],
+      "capital": false
+    },
+    {
+      "id": "tilsi",
+      "name": "Tilsi",
+      "country_id": "edgarville",
+      "position": [
+        -6.67,
+        13.56
+      ],
+      "capital": false
+    },
+    {
+      "id": "moba",
+      "name": "Moba",
+      "country_id": "edgarville",
+      "position": [
+        -6.03,
+        14.25
+      ],
+      "capital": false
+    },
+    {
+      "id": "voana",
+      "name": "Voana",
+      "country_id": "edgarville",
+      "position": [
+        -5.39,
+        13.96
+      ],
+      "capital": false
+    },
+    {
+      "id": "georgia",
+      "name": "Georgia",
+      "country_id": "edgarville",
+      "position": [
+        -4.34,
+        12.93
+      ],
+      "capital": false
+    },
+    {
+      "id": "saint-ernest",
+      "name": "Saint-Ernest",
+      "country_id": "edgarville",
+      "position": [
+        3.6633523828632817,
+        5.438279523230472
+      ],
+      "capital": false
+    },
+    {
+      "id": "ortembourg",
+      "name": "Ortembourg",
+      "country_id": "edgarville",
+      "position": [
+        3.7911181651210937,
+        5.398084668417966
+      ],
+      "capital": false
+    },
+    {
+      "id": "venderville",
+      "name": "Venderville",
+      "country_id": "edgarville",
+      "position": [
+        3.853857685933594,
+        5.409381775433592
+      ],
+      "capital": false
+    },
+    {
+      "id": "morny",
+      "name": "Morny",
+      "country_id": "edgarville",
+      "position": [
+        3.7054535151093755,
+        5.2949225015468775
+      ],
+      "capital": false
+    },
+    {
+      "id": "rodolfberg",
+      "name": "Rodolfberg",
+      "country_id": "edgarville",
+      "position": [
+        3.848408119363281,
+        5.310248560347659
+      ],
+      "capital": false
+    },
+    {
+      "id": "orry",
+      "name": "Orry",
+      "country_id": "edgarville",
+      "position": [
+        3.942278232125,
+        5.401499377375001
+      ],
+      "capital": false
+    },
+    {
+      "id": "continent-extreme-orient-ville-tnaltzen",
+      "name": "Tnaltzen",
+      "country_id": "continent-extreme-orient-pays-nord-ouest",
+      "position": [
+        42.57264705882353,
+        15.559411764705882
+      ],
+      "capital": true
+    },
+    {
+      "id": "continent-extreme-orient-ville-mamia",
+      "name": "Mamia",
+      "country_id": "continent-extreme-orient-pays-nord-ouest",
+      "position": [
+        41.28,
+        13.759999999999998
+      ],
+      "capital": false
+    },
+    {
+      "id": "continent-extreme-orient-ville-amagema",
+      "name": "Amagema",
+      "country_id": "continent-extreme-orient-pays-nord-ouest",
+      "position": [
+        43.9,
+        14.189999999999998
+      ],
+      "capital": false
+    },
+    {
+      "id": "continent-extreme-orient-ville-lyna",
+      "name": "Lyna",
+      "country_id": "continent-extreme-orient-pays-nord-ouest",
+      "position": [
+        41.9544,
+        12.2622
+      ],
+      "capital": false
+    },
+    {
+      "id": "continent-extreme-orient-ville-ballezem",
+      "name": "Ballezem",
+      "country_id": "continent-extreme-orient-pays-nord-ouest",
+      "position": [
+        44.22,
+        12.069999999999999
+      ],
+      "capital": false
+    },
+    {
+      "id": "continent-extreme-orient-ville-spartelys",
+      "name": "Spartelys",
+      "country_id": "continent-extreme-orient-pays-nord-ouest",
+      "position": [
+        38.38,
+        11.68
+      ],
+      "capital": false
+    },
+    {
+      "id": "continent-extreme-orient-ville-myriam",
+      "name": "Myriam",
+      "country_id": "continent-extreme-orient-pays-nord-ouest",
+      "position": [
+        37.49963822525597,
+        11.07307508532423
+      ],
+      "capital": false
+    },
+    {
+      "id": "continent-extreme-orient-ville-romula",
+      "name": "Romula",
+      "country_id": "continent-extreme-orient-pays-nord-ouest",
+      "position": [
+        38.82,
+        10.739999999999998
+      ],
+      "capital": false
+    },
+    {
+      "id": "continent-extreme-orient-ville-omega",
+      "name": "Omega",
+      "country_id": "continent-extreme-orient-pays-nord-est",
+      "position": [
+        46.620000000000005,
+        16.029999999999998
+      ],
+      "capital": false
+    },
+    {
+      "id": "continent-extreme-orient-ville-kovno",
+      "name": "Kovno",
+      "country_id": "continent-extreme-orient-pays-nord-est",
+      "position": [
+        45.85,
+        13.899999999999999
+      ],
+      "capital": false
+    },
+    {
+      "id": "continent-extreme-orient-ville-krisma",
+      "name": "Krisma",
+      "country_id": "continent-extreme-orient-pays-nord-est",
+      "position": [
+        46.94620271493213,
+        13.879342986425339
+      ],
+      "capital": false
+    },
+    {
+      "id": "continent-extreme-orient-ville-lambda",
+      "name": "Lambda",
+      "country_id": "continent-extreme-orient-pays-nord-est",
+      "position": [
+        46.4,
+        12.419999999999998
+      ],
+      "capital": true
+    },
+    {
+      "id": "continent-extreme-orient-ville-lemagliani",
+      "name": "Lemagliani",
+      "country_id": "continent-extreme-orient-pays-iles-bleues",
+      "position": [
+        49.24349592920354,
+        15.546598938053096
+      ],
+      "capital": false
+    },
+    {
+      "id": "continent-extreme-orient-ville-naelie",
+      "name": "Naelie",
+      "country_id": "continent-extreme-orient-pays-iles-bleues",
+      "position": [
+        49.17,
+        14.759999999999998
+      ],
+      "capital": false
+    },
+    {
+      "id": "continent-extreme-orient-ville-sacce",
+      "name": "Sacce",
+      "country_id": "continent-extreme-orient-pays-iles-bleues",
+      "position": [
+        49.13,
+        13.299999999999999
+      ],
+      "capital": true
+    },
+    {
+      "id": "continent-extreme-orient-ville-vitenzio",
+      "name": "Vitenzio",
+      "country_id": "continent-extreme-orient-pays-iles-bleues",
+      "position": [
+        50.946248330058935,
+        13.589147347740667
+      ],
+      "capital": false
+    },
+    {
+      "id": "continent-extreme-orient-ville-frewin",
+      "name": "Frewin",
+      "country_id": "continent-extreme-orient-pays-ouest",
+      "position": [
+        41.13,
+        9.989999999999998
+      ],
+      "capital": false
+    },
+    {
+      "id": "continent-extreme-orient-ville-canil",
+      "name": "Canil",
+      "country_id": "continent-extreme-orient-pays-ouest",
+      "position": [
+        43.25,
+        10.149999999999999
+      ],
+      "capital": false
+    },
+    {
+      "id": "continent-extreme-orient-ville-schweiz",
+      "name": "Schweiz",
+      "country_id": "continent-extreme-orient-pays-sunnington",
+      "position": [
+        44.91,
+        10.489999999999998
+      ],
+      "capital": false
+    },
+    {
+      "id": "continent-extreme-orient-ville-severevna",
+      "name": "Severevna",
+      "country_id": "continent-extreme-orient-pays-sunnington",
+      "position": [
+        41.83,
+        8.53
+      ],
+      "capital": false
+    },
+    {
+      "id": "continent-extreme-orient-ville-nueva-dagg",
+      "name": "Nueva Dagg",
+      "country_id": "continent-extreme-orient-pays-sunnington",
+      "position": [
+        44.83,
+        8.329999999999998
+      ],
+      "capital": false
+    },
+    {
+      "id": "continent-extreme-orient-ville-viloumina",
+      "name": "Viloumina",
+      "country_id": "continent-extreme-orient-pays-sunnington",
+      "position": [
+        47.06,
+        9.299999999999999
+      ],
+      "capital": false
+    },
+    {
+      "id": "continent-extreme-orient-ville-sorma",
+      "name": "Sorma",
+      "country_id": "continent-extreme-orient-pays-est",
+      "position": [
+        48.61,
+        10.77
+      ],
+      "capital": true
+    },
+    {
+      "id": "continent-extreme-orient-ville-petze",
+      "name": "Petze",
+      "country_id": "continent-extreme-orient-pays-est",
+      "position": [
+        52.129999999999995,
+        10.299999999999999
+      ],
+      "capital": false
+    },
+    {
+      "id": "continent-extreme-orient-ville-muenes",
+      "name": "Muenes",
+      "country_id": "continent-extreme-orient-pays-est",
+      "position": [
+        50.7,
+        9.479999999999999
+      ],
+      "capital": false
+    },
+    {
+      "id": "continent-extreme-orient-ville-gney",
+      "name": "Gney",
+      "country_id": "continent-extreme-orient-pays-sunnington",
+      "position": [
+        47.91,
+        7.639999999999999
+      ],
+      "capital": false
+    },
+    {
+      "id": "continent-extreme-orient-ville-smeagold",
+      "name": "Smeagold",
+      "country_id": "continent-extreme-orient-pays-sunnington",
+      "position": [
+        46.230000000000004,
+        6.019999999999998
+      ],
+      "capital": true
+    },
+    {
+      "id": "continent-extreme-orient-ville-limt",
+      "name": "Limt",
+      "country_id": "continent-extreme-orient-pays-sunnington",
+      "position": [
+        48.7,
+        6.639999999999999
+      ],
+      "capital": false
+    },
+    {
+      "id": "continent-extreme-orient-ville-meredith",
+      "name": "Meredith",
+      "country_id": "continent-extreme-orient-pays-sunnington",
+      "position": [
+        51.40893886462882,
+        6.500141484716156
+      ],
+      "capital": false
+    },
+    {
+      "id": "continent-extreme-orient-ville-muaz",
+      "name": "Muaz",
+      "country_id": "continent-extreme-orient-pays-sud-est",
+      "position": [
+        50.06,
+        7.919999999999998
+      ],
+      "capital": false
+    },
+    {
+      "id": "continent-extreme-orient-ville-pantesovia",
+      "name": "Pantesovia",
+      "country_id": "continent-extreme-orient-pays-ouest-brun",
+      "position": [
+        40.09705882352941,
+        8.728235294117646
+      ],
+      "capital": true
+    },
+    {
+      "id": "continent-extreme-orient-ville-xolfona",
+      "name": "Xolfona",
+      "country_id": "exandria",
+      "position": [
+        38.05,
+        6.669999999999998
+      ],
+      "capital": false
+    },
+    {
+      "id": "continent-extreme-orient-ville-caenis",
+      "name": "Caenis",
+      "country_id": "continent-extreme-orient-pays-ile-sud-ouest",
+      "position": [
+        41.24621301775148,
+        6.615088757396448
+      ],
+      "capital": false
+    },
+    {
+      "id": "continent-extreme-orient-ville-lomi",
+      "name": "Lomi",
+      "country_id": "continent-extreme-orient-pays-ile-sud-ouest",
+      "position": [
+        40.964999999999996,
+        6.004999999999999
+      ],
+      "capital": false
+    },
+    {
+      "id": "continent-extreme-orient-ville-cuza",
+      "name": "Cuza",
+      "country_id": "continent-extreme-orient-pays-ile-sud-ouest",
+      "position": [
+        41.69,
+        6.049999999999999
+      ],
+      "capital": true
+    },
+    {
+      "id": "continent-extreme-orient-ville-hala",
+      "name": "Hala",
+      "country_id": "continent-extreme-orient-pays-ile-sud-ouest",
+      "position": [
+        40.51,
+        5.099999999999998
+      ],
+      "capital": false
+    },
+    {
+      "id": "continent-extreme-orient-ville-juana",
+      "name": "Juana",
+      "country_id": "continent-extreme-orient-pays-ile-sud-ouest",
+      "position": [
+        43.3,
+        4.839999999999998
+      ],
+      "capital": false
+    },
+    {
+      "id": "continent-extreme-orient-ville-ladrid",
+      "name": "Ladrid",
+      "country_id": "continent-extreme-orient-pays-iles-ladrid",
+      "position": [
+        52.980000000000004,
+        5.919999999999998
+      ],
+      "capital": true
+    },
+    {
+      "id": "continent-austral-ville-brivale",
+      "name": "Brivale",
+      "country_id": "continent-austral-pays-nord",
+      "position": [
+        35.072,
+        -1.0340000000000003
+      ],
+      "capital": false
+    },
+    {
+      "id": "continent-austral-ville-oseva",
+      "name": "Oseva",
+      "country_id": "continent-austral-pays-nord",
+      "position": [
+        34.76,
+        -2.018
+      ],
+      "capital": true
+    },
+    {
+      "id": "continent-austral-ville-kheas",
+      "name": "Kheas",
+      "country_id": "continent-austral-pays-nord",
+      "position": [
+        38.128,
+        -1.0500000000000003
+      ],
+      "capital": false
+    },
+    {
+      "id": "continent-austral-ville-akmond",
+      "name": "Akmond",
+      "country_id": "continent-austral-pays-nord",
+      "position": [
+        39.488,
+        -1.4260000000000002
+      ],
+      "capital": false
+    },
+    {
+      "id": "continent-austral-ville-amdsey",
+      "name": "Amdsey",
+      "country_id": "continent-austral-pays-nord",
+      "position": [
+        36.088,
+        -2.7540000000000004
+      ],
+      "capital": false
+    },
+    {
+      "id": "continent-austral-ville-yufast",
+      "name": "Yufast",
+      "country_id": "continent-austral-pays-nord",
+      "position": [
+        43.62365597269625,
+        0.027075767918088633
+      ],
+      "capital": false
+    },
+    {
+      "id": "continent-austral-ville-eshenef",
+      "name": "Eshenef",
+      "country_id": "continent-austral-pays-sud",
+      "position": [
+        33.552,
+        -5.05
+      ],
+      "capital": false
+    },
+    {
+      "id": "continent-austral-ville-chimery",
+      "name": "Chimery",
+      "country_id": "continent-austral-pays-sud",
+      "position": [
+        35.304,
+        -5.7780000000000005
+      ],
+      "capital": false
+    },
+    {
+      "id": "continent-austral-ville-faco",
+      "name": "Faco",
+      "country_id": "continent-austral-pays-sud",
+      "position": [
+        33.712,
+        -6.802
+      ],
+      "capital": true
+    },
+    {
+      "id": "continent-austral-ville-emceding",
+      "name": "Emceding",
+      "country_id": "continent-austral-pays-sud",
+      "position": [
+        38.95513133940182,
+        -5.052336957087126
+      ],
+      "capital": false
+    },
+    {
+      "id": "continent-austral-ville-oneupof",
+      "name": "Oneupof",
+      "country_id": "continent-austral-pays-sud",
+      "position": [
+        39.39187692307692,
+        -6.543784615384615
+      ],
+      "capital": false
+    },
+    {
+      "id": "continent-boreal-ville-sweanhuny",
+      "name": "Sweanhuny",
+      "country_id": "continent-boreal-pays-danzing",
+      "position": [
+        22.104,
+        23.009999999999998
+      ],
+      "capital": false
+    },
+    {
+      "id": "continent-boreal-ville-danzing",
+      "name": "Danzing",
+      "country_id": "continent-boreal-pays-danzing",
+      "position": [
+        23.16,
+        21.122
+      ],
+      "capital": true
+    },
+    {
+      "id": "continent-boreal-ville-nowhene",
+      "name": "Nowhene",
+      "country_id": "continent-boreal-pays-danzing",
+      "position": [
+        22.48,
+        20.714
+      ],
+      "capital": false
+    },
+    {
+      "id": "continent-boreal-ville-dymamo",
+      "name": "Dymamo",
+      "country_id": "continent-boreal-pays-dymamo",
+      "position": [
+        24.784,
+        22.241999999999997
+      ],
+      "capital": true
+    },
+    {
+      "id": "continent-boreal-ville-rajtek",
+      "name": "Rajtek",
+      "country_id": "continent-boreal-pays-dymamo",
+      "position": [
+        27.672,
+        23.305999999999997
+      ],
+      "capital": false
+    },
+    {
+      "id": "continent-boreal-ville-gonam",
+      "name": "Gonam",
+      "country_id": "continent-boreal-pays-dymamo",
+      "position": [
+        28.438754436548223,
+        22.862989888324872
+      ],
+      "capital": false
+    },
+    {
+      "id": "continent-boreal-ville-dyze",
+      "name": "Dyze",
+      "country_id": "continent-boreal-pays-dymamo",
+      "position": [
+        27.296,
+        21.906
+      ],
+      "capital": false
+    },
+    {
+      "id": "continent-boreal-ville-enso",
+      "name": "Enso",
+      "country_id": "continent-boreal-pays-dymamo",
+      "position": [
+        28.464,
+        21.689999999999998
+      ],
+      "capital": false
+    },
+    {
+      "id": "continent-boreal-ville-malfarim",
+      "name": "Malfarim",
+      "country_id": "continent-boreal-pays-dymamo",
+      "position": [
+        29.14649411764706,
+        21.213303529411764
+      ],
+      "capital": false
+    },
+    {
+      "id": "continent-boreal-ville-lonis",
+      "name": "Lonis",
+      "country_id": "continent-boreal-pays-dymamo",
+      "position": [
+        28.344,
+        20.418
+      ],
+      "capital": false
+    },
+    {
+      "id": "continent-boreal-ville-anago",
+      "name": "Anago",
+      "country_id": "continent-boreal-pays-dymamo",
+      "position": [
+        28.352,
+        19.762
+      ],
+      "capital": false
+    },
+    {
+      "id": "continent-boreal-ville-konois",
+      "name": "Konois",
+      "country_id": "continent-boreal-pays-dymamo",
+      "position": [
+        30.958646153846153,
+        21.305630769230767
+      ],
+      "capital": false
+    },
+    {
+      "id": "continent-boreal-ville-holy",
+      "name": "Holy",
+      "country_id": "continent-boreal-pays-holy",
+      "position": [
+        33.04,
+        24.13
+      ],
+      "capital": true
+    },
+    {
+      "id": "continent-boreal-ville-mmus",
+      "name": "Mmus",
+      "country_id": "continent-boreal-pays-holy",
+      "position": [
+        33.024,
+        21.554
+      ],
+      "capital": false
+    },
+    {
+      "id": "continent-boreal-ville-matchenko",
+      "name": "Matchenko",
+      "country_id": "continent-boreal-pays-coral",
+      "position": [
+        23.49152,
+        17.2492
+      ],
+      "capital": false
+    },
+    {
+      "id": "continent-boreal-ville-coral",
+      "name": "Coral",
+      "country_id": "continent-boreal-pays-coral",
+      "position": [
+        24.136,
+        17.593999999999998
+      ],
+      "capital": false
+    },
+    {
+      "id": "continent-boreal-ville-melomy",
+      "name": "Melomy",
+      "country_id": "continent-boreal-pays-coral",
+      "position": [
+        25.36,
+        16.954
+      ],
+      "capital": false
+    },
+    {
+      "id": "continent-boreal-ville-hales",
+      "name": "Hales",
+      "country_id": "continent-boreal-pays-coral",
+      "position": [
+        23.536,
+        16.06888
+      ],
+      "capital": false
+    },
+    {
+      "id": "continent-boreal-ville-fova",
+      "name": "Fova",
+      "country_id": "continent-boreal-pays-coral",
+      "position": [
+        25,
+        15.897999999999998
+      ],
+      "capital": false
+    },
+    {
+      "id": "continent-boreal-ville-filot",
+      "name": "Filot",
+      "country_id": "continent-boreal-pays-filot",
+      "position": [
+        29.040301292307692,
+        18.263423261538463
+      ],
+      "capital": true
+    },
+    {
+      "id": "continent-boreal-ville-midlen",
+      "name": "Midlen",
+      "country_id": "continent-boreal-pays-meridgo",
+      "position": [
+        24.9728,
+        18.4404
+      ],
+      "capital": false
+    },
+    {
+      "id": "continent-boreal-ville-meridgo",
+      "name": "Meridgo",
+      "country_id": "continent-boreal-pays-meridgo",
+      "position": [
+        27.049911504424777,
+        17.69467256637168
+      ],
+      "capital": true
+    },
+    {
+      "id": "continent-boreal-ville-slim",
+      "name": "Slim",
+      "country_id": "continent-boreal-pays-meridgo",
+      "position": [
+        27.496000000000002,
+        17.33
+      ],
+      "capital": false
+    },
+    {
+      "id": "continent-boreal-ville-tafi",
+      "name": "Tafi",
+      "country_id": "continent-boreal-pays-baffen",
+      "position": [
+        28.496000000000002,
+        17.601999999999997
+      ],
+      "capital": false
+    },
+    {
+      "id": "continent-boreal-ville-baffen",
+      "name": "Baffen",
+      "country_id": "continent-boreal-pays-baffen",
+      "position": [
+        29.7798528,
+        16.9828896
+      ],
+      "capital": true
+    },
+    {
+      "id": "continent-boreal-ville-kosucut",
+      "name": "Kosucut",
+      "country_id": "continent-boreal-pays-truman",
+      "position": [
+        31.927518052738336,
+        19.285534279918863
+      ],
+      "capital": false
+    },
+    {
+      "id": "continent-boreal-ville-inlotimes",
+      "name": "Inlotimes",
+      "country_id": "continent-boreal-pays-truman",
+      "position": [
+        33.328,
+        19.954
+      ],
+      "capital": false
+    },
+    {
+      "id": "continent-boreal-ville-gloualatierra",
+      "name": "Gloualatierra",
+      "country_id": "continent-boreal-pays-truman",
+      "position": [
+        33.28,
+        17.482
+      ],
+      "capital": false
+    },
+    {
+      "id": "continent-boreal-ville-fan",
+      "name": "Fan",
+      "country_id": "continent-boreal-pays-truman",
+      "position": [
+        32.2,
+        17.122
+      ],
+      "capital": false
+    },
+    {
+      "id": "continent-boreal-ville-ralse",
+      "name": "Ralse",
+      "country_id": "continent-boreal-pays-truman",
+      "position": [
+        32.86311953325554,
+        16.568383383897316
+      ],
+      "capital": false
+    },
+    {
+      "id": "continent-boreal-ville-truman-city",
+      "name": "Truman City",
+      "country_id": "continent-boreal-pays-truman",
+      "position": [
+        34.98015342465753,
+        16.468257534246575
+      ],
+      "capital": true
+    },
+    {
+      "id": "continent-boreal-ville-konky",
+      "name": "Konky",
+      "country_id": "continent-boreal-pays-truman",
+      "position": [
+        34.184,
+        16.146
+      ],
+      "capital": false
+    },
+    {
+      "id": "continent-polaire-ville-zvaner",
+      "name": "Zvaner",
+      "country_id": "continent-polaire-pays-litwak",
+      "position": [
+        42.988,
+        29.7245
+      ],
+      "capital": false
+    },
+    {
+      "id": "continent-polaire-ville-ponta-vimz",
+      "name": "Ponta Vimz",
+      "country_id": "continent-polaire-pays-litwak",
+      "position": [
+        39.265,
+        27.794999999999998
+      ],
+      "capital": false
+    },
+    {
+      "id": "continent-polaire-ville-litwak",
+      "name": "Litwak",
+      "country_id": "continent-polaire-pays-litwak",
+      "position": [
+        43.6425,
+        26.86
+      ],
+      "capital": true
+    },
+    {
+      "id": "continent-polaire-ville-vimzclaw",
+      "name": "Vimzclaw",
+      "country_id": "continent-polaire-pays-litwak",
+      "position": [
+        41.288,
+        26.2565
+      ],
+      "capital": false
+    },
+    {
+      "id": "continent-polaire-ville-phaniea",
+      "name": "Phaniea",
+      "country_id": "continent-polaire-pays-litwak",
+      "position": [
+        45.214999999999996,
+        25.389499999999998
+      ],
+      "capital": false
+    },
+    {
+      "id": "continent-polaire-ville-ancama",
+      "name": "Ancama",
+      "country_id": "continent-polaire-pays-litwak",
+      "position": [
+        43.650999999999996,
+        23.298499999999997
+      ],
+      "capital": false
+    },
+    {
+      "id": "continent-polaire-ville-hemizdore",
+      "name": "Hemizdore",
+      "country_id": "continent-polaire-pays-hemizdore",
+      "position": [
+        45.61749999999999,
+        30.061
+      ],
+      "capital": true
+    },
+    {
+      "id": "continent-polaire-ville-fanel",
+      "name": "Fanel",
+      "country_id": "continent-polaire-pays-hemizdore",
+      "position": [
+        44.943,
+        29.1635
+      ],
+      "capital": false
+    },
+    {
+      "id": "continent-polaire-ville-tnimity",
+      "name": "Tnimity",
+      "country_id": "continent-polaire-pays-polaris",
+      "position": [
+        51.31765610091743,
+        29.808861330275228
+      ],
+      "capital": false
+    },
+    {
+      "id": "continent-polaire-ville-polastrk",
+      "name": "Polastrk",
+      "country_id": "continent-polaire-pays-polaris",
+      "position": [
+        49.4735,
+        28.534499999999998
+      ],
+      "capital": false
+    },
+    {
+      "id": "continent-polaire-ville-senetimska",
+      "name": "Senetimska",
+      "country_id": "continent-polaire-pays-polaris",
+      "position": [
+        47.4845,
+        27.8035
+      ],
+      "capital": false
+    },
+    {
+      "id": "continent-polaire-ville-polaris",
+      "name": "Polaris",
+      "country_id": "continent-polaire-pays-polaris",
+      "position": [
+        50.7485,
+        27.131999999999998
+      ],
+      "capital": true
+    },
+    {
+      "id": "continent-polaire-ville-tneblimta",
+      "name": "Tneblimta",
+      "country_id": "continent-polaire-pays-polaris",
+      "position": [
+        48.3685,
+        26.290499999999998
+      ],
+      "capital": false
+    },
+    {
+      "id": "continent-polaire-ville-staksym",
+      "name": "Staksym",
+      "country_id": "continent-polaire-pays-polaris",
+      "position": [
+        51.1395,
+        25.5935
+      ],
+      "capital": false
+    },
+    {
+      "id": "continent-polaire-ville-sotitso",
+      "name": "Sotitso",
+      "country_id": "continent-polaire-pays-polaris",
+      "position": [
+        48.9805,
+        23.884999999999998
+      ],
+      "capital": false
+    },
+    {
+      "id": "continent-polaire-ville-sonma",
+      "name": "Sonma",
+      "country_id": "continent-polaire-pays-nublan",
+      "position": [
+        46.634499999999996,
+        24.046499999999998
+      ],
+      "capital": false
+    },
+    {
+      "id": "continent-polaire-ville-nublan",
+      "name": "Nublan",
+      "country_id": "continent-polaire-pays-nublan",
+      "position": [
+        46.5835,
+        22.720499999999998
+      ],
+      "capital": true
+    },
+    {
+      "id": "continent-polaire-ville-luvonskaya",
+      "name": "Luvonskaya",
+      "country_id": "continent-polaire-pays-luvonskaya",
+      "position": [
+        40.132221586206896,
+        23.227840965517238
+      ],
+      "capital": true
+    },
+    {
+      "id": "continent-polaire-ville-hesta",
+      "name": "Hesta",
+      "country_id": "continent-polaire-pays-luvonskaya",
+      "position": [
+        38.42811551433389,
+        22.149394603709947
+      ],
+      "capital": false
+    },
+    {
+      "id": "continent-polaire-ville-wimdow",
+      "name": "Wimdow",
+      "country_id": "continent-polaire-pays-luvonskaya",
+      "position": [
+        42.9115,
+        21.5135
+      ],
+      "capital": false
+    },
+    {
+      "id": "continent-polaire-ville-shaks",
+      "name": "Shaks",
+      "country_id": "continent-polaire-pays-ste-marie",
+      "position": [
+        40.403999999999996,
+        21.759999999999998
+      ],
+      "capital": false
+    },
+    {
+      "id": "continent-polaire-ville-ste-marie",
+      "name": "Ste Marie",
+      "country_id": "continent-polaire-pays-ste-marie",
+      "position": [
+        40.590999999999994,
+        20.433999999999997
+      ],
+      "capital": true
+    },
+    {
+      "id": "continent-polaire-ville-cleo",
+      "name": "Cléo",
+      "country_id": "continent-polaire-pays-galice",
+      "position": [
+        47.988829002795896,
+        22.294881155638397
+      ],
+      "capital": false
+    },
+    {
+      "id": "continent-polaire-ville-galice",
+      "name": "Calico",
+      "country_id": "continent-polaire-pays-galice",
+      "position": [
+        51.8705,
+        20.909999999999997
+      ],
+      "capital": true
+    },
+    {
+      "id": "continent-polaire-ville-roxanev",
+      "name": "Roxanev",
+      "country_id": "continent-polaire-pays-roxane",
+      "position": [
+        50.4255,
+        22.159499999999998
+      ],
+      "capital": false
+    },
+    {
+      "id": "continent-polaire-ville-korelya",
+      "name": "Korelya",
+      "country_id": "continent-polaire-pays-roxane",
+      "position": [
+        52.287,
+        22.695
+      ],
+      "capital": false
+    },
+    {
+      "id": "continent-polaire-ville-palemoly",
+      "name": "Palemoly",
+      "country_id": "continent-polaire-pays-roxane",
+      "position": [
+        52.763,
+        22.397499999999997
+      ],
+      "capital": true
+    },
+    {
+      "id": "continent-occidental-ville-walden",
+      "name": "Walden",
+      "country_id": "continent-occidental-pays-rouge",
+      "position": [
+        -18.7,
+        13.55
+      ],
+      "capital": false
+    },
+    {
+      "id": "continent-occidental-ville-wakefield",
+      "name": "Wakefield",
+      "country_id": "continent-occidental-pays-rouge",
+      "position": [
+        -16.57,
+        13.17
+      ],
+      "capital": false
+    },
+    {
+      "id": "continent-occidental-ville-lamencost",
+      "name": "Lamencost",
+      "country_id": "continent-occidental-pays-rouge",
+      "position": [
+        -15.77,
+        11.75
+      ],
+      "capital": false
+    },
+    {
+      "id": "continent-occidental-ville-eelery",
+      "name": "Eelery",
+      "country_id": "continent-occidental-pays-rouge",
+      "position": [
+        -16.19,
+        10.09
+      ],
+      "capital": false
+    },
+    {
+      "id": "continent-occidental-ville-eaif",
+      "name": "Eaif",
+      "country_id": "continent-occidental-pays-rouge",
+      "position": [
+        -15.56,
+        9.61
+      ],
+      "capital": false
+    },
+    {
+      "id": "continent-occidental-ville-alkey",
+      "name": "Alkey",
+      "country_id": "continent-occidental-pays-rouge",
+      "position": [
+        -14.79,
+        8.89
+      ],
+      "capital": false
+    },
+    {
+      "id": "continent-occidental-ville-studienka",
+      "name": "Studienka",
+      "country_id": "continent-occidental-pays-rouge",
+      "position": [
+        -17.493527485,
+        9.162910185
+      ],
+      "capital": true
+    },
+    {
+      "id": "continent-occidental-ville-cantebury",
+      "name": "Cantebury",
+      "country_id": "continent-occidental-pays-rouge",
+      "position": [
+        -18.1885,
+        8.51
+      ],
+      "capital": false
+    },
+    {
+      "id": "continent-occidental-ville-lancosta",
+      "name": "Lancosta",
+      "country_id": "continent-occidental-pays-rouge",
+      "position": [
+        -16.35,
+        7.84
+      ],
+      "capital": false
+    },
+    {
+      "id": "continent-occidental-ville-kelma",
+      "name": "Kelma",
+      "country_id": "continent-occidental-pays-rouge",
+      "position": [
+        -13.85,
+        7.1
+      ],
+      "capital": false
+    },
+    {
+      "id": "continent-occidental-ville-emself",
+      "name": "Emself",
+      "country_id": "continent-occidental-pays-bleu",
+      "position": [
+        -11.725180694,
+        13.40265721
+      ],
+      "capital": true
+    },
+    {
+      "id": "continent-occidental-ville-ktana",
+      "name": "Ktana",
+      "country_id": "continent-occidental-pays-bleu",
+      "position": [
+        -10.65,
+        13.48
+      ],
+      "capital": false
+    },
+    {
+      "id": "continent-occidental-ville-silkemy",
+      "name": "Silkemy",
+      "country_id": "continent-occidental-pays-bleu",
+      "position": [
+        -8.9,
+        12.51
+      ],
+      "capital": false
+    },
+    {
+      "id": "continent-occidental-ville-sky",
+      "name": "Sky",
+      "country_id": "continent-occidental-pays-bleu",
+      "position": [
+        -7.2,
+        11.64
+      ],
+      "capital": false
+    },
+    {
+      "id": "continent-occidental-ville-manastel",
+      "name": "Manastel",
+      "country_id": "continent-occidental-pays-bleu",
+      "position": [
+        -12.7,
+        11.35
+      ],
+      "capital": false
+    },
+    {
+      "id": "continent-occidental-ville-ducha",
+      "name": "Ducha",
+      "country_id": "continent-occidental-pays-bleu",
+      "position": [
+        -10.25,
+        11.32
+      ],
+      "capital": false
+    },
+    {
+      "id": "continent-occidental-ville-vestehy",
+      "name": "Vestehy",
+      "country_id": "continent-occidental-pays-turquoise",
+      "position": [
+        -12.95,
+        9.52
+      ],
+      "capital": false
+    },
+    {
+      "id": "continent-occidental-ville-mivima",
+      "name": "Mivima",
+      "country_id": "continent-occidental-pays-turquoise",
+      "position": [
+        -11.06,
+        10
+      ],
+      "capital": false
+    },
+    {
+      "id": "continent-occidental-ville-plabva",
+      "name": "Plabva",
+      "country_id": "continent-occidental-pays-turquoise",
+      "position": [
+        -11.07,
+        9.2
+      ],
+      "capital": false
+    },
+    {
+      "id": "continent-occidental-ville-inolim",
+      "name": "Inolim",
+      "country_id": "continent-occidental-pays-turquoise",
+      "position": [
+        -9.69,
+        9.44
+      ],
+      "capital": false
+    },
+    {
+      "id": "continent-occidental-ville-ischbuny",
+      "name": "Ischbuny",
+      "country_id": "continent-occidental-pays-turquoise",
+      "position": [
+        -7.68,
+        9.28
+      ],
+      "capital": false
+    },
+    {
+      "id": "continent-occidental-ville-palmy",
+      "name": "Palmy",
+      "country_id": "continent-occidental-pays-turquoise",
+      "position": [
+        -9.69,
+        7.94
+      ],
+      "capital": false
+    },
+    {
+      "id": "continent-occidental-ville-kezmov",
+      "name": "Kezmov",
+      "country_id": "continent-occidental-pays-turquoise",
+      "position": [
+        -10.251808608,
+        7.160616194
+      ],
+      "capital": true
+    },
+    {
+      "id": "continent-occidental-ville-staks",
+      "name": "Staks",
+      "country_id": "continent-occidental-pays-jaune",
+      "position": [
+        -4.875231841,
+        11.985414163
+      ],
+      "capital": false
+    },
+    {
+      "id": "continent-occidental-ville-flyea",
+      "name": "Flyea",
+      "country_id": "continent-occidental-pays-jaune",
+      "position": [
+        -5.02,
+        10.64
+      ],
+      "capital": false
+    },
+    {
+      "id": "continent-occidental-ville-perlshau",
+      "name": "Perlshau",
+      "country_id": "continent-occidental-pays-jaune",
+      "position": [
+        -5.35,
+        9.07
+      ],
+      "capital": false
+    },
+    {
+      "id": "continent-occidental-ville-malfom",
+      "name": "Malfom",
+      "country_id": "continent-occidental-pays-jaune",
+      "position": [
+        -6.9,
+        8.25
+      ],
+      "capital": false
+    },
+    {
+      "id": "continent-occidental-ville-minfield",
+      "name": "Minfield",
+      "country_id": "continent-occidental-pays-jaune",
+      "position": [
+        -5.88,
+        7.53
+      ],
+      "capital": true
+    },
+    {
+      "id": "continent-occidental-ville-tigrealis",
+      "name": "Tigrealis",
+      "country_id": "continent-occidental-pays-jaune-clair",
+      "position": [
+        -19.3185,
+        5.409861289
+      ],
+      "capital": true
+    },
+    {
+      "id": "continent-occidental-ville-valoma",
+      "name": "Valoma",
+      "country_id": "continent-occidental-pays-gris",
+      "position": [
+        -2.72,
+        10.01
+      ],
+      "capital": true
+    },
+    {
+      "id": "exandria-city-mimato",
+      "name": "Mimato",
+      "country_id": "exandria",
+      "position": [
+        4.26,
+        18.03
+      ],
+      "capital": false
+    },
+    {
+      "id": "exandria-city-villons",
+      "name": "Villons",
+      "country_id": "exandria",
+      "position": [
+        3.42,
+        16.93
+      ],
+      "capital": false
+    },
+    {
+      "id": "exandria-city-oligank",
+      "name": "Oligank",
+      "country_id": "exandria",
+      "position": [
+        5.51,
+        17.72
+      ],
+      "capital": false
+    },
+    {
+      "id": "exandria-city-mimeta",
+      "name": "Mimeta",
+      "country_id": "exandria",
+      "position": [
+        8.2175,
+        19.52
+      ],
+      "capital": false
+    },
+    {
+      "id": "exandria-city-willshine",
+      "name": "Willshine",
+      "country_id": "exandria",
+      "position": [
+        7.99,
+        18.48
+      ],
+      "capital": false
+    },
+    {
+      "id": "exandria-city-marengo",
+      "name": "Marengo",
+      "country_id": "exandria",
+      "position": [
+        8.9403941,
+        18.8907217
+      ],
+      "capital": false
+    },
+    {
+      "id": "exandria-city-willhem",
+      "name": "Willhem",
+      "country_id": "exandria",
+      "position": [
+        7.22,
+        17.32
+      ],
+      "capital": false
+    },
+    {
+      "id": "exandria-city-stil",
+      "name": "Sti’l",
+      "country_id": "exandria",
+      "position": [
+        10.0782322,
+        18.4917678
+      ],
+      "capital": false
+    },
+    {
+      "id": "exandria-city-kalime",
+      "name": "Kalime",
+      "country_id": "exandria",
+      "position": [
+        11.46,
+        18.26
+      ],
+      "capital": false
+    },
+    {
+      "id": "exandria-city-manlim",
+      "name": "Manlim",
+      "country_id": "exandria",
+      "position": [
+        10.7332322,
+        19.7232322
+      ],
+      "capital": false
+    },
+    {
+      "id": "exandria-city-umden",
+      "name": "Umden",
+      "country_id": "exandria",
+      "position": [
+        12.4332265,
+        19.5248444
+      ],
+      "capital": false
+    },
+    {
+      "id": "exandria-city-ilme",
+      "name": "Ilme",
+      "country_id": "exandria",
+      "position": [
+        13.5082322,
+        18.1817678
+      ],
+      "capital": false
+    },
+    {
+      "id": "exandria-city-almayon",
+      "name": "Almayon",
+      "country_id": "exandria",
+      "position": [
+        13.68,
+        17.42
+      ],
+      "capital": false
+    },
+    {
+      "id": "exandria-city-litz",
+      "name": "Litz",
+      "country_id": "exandria",
+      "position": [
+        9.4,
+        17.18
+      ],
+      "capital": false
+    },
+    {
+      "id": "exandria-city-essling",
+      "name": "Essling",
+      "country_id": "exandria",
+      "position": [
+        10.55,
+        17.17
+      ],
+      "capital": false
+    },
+    {
+      "id": "exandria-city-analema",
+      "name": "Analema",
+      "country_id": "exandria",
+      "position": [
+        9.2,
+        16.8
+      ],
+      "capital": false
+    },
+    {
+      "id": "exandria-city-vitmodi",
+      "name": "Vitmodi",
+      "country_id": "exandria",
+      "position": [
+        7.14,
+        15.82
+      ],
+      "capital": false
+    },
+    {
+      "id": "exandria-city-candamma",
+      "name": "Candamma",
+      "country_id": "exandria",
+      "position": [
+        6.38,
+        15.21
+      ],
+      "capital": false
+    },
+    {
+      "id": "exandria-city-mamian",
+      "name": "Mamian",
+      "country_id": "exandria",
+      "position": [
+        11.87,
+        16.13
+      ],
+      "capital": false
+    },
+    {
+      "id": "exandria-city-gethsburg",
+      "name": "Gethsburg",
+      "country_id": "exandria",
+      "position": [
+        10.3,
+        15.26
+      ],
+      "capital": false
+    },
+    {
+      "id": "exandria-city-peng",
+      "name": "Peng",
+      "country_id": "exandria",
+      "position": [
+        13.39,
+        15.88
+      ],
+      "capital": false
+    },
+    {
+      "id": "exandria-city-hupel",
+      "name": "Hupel",
+      "country_id": "exandria",
+      "position": [
+        14.2210774,
+        15.0853946
+      ],
+      "capital": false
+    },
+    {
+      "id": "exandria-city-foxbine",
+      "name": "Foxbine",
+      "country_id": "exandria",
+      "position": [
+        7.27,
+        13.78
+      ],
+      "capital": false
+    },
+    {
+      "id": "exandria-city-asting",
+      "name": "Asting",
+      "country_id": "exandria",
+      "position": [
+        10.02,
+        13.7
+      ],
+      "capital": false
+    },
+    {
+      "id": "exandria-city-campo-formio",
+      "name": "Campo Formio",
+      "country_id": "exandria",
+      "position": [
+        9.84,
+        13.27
+      ],
+      "capital": true
+    },
+    {
+      "id": "exandria-city-citek",
+      "name": "Citek",
+      "country_id": "exandria",
+      "position": [
+        8.28,
+        12.3
+      ],
+      "capital": false
+    },
+    {
+      "id": "exandria-city-vostok",
+      "name": "Vostok",
+      "country_id": "exandria",
+      "position": [
+        9.73,
+        11.59
+      ],
+      "capital": false
+    },
+    {
+      "id": "exandria-city-imvag",
+      "name": "Imvag",
+      "country_id": "exandria",
+      "position": [
+        12.053912,
+        14.314955
+      ],
+      "capital": false
+    },
+    {
+      "id": "exandria-city-taoka",
+      "name": "Taoka",
+      "country_id": "exandria",
+      "position": [
+        12.68,
+        13.87
+      ],
+      "capital": false
+    },
+    {
+      "id": "exandria-city-laika",
+      "name": "Laika",
+      "country_id": "exandria",
+      "position": [
+        13.5325,
+        13.54
+      ],
+      "capital": false
+    },
+    {
+      "id": "exandria-city-lyndsey-cole",
+      "name": "Lyndsey Cole",
+      "country_id": "exandria",
+      "position": [
+        11.695245,
+        12.297488
+      ],
+      "capital": false
+    },
+    {
+      "id": "exandria-city-etquat",
+      "name": "Etquat",
+      "country_id": "exandria",
+      "position": [
+        12.9458931,
+        12.6648844
+      ],
+      "capital": false
+    },
+    {
+      "id": "exandria-city-oceania",
+      "name": "Oceania",
+      "country_id": "exandria",
+      "position": [
+        9.19,
+        10.93
+      ],
+      "capital": false
+    },
+    {
+      "id": "exandria-city-premirl",
+      "name": "Premirl",
+      "country_id": "exandria",
+      "position": [
+        9.42,
+        10.55
+      ],
+      "capital": false
+    },
+    {
+      "id": "exandria-city-etqua",
+      "name": "Etqua",
+      "country_id": "exandria",
+      "position": [
+        12.7027499,
+        10.879441
+      ],
+      "capital": false
+    },
+    {
+      "id": "exandria-city-imgeem",
+      "name": "Imgeem",
+      "country_id": "exandria",
+      "position": [
+        11.16,
+        10.16
+      ],
+      "capital": false
+    },
+    {
+      "id": "exandria-city-daugafall",
+      "name": "Daugafall",
+      "country_id": "exandria",
+      "position": [
+        11.3232322,
+        9.6632322
+      ],
+      "capital": false
+    },
+    {
+      "id": "exandria-city-corponeto",
+      "name": "Corponeto",
+      "country_id": "exandria",
+      "position": [
+        13.3975,
+        9.54
+      ],
+      "capital": false
+    },
+    {
+      "id": "exandria-city-algia",
+      "name": "Algia",
+      "country_id": "exandria",
+      "position": [
+        9.9232322,
+        9.3132322
+      ],
+      "capital": false
+    },
+    {
+      "id": "exandria-city-rema",
+      "name": "Rema",
+      "country_id": "exandria",
+      "position": [
+        9.5725,
+        7.81
+      ],
+      "capital": false
+    },
+    {
+      "id": "exandria-city-frost",
+      "name": "Frost",
+      "country_id": "exandria",
+      "position": [
+        20.57,
+        14.36
+      ],
+      "capital": false
+    },
+    {
+      "id": "exandria-city-kevnen",
+      "name": "Kevnen",
+      "country_id": "exandria",
+      "position": [
+        17.88,
+        13.71
+      ],
+      "capital": false
+    },
+    {
+      "id": "exandria-city-holding",
+      "name": "Holding",
+      "country_id": "exandria",
+      "position": [
+        19.11,
+        12.84
+      ],
+      "capital": false
+    },
+    {
+      "id": "exandria-city-helsim",
+      "name": "Helsim",
+      "country_id": "exandria",
+      "position": [
+        19.88,
+        11.77
+      ],
+      "capital": false
+    },
+    {
+      "id": "exandria-city-tolim",
+      "name": "Tolim",
+      "country_id": "exandria",
+      "position": [
+        32.64,
+        7.97
+      ],
+      "capital": false
+    },
+    {
+      "id": "exandria-city-reven",
+      "name": "Reven",
+      "country_id": "exandria",
+      "position": [
+        33.21,
+        8.33
+      ],
+      "capital": false
+    },
+    {
+      "id": "continent-oriental-ville-monam",
+      "name": "Monam",
+      "country_id": "vesperal",
+      "position": [
+        22.9,
+        14.2
+      ],
+      "capital": false
+    },
+    {
+      "id": "continent-oriental-ville-britany",
+      "name": "Britany",
+      "country_id": "vesperal",
+      "position": [
+        23.51,
+        13.82
+      ],
+      "capital": false
+    },
+    {
+      "id": "continent-oriental-ville-bale",
+      "name": "Bale",
+      "country_id": "vesperal",
+      "position": [
+        24.09,
+        13.57
+      ],
+      "capital": false
+    },
+    {
+      "id": "continent-oriental-ville-bane",
+      "name": "Bane",
+      "country_id": "vesperal",
+      "position": [
+        24.56,
+        14.07
+      ],
+      "capital": false
+    },
+    {
+      "id": "continent-oriental-ville-ste-alexane",
+      "name": "Ste Alexane",
+      "country_id": "vesperal",
+      "position": [
+        22.11,
+        12.35
+      ],
+      "capital": false
+    },
+    {
+      "id": "continent-oriental-ville-spanou",
+      "name": "Spanou",
+      "country_id": "vesperal",
+      "position": [
+        26.09,
+        12.22
+      ],
+      "capital": false
+    },
+    {
+      "id": "continent-oriental-ville-trail",
+      "name": "Trail",
+      "country_id": "vesperal",
+      "position": [
+        20.41,
+        10.97
+      ],
+      "capital": false
+    },
+    {
+      "id": "continent-oriental-ville-ultha",
+      "name": "Ultha",
+      "country_id": "vesperal",
+      "position": [
+        20.51,
+        10.24
+      ],
+      "capital": false
+    },
+    {
+      "id": "continent-oriental-ville-saxe",
+      "name": "Saxe",
+      "country_id": "vesperal",
+      "position": [
+        20.65,
+        9.42
+      ],
+      "capital": false
+    },
+    {
+      "id": "continent-oriental-ville-ste-jeanne",
+      "name": "Ste Jeanne",
+      "country_id": "vesperal",
+      "position": [
+        24.18,
+        10.87
+      ],
+      "capital": true
+    },
+    {
+      "id": "continent-oriental-ville-plinth",
+      "name": "Plinth",
+      "country_id": "vesperal",
+      "position": [
+        25.95,
+        9.42
+      ],
+      "capital": false
+    },
+    {
+      "id": "continent-oriental-ville-ninvoma",
+      "name": "Ninvoma",
+      "country_id": "vesperal",
+      "position": [
+        26.97,
+        8.43
+      ],
+      "capital": false
+    },
+    {
+      "id": "continent-oriental-ville-chose",
+      "name": "Chose",
+      "country_id": "dow",
+      "position": [
+        23.59,
+        8.03
+      ],
+      "capital": false
+    },
+    {
+      "id": "continent-oriental-ville-dow",
+      "name": "Dow",
+      "country_id": "dow",
+      "position": [
+        24.94,
+        7.17
+      ],
+      "capital": true
+    },
+    {
+      "id": "continent-oriental-ville-colthea",
+      "name": "Colthea",
+      "country_id": "bavaria",
+      "position": [
+        28.35,
+        7.05
+      ],
+      "capital": false
+    },
+    {
+      "id": "continent-oriental-ville-amten",
+      "name": "Amten",
+      "country_id": "bavaria",
+      "position": [
+        31.61,
+        6.88
+      ],
+      "capital": false
+    },
+    {
+      "id": "continent-oriental-ville-tetra",
+      "name": "Tetra",
+      "country_id": "bavaria",
+      "position": [
+        29.61,
+        6.04
+      ],
+      "capital": true
+    },
+    {
+      "id": "continent-oriental-ville-meriadec",
+      "name": "Meriadec",
+      "country_id": "bavaria",
+      "position": [
+        33.01,
+        6.12
+      ],
+      "capital": false
+    },
+    {
+      "id": "continent-oriental-ville-imime",
+      "name": "Imime",
+      "country_id": "bavaria",
+      "position": [
+        31.08,
+        4.95
+      ],
+      "capital": false
+    },
+    {
+      "id": "continent-oriental-ville-tenim",
+      "name": "Tenim",
+      "country_id": "bavaria",
+      "position": [
+        27.69,
+        4.0
+      ],
+      "capital": false
+    },
+    {
+      "id": "continent-oriental-ville-francesca",
+      "name": "Francesca",
+      "country_id": "bavaria",
+      "position": [
+        30.9,
+        3.93
+      ],
+      "capital": false
+    }
+  ],
+  "water_labels": [],
+  "paper_grain": "data:image/png;base64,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"
+}

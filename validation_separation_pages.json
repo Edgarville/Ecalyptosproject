@@ -1,0 +1,68 @@
+{
+  "date": "2026-12-08",
+  "validation": "Node: DOM, moteurs et ressources locales",
+  "assets": {
+    "status": "PASS",
+    "original_html_bytes": 140101887,
+    "active_data_constants_byte_identical": 22,
+    "engine_sources_identical": 9,
+    "styles_and_images_identical": true,
+    "all_controls_and_resources_preserved": true,
+    "exandria_background_unchanged": true,
+    "index_redirect_and_settings_migration": true,
+    "loads": {
+      "edgarville": {
+        "html_bytes": 38104,
+        "initial_resource_bytes": 108697296,
+        "reduction_percent": 22.4
+      },
+      "exandria": {
+        "html_bytes": 38107,
+        "initial_resource_bytes": 34177648,
+        "reduction_percent": 75.6
+      }
+    }
+  },
+  "navigation": {
+    "status": "PASS",
+    "separate_country_boot": true,
+    "edgarville_features": 954,
+    "exandria_background_features": 17,
+    "communes": 32543,
+    "districts": 173,
+    "partial_and_final_votes_identical_after_navigation": true,
+    "edgarville_seats": 397,
+    "exandria_seats": 721,
+    "custom_parties_and_unsimulated_form_edits_preserved": true,
+    "paused_and_running_counting_preserved": true,
+    "map_views_and_profiles_preserved": true,
+    "transport_data_identical": true,
+    "worker_sources_retained": true,
+    "round_trip_url_bytes": 114445
+  },
+  "fluidity": {
+    "status": "PASS",
+    "baseline": false,
+    "pan": {
+      "frames": 12,
+      "dom_writes": 37,
+      "layout_reads": 0,
+      "full_redraws": 0,
+      "preview_builds": 2
+    },
+    "preview_builds": 8,
+    "preview_pixels_max": 5998473,
+    "wheel_anchor_preserved": true,
+    "full_detail_on_release": true,
+    "browser_fps_measured": false
+  },
+  "additional_checks": {
+    "geography_and_city_profiles": true,
+    "geojson_exports": true,
+    "svg_export_715_cantons_81172_points": true,
+    "tgv_selection_and_visibility": true,
+    "worker_libraries_execute": true,
+    "custom_party_settings_and_persistence": true,
+    "political_colors_after_page_restore": true
+  }
+}

@@ -1,0 +1,112 @@
+{
+  "version": 8,
+  "id": "terrestrial-world-northern-cities",
+  "sourceBounds": [
+    -2148,
+    444,
+    -100,
+    1604
+  ],
+  "translation": [
+    7564,
+    1163.25
+  ],
+  "additionalPlacements": [
+    {
+      "sourceId": "continent-extreme-orient",
+      "sourceBounds": [
+        3600,
+        300,
+        5648,
+        1700
+      ],
+      "translation": [
+        124.28,
+        789.82
+      ]
+    },
+    {
+      "sourceId": "continent-austral",
+      "sourceBounds": [
+        2900,
+        1780,
+        4538.4,
+        2856
+      ],
+      "translation": [
+        517.568,
+        -1860.8
+      ]
+    },
+    {
+      "sourceId": "continent-boreal",
+      "sourceBounds": [
+        2176.7,
+        -434.5,
+        3527.8,
+        521.2
+      ],
+      "translation": [
+        370.368,
+        2113.024
+      ]
+    },
+    {
+      "sourceId": "continent-polaire",
+      "sourceBounds": [
+        3680,
+        -1200,
+        5420.8,
+        89.45
+      ],
+      "translation": [
+        1553.55,
+        623.7521417101282
+      ]
+    },
+    {
+      "sourceId": "continent-principal",
+      "sourceBounds": [
+        0,
+        0,
+        1600,
+        2047
+      ],
+      "translation": [
+        0,
+        -307.11704972104144
+      ]
+    }
+  ],
+  "alignment": {
+    "cityId": "continent-extreme-orient-ville-lambda",
+    "equatorWorldY": 1352.3365942389412,
+    "equatorSouthOfCityKm": -1309.3295419230158,
+    "equatorReference": "terrestrial_pole_midpoint",
+    "sourceIds": [
+      "continent-extreme-orient",
+      "continent-austral",
+      "continent-occidental"
+    ],
+    "layoutPolicy": "rigid_translations"
+  },
+  "displayBounds": [
+    0,
+    -500,
+    7421.754550502456,
+    3204.6731884778824
+  ],
+  "sourceHeight": 2047,
+  "northernAlignment": {
+    "manlim": {
+      "latitude": 77,
+      "cityId": "exandria-city-manlim"
+    },
+    "hemizdore": {
+      "latitude": 82,
+      "cityId": "continent-polaire-ville-hemizdore"
+    },
+    "arcticDistanceKm": 500,
+    "layoutPolicy": "rigid_translations"
+  }
+}
