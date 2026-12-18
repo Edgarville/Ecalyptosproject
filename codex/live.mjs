@@ -7,7 +7,7 @@ const sections={country:'Pays',politics:'Politique',culture:'Culture',history:'H
 const dialog=document.createElement('dialog');
 dialog.id='country-codex';
 dialog.className='cx-live';
-dialog.setAttribute('aria-label','Codex des joueurs');
+dialog.setAttribute('aria-label','Codex');
 document.body.append(dialog);
 const el=(host,tag,label,cls)=>{
   const node=document.createElement(tag);
@@ -18,9 +18,14 @@ const el=(host,tag,label,cls)=>{
 let context,member,section,epoch=0,dirty=false,busy=false,trash=false,offset=0,term='';
 const top=el(dialog,'div',null,'cx-top');
 const title=el(top,'div');
+let opened=null;
+const signin=button(top,'Se connecter',()=>{if(!busy)login();});
 const logout=button(top,'Déconnexion',async()=>{
   if(!leave())return;
-  member=null;login();await client.auth.signOut({scope:'local'});
+  busy=true;epoch++;area.replaceChildren();tabs.replaceChildren();
+  try{await client.auth.signOut({scope:'local'});}finally{
+    member=null;trash=false;offset=0;term='';busy=false;browse();
+  }
 });
 button(top,'×',()=>{if(leave())dialog.close();}).ariaLabel='Fermer';
 const tabs=el(dialog,'div',null,'cx-tabs');
@@ -34,10 +39,10 @@ dialog.onclose=()=>{epoch++;area.replaceChildren();};
 function button(host,label,fn){
   const b=el(host,'button',label);b.type='button';b.onclick=fn;return b;
 }
-function reset(){
+function reset(auth=false){
   area.replaceChildren();status.textContent='';dirty=false;
-  logout.hidden=!member;tabs.replaceChildren();
-  if(member)for(const [key,name] of Object.entries(sections)){
+  signin.hidden=!!member||auth;logout.hidden=!member;tabs.replaceChildren();
+  if(!auth)for(const [key,name] of Object.entries(sections)){
     const b=button(tabs,name,()=>{if(leave()){section=key;trash=false;term='';offset=0;browse();}});
     b.setAttribute('aria-pressed',String(section===key));
   }
@@ -68,7 +73,8 @@ function submit(form,label,fn){
   };
 }
 function login(){
-  member=null;reset();
+  member=null;reset(true);
+  button(area,'← Retour au Codex',()=>{if(!busy)opened?read(opened):browse();});
   const form=el(area,'form',null,'cx-login');
   el(form,'h2','Espace des joueurs');
   el(form,'p','Accès réservé aux comptes invités.');
@@ -80,18 +86,20 @@ function login(){
     if(auth.error)fail('Connexion refusée. Vérifiez vos identifiants.');
     const {data,error}=await client.from('codex_members').select('*').maybeSingle();
     if(error||!data){await client.auth.signOut({scope:'local'});fail('Ce compte ne dispose pas d’un accès actif.');}
-    member=data;await browse();
+    member=data;await (opened?read(opened):browse());
   });
 }
 function canWrite(){
+  if(!member)return false;
   if(member.world_editor&&!member.is_admin)return context.countryId!=='edgarville';
   return member.is_admin||section==='characters'||member.countries.includes(context.countryId);
 }
 async function browse(){
+  opened=null;
   const rev=reset();
   const controls=el(area,'div',null,'cx-actions');
   if(canWrite()&&!trash)button(controls,'+ Nouvelle fiche',()=>edit()).className='cx-primary';
-  button(controls,trash?'Fiches actives':'Corbeille',()=>{trash=!trash;offset=0;browse();});
+  if(canWrite())button(controls,trash?'Fiches actives':'Corbeille',()=>{trash=!trash;offset=0;browse();});
   const search=el(controls,'input');search.type='search';search.placeholder='Rechercher un titre';search.value=term;
   const find=()=>{term=search.value.trim();offset=0;browse();};
   button(controls,'Rechercher',find);search.onkeydown=e=>{if(e.key==='Enter')find();};
@@ -102,7 +110,7 @@ async function browse(){
   const {data,error}=await query.order('title').order('id').range(offset,offset+30);
   if(rev!==epoch)return;
   if(error){status.textContent=errorMessage(error);return;}
-  status.textContent=member.display_name+' · '+(trash?'Corbeille · ':'')+sections[section];
+  status.textContent=(member?.display_name??'Lecture publique')+' · '+(trash?'Corbeille · ':'')+sections[section];
   if(!data.length)el(area,'p','Aucune fiche à afficher dans cette rubrique.');
   for(const item of data.slice(0,30)){
     const row=button(area,'',()=>read(item.id));row.className='cx-row';
@@ -118,13 +126,14 @@ async function signedImage(id){
   return data.signedUrl;
 }
 async function read(id){
+  opened=id;
   const rev=reset();
   const bar=el(area,'div',null,'cx-actions');
   button(bar,'← Retour',browse);
-  const {data:r,error}=await client.from('codex_entries').select('*').eq('id',id).single();
+  const {data:r,error}=await client.from('codex_entries').select(member?'*':'id,title,subtitle,territory,body,media_id,version,published').eq('country',context.countryId).eq('section',section).eq('id',id).single();
   if(rev!==epoch)return;
   if(error){status.textContent=errorMessage(error);return;}
-  const own=member.is_admin||r.owner_id===member.user_id;
+  const own=member&&(member.is_admin||r.owner_id===member.user_id);
   if(canWrite()&&(own||(member.world_editor&&r.published&&!r.deleted_at))){
     if(!r.deleted_at)button(bar,'Modifier',()=>edit(r));
     if(own)button(bar,r.deleted_at?'Restaurer':'Corbeille',async()=>{
@@ -177,7 +186,7 @@ function edit(r={}){
   const body=field(form,'Article ou biographie','textarea',r.body,60000);
   const file=field(form,'Illustration facultative','file');file.accept='image/jpeg,image/png,image/webp';
   const remove=r.media_id&&field(form,'Retirer l’image actuelle','checkbox');
-  const published=field(form,'Publier pour les joueurs','checkbox',r.published);
+  const published=field(form,'Publier pour tous les visiteurs','checkbox',r.published);
   if(r.id&&!member.is_admin&&r.owner_id!==member.user_id)published.disabled=true;
   form.oninput=()=>dirty=true;
   let stored;
@@ -198,5 +207,5 @@ window.codexLive=true;
 window.openCountryCodex=(data,start)=>{
   context=data;section=({assembly:'politics',heritage:'culture'})[start]||'country';
   title.textContent='Codex · '+data.name;trash=false;offset=0;term='';
-  dialog.showModal();member?browse():login();
+  dialog.showModal();browse();
 };

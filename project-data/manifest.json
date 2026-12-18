@@ -550,22 +550,22 @@
     },
     {
       "path": "codex/DEPLOIEMENT.md",
-      "bytes": 5255,
-      "sha256": "914fd921bef4d786236831d9ecb77ee04a83a75338a76806f90cde90ee0a0f75",
+      "bytes": 5381,
+      "sha256": "2cc1b3277b8dbf62f4e8db7369dc4b1af897518308f787e5921dc9559a06126a",
       "packed": false,
       "publish": false
     },
     {
       "path": "codex/access.test.mjs",
-      "bytes": 5568,
-      "sha256": "d17d4690963290eed79b6045e040a9fc00b7a8bd6a9626d8dfe52a8e067a4788",
+      "bytes": 6298,
+      "sha256": "fc92655878f67a80dc62feb239c6133c3afbb876828b9641da6ad436d29be2e9",
       "packed": false,
       "publish": false
     },
     {
       "path": "codex/build.mjs",
       "bytes": 1247,
-      "sha256": "89fc43779e117bc2f570c59a2e8632d69009d022bcdff1a9c724889e10ae8832",
+      "sha256": "f30931b99c4fbf61106e4b300e8385073e1684e0ac8888da6682d1d81d61bed3",
       "packed": false,
       "publish": false
     },
@@ -578,8 +578,8 @@
     },
     {
       "path": "codex/live.mjs",
-      "bytes": 10607,
-      "sha256": "eda74c797a3a4f7bf8b2e4096ad6de35c8aec91174f1478d4c5d347c53dd23fe",
+      "bytes": 11171,
+      "sha256": "2bac29115a96073276809880121bb696ac51aa28d19abfe5b5136ec5031ad53f",
       "packed": false,
       "publish": false
     },
@@ -26408,8 +26408,8 @@
     },
     {
       "path": "scripts/publier.cjs",
-      "bytes": 5763,
-      "sha256": "bb74375d788f8c511748744cfc12dde8cb828f41aaf5f6c824f6e6f9111962d9",
+      "bytes": 5809,
+      "sha256": "07e07aac79cd1361df2f11d65b4a17da3fe0f078addd0facb58b3c5fa50a3074",
       "packed": false,
       "publish": false
     },
@@ -26452,6 +26452,13 @@
       "path": "supabase/migrations/202612180002_editors.sql",
       "bytes": 2988,
       "sha256": "3d07f4b08ec2e4bb8f1ddbfe13e034796447c6c26571ee2cc8d860eb48ed23e9",
+      "packed": false,
+      "publish": false
+    },
+    {
+      "path": "supabase/migrations/202612190001_public.sql",
+      "bytes": 524,
+      "sha256": "bff65fcb9e80d2b3b1724639c6503833f775b60d1e4b1e53144574db7ae34b8f",
       "packed": false,
       "publish": false
     },

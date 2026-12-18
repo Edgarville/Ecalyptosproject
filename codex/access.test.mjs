@@ -25,12 +25,22 @@ test('droits de deux joueurs, révisions et médias',async t=>{
     insert into auth.users values ('${a}'),('${b}');`);
   await db.exec(readFileSync('supabase/migrations/202612180001_codex.sql','utf8'));
   await db.exec(readFileSync('supabase/migrations/202612180002_editors.sql','utf8'));
+  await db.exec(readFileSync('supabase/migrations/202612190001_public.sql','utf8'));
+  await db.exec('grant usage on schema storage to anon; grant select on storage.objects to anon');
   const login=id=>db.exec("set role authenticated;set test.uid='"+id+"'");
   const sql=async(q,values=[])=>(await db.query(q,values)).rows;
   const save=async(payload,id=null,v=null,action='save')=>
     (await sql('select codex_save($1,$2,$3,$4) as id',[JSON.stringify(payload),id,v,action]))[0].id;
   await db.exec(`insert into codex_members(user_id,display_name,countries) values ('${a}','A','{edgarville}'),('${b}','B','{}');set role anon`);
-  await assert.rejects(sql('select * from codex_entries'),/permission denied/);
+  await assert.rejects(sql('select owner_id from codex_entries'),/permission denied/);
+  await assert.rejects(sql('select * from codex_members'),/permission denied/);
+  await assert.rejects(save({}),/permission denied/);
+  await assert.rejects(sql('select codex_reserve(2000)'),/permission denied/);
+  const publicView=async count=>{
+    await db.exec('set role anon');
+    assert.equal((await sql('select title,body,media_id from codex_entries')).length,count);
+    assert.equal((await sql('select name from storage.objects')).length,count);
+  };
   await login(a);
   await assert.rejects(sql('update codex_members set is_admin=true'),/permission denied/);
   const pic=(await sql('select codex_reserve(2048) id'))[0].id;
@@ -43,7 +53,7 @@ test('droits de deux joueurs, révisions et médias',async t=>{
   await sql('delete from storage.objects');
   assert.equal(await photos(),1);
   const data={title:'Test',country:'edgarville',section:'politics',media_id:pic};
-  const id=await save(data);
+  const id=await save(data);await publicView(0);
   await login(b);
   assert.equal((await sql('select * from codex_entries')).length,0);
   assert.equal((await sql('select * from codex_media')).length,0);
@@ -53,13 +63,14 @@ test('droits de deux joueurs, révisions et médias',async t=>{
   await assert.rejects(save({...data,section:'characters'}),/Image/);
   await login(a);
   await save({...data,published:true},id,1);
+  await publicView(1);await login(a);
   await assert.rejects(save(data,id,1),/obsolète/);
   await login(b);
   assert.equal((await sql('select * from codex_media')).length,1);
   assert.equal((await sql('select * from codex_entries')).length,1);
   assert.equal(await photos(),1);
   await assert.rejects(save({},id,2,'trash'),/refusé/);
-  await login(a);await save({},id,2,'trash');
+  await login(a);await save({},id,2,'trash');await publicView(0);
   await login(b);assert.equal(await photos(),0);assert.equal((await sql('select * from codex_entries')).length,0);
   await login(a);await save({},id,3,'restore');
   await db.exec('reset role');

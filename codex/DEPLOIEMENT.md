@@ -2,11 +2,11 @@
 
 La production Netlify active live via netlify.toml avec les deux paramètres publics Supabase. Les aperçus restent en mode demo par défaut. Pour désactiver live, changer CODEX_MODE dans le contexte production du fichier netlify.toml.
 
-Les HTML locaux conservent le Codex de démonstration. La compilation Netlify remplace uniquement le lecteur et ses styles dans dist quand CODEX_MODE vaut live. La carte et les chiffres géographiques restent publics. Les contributions ne sont jamais intégrées à Git ou au dossier dist.
+Les HTML locaux conservent le Codex de démonstration. La compilation Netlify remplace uniquement le lecteur et ses styles dans dist quand CODEX_MODE vaut live. La carte et les chiffres géographiques restent publics. Les visiteurs peuvent lire les fiches publiées et leurs images sans compte. Les brouillons et la corbeille restent privés. Les contributions ne sont jamais intégrées à Git ou au dossier dist.
 
 ## Première installation
 
-1. Créer un projet Supabase de test. Désactiver les inscriptions publiques et anonymes. Appliquer une seule fois les deux fichiers de supabase/migrations dans l’ordre numérique depuis le SQL Editor ou les migrations Supabase. Vérifier que le schéma public est exposé par la Data API.
+1. Créer un projet Supabase de test. Désactiver les inscriptions publiques et anonymes. Appliquer une seule fois les trois fichiers de supabase/migrations dans l’ordre numérique depuis le SQL Editor ou les migrations Supabase. Vérifier que le schéma public est exposé par la Data API.
 2. Dans Authentication, créer deux utilisateurs confirmés de test avec mot de passe. Le formulaire gère la connexion par mot de passe. Aucun parcours de définition de mot de passe par invitation n’est encore intégré. Attribuer les droits avec les UUID des comptes depuis le SQL Editor.
 
 ~~~sql

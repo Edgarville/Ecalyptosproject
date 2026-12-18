@@ -15,7 +15,7 @@ function prepare(parent, manifest) {
   const names = new Set(entries.keys());
   for(const name of ['package.json','package-lock.json','netlify.toml',
       'codex/live.mjs','codex/live.css','codex/build.mjs','codex/access.test.mjs','codex/DEPLOIEMENT.md',
-      'supabase/migrations/202612180001_codex.sql','supabase/migrations/202612180002_editors.sql','scripts/prepare-github.py','Publier.bat','scripts/publier.cjs','scripts/build-municipal-landscape.cjs',
+      'supabase/migrations/202612180001_codex.sql','supabase/migrations/202612180002_editors.sql','supabase/migrations/202612190001_public.sql','scripts/prepare-github.py','Publier.bat','scripts/publier.cjs','scripts/build-municipal-landscape.cjs',
       'scripts/test-municipal-landscape.cjs','scripts/test-municipal-votes.cjs']) names.add(name);
   for(const dir of ['app','communes','communes_exandria']){
     for(const file of fs.readdirSync(dir,{recursive:true})){
