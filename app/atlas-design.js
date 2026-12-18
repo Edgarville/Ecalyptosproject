@@ -11,7 +11,7 @@
     el('image',{href:design.paper_grain,width:64,height:64},pattern);
     el('rect',{id:'atlas-paper',x:'-100%',y:'-100%',width:'300%',height:'300%',fill:'url(#atlas-paper-grain)',opacity:.16,'pointer-events':'none','aria-hidden':'true'},svg);
   }
-  function mount({svg,parent,el,data,project,planet,viewport}){
+  function mount({svg,parent,el,data,project,planet,viewport,isMoving}){
     const byId=new Map(design.countries.map(c=>[c.id,c]));
     const features=new Map(data.features.filter(f=>['territory','foreign_countries','lakes','foreign_lakes'].includes(f.properties.layer)).map(f=>[f.id,f]));
     for(const node of svg.querySelectorAll('path')){
@@ -140,9 +140,16 @@
     }
     if(typeof root.MutationObserver==='function'){
       let refresh=null;
-      const refreshLabels=()=>{clearTimeout(refresh);refresh=setTimeout(()=>{if(frame.width>0){beginLabels();renderPlaces(frame);}},0);};
+      // Never lay out labels while the camera is moving. The final map commit
+      // already places all labels using the new bounds.
+      const moving=()=>isMoving?.()||viewport?.classList?.contains('is-interacting');
+      const refreshLabels=records=>{
+        if(moving()||!records.some(r=>r.attributeName==='class'||r.target.hidden!==(r.oldValue!==null)))return;
+        clearTimeout(refresh);
+        refresh=setTimeout(()=>{if(frame.width>0&&!moving()){beginLabels();renderPlaces(frame);}},0);
+      };
       const observer=new root.MutationObserver(refreshLabels);
-      observer.observe(document.body,{subtree:true,attributes:true,attributeFilter:['hidden']});
+      observer.observe(document.body,{subtree:true,attributes:true,attributeOldValue:true,attributeFilter:['hidden']});
       const bodyObserver=new root.MutationObserver(refreshLabels);
       bodyObserver.observe(document.body,{attributes:true,attributeFilter:['class']});
     }

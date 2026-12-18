@@ -32,7 +32,12 @@
         const id=segments.length;segments.push({a,b,line:band.line,track:band.track});for(const key of cells){if(!grid.has(key))grid.set(key,[]);grid.get(key).push(id);}
       }
       const stations=[];
-      for(const n of frame.nodes){if(!n.draw)continue;const l=layout(n.index);if(!l.ids.length)continue;const crossings=cloud.get(n.index)||[],hasVisibleStop=n.stops.some(i=>frame.visible[i]),visible=frame.zoom>=12&&(!n.technical||frame.zoom>=48)||hasVisibleStop&&frame.zoom>=frame.stationsMinimumZoom||crossings.length;if(!visible)continue;
+      for(const n of frame.nodes){if(!n.draw)continue;const l=layout(n.index);if(!l.ids.length)continue;const crossings=cloud.get(n.index)||[],hasVisibleStop=n.stops.some(i=>frame.visible[i]);
+        // Les tronçons de la vue sont déjà filtrés par service. Compter les voies,
+        // sans multiplier les branches lorsque plusieurs trains partagent la voie.
+        // Garder le nœud dans la géométrie pour ne pas déplacer les tracés.
+        if(frame.filtered&&n.junction&&!hasVisibleStop&&(incidents.get(n.index)?.length||0)<3)continue;
+        const visible=frame.zoom>=12&&(!n.technical||frame.zoom>=48)||hasVisibleStop&&frame.zoom>=frame.stationsMinimumZoom||crossings.length;if(!visible)continue;
         const[x,y]=n.position,nx=n.normal[0],ny=n.normal[1],extension=l.ids.length>1?Math.min(52,Math.max((l.ids.length-1)*3.15,l.span-1))/2:0,outside=crossings.filter(p=>{const dx=(p[0]-x)*scale,dy=(p[1]-y)*scale;return Math.hypot(Math.max(0,Math.abs(dx*nx+dy*ny)-extension),dx*-ny+dy*nx)>4;});let path;
         if(outside.length){const anchors=l.ids.map(i=>{const v=l.entries.get(i).vector;return [x+v[0]/scale,y+v[1]/scale];}),ports=[];for(const index of incidents.get(n.index)||[]){const t=tracks.get(index);for(const line of t.lines){const ps=points(index,line);ports.push(...G.initialSegment(t.a===n.index?ps:ps.slice().reverse(),4.1/scale));}}path=G.stationComplex([...anchors,...ports,...outside],3.7/scale);}
         if(!path)path=G.stationSymbol(x,y,l.ids.length,nx,ny,scale,l.span+1,false);stations.push({index:n.index,path,interchange:l.ids.length>1});

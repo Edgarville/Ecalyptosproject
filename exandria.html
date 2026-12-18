@@ -6,18 +6,18 @@
   <meta name="theme-color" content="#f8f9f7">
   <meta name="description" content="Carte vectorielle d’Edgarville : territoire, provinces, villes et lacs.">
   <title>Empire d’Exandria — Simulation électorale</title>
-  <link rel="stylesheet" href="app/styles.css?v=weather-v5-1">
+  <link rel="stylesheet" href="app/styles.css?v=map-frames-2">
 </head>
-<body data-page-country="exandria" data-map-presentation="political" data-map-level="countries" data-city-names="visible">
+<body class="elections-closed" data-page-country="exandria" data-map-presentation="geography" data-map-level="countries" data-city-names="visible">
   <header>
     <h1 class="identity"><span id="country-picker" class="country-picker"><button id="country-toggle" class="country-toggle" type="button" aria-label="Changer de pays — Edgarville" title="Edgarville" aria-haspopup="menu" aria-controls="country-menu" aria-expanded="false"><img id="active-country-flag" class="header-flag" src="app/images/image-1.png" width="96" height="54" alt="Drapeau d’Edgarville"><svg class="country-chevron" viewBox="0 0 16 16" aria-hidden="true"><path d="m4 6 4 4 4-4"/></svg></button><span id="country-menu" class="country-menu" role="menu" aria-label="Choisir un pays" hidden><button id="country-edgarville" type="button" class="country-option" role="menuitemradio" aria-checked="true" data-country="edgarville"><img src="app/images/image-1.png" width="60" height="34" alt=""><span>Edgarville</span><span class="country-option-check" aria-hidden="true">✓</span></button><button id="country-exandria" type="button" class="country-option" role="menuitemradio" aria-checked="false" data-country="exandria"><img src="app/images/image-2.png" width="60" height="34" alt=""><span>Empire d’Exandria</span><span class="country-option-check" aria-hidden="true">✓</span></button></span></span><span id="country-subtitle" class="subtitle">Carte du territoire</span></h1>
     <div class="map-switches">
       <div id="map-layer-picker" class="layer-switch" role="group" aria-label="Découpage affiché"><button id="mode-countries" type="button" aria-pressed="true">Pays</button><button id="mode-provinces" aria-pressed="false">Provinces</button><button id="mode-districts" aria-pressed="false">Circonscriptions</button><button id="mode-cantons" aria-pressed="false">Cantons</button></div>
-      <div id="exandria-layer-picker" class="layer-switch" role="group" aria-label="Découpage d’Exandria" hidden><button type="button" id="exandria-level-countries" aria-pressed="true">Pays</button><button type="button" id="exandria-level-regions" aria-pressed="false">Régions</button><button type="button" id="exandria-level-districts" aria-pressed="false">Districts</button></div><div id="map-presentation-picker" class="layer-switch" role="group" aria-label="Mode de la carte"><button id="presentation-political" aria-pressed="true">Politique</button><button id="presentation-geography" aria-pressed="false">Géographie</button><button id="presentation-weather" aria-pressed="false" title="Températures et circulation des masses d’air">Météo</button><button id="presentation-railway" aria-pressed="false" disabled title="Réseau ferroviaire disponible pour Edgarville">Ferroviaire</button></div>
+      <div id="exandria-layer-picker" class="layer-switch" role="group" aria-label="Découpage d’Exandria" hidden><button type="button" id="exandria-level-countries" aria-pressed="true">Pays</button><button type="button" id="exandria-level-regions" aria-pressed="false">Régions</button><button type="button" id="exandria-level-districts" aria-pressed="false">Districts</button></div><div id="map-presentation-picker" class="layer-switch" role="group" aria-label="Mode de la carte"><button id="presentation-political" aria-pressed="false">Politique</button><button id="presentation-geography" aria-pressed="true">Géographie</button><button id="presentation-weather" aria-pressed="false" title="Températures et circulation des masses d’air">Météo</button><button id="presentation-railway" aria-pressed="false" disabled title="Réseau ferroviaire disponible pour Edgarville">Ferroviaire</button></div>
       <div id="map-city-label-picker" class="layer-switch" role="group" aria-label="Visibilité des villes"><button id="toggle-city-names" type="button" aria-pressed="true" aria-label="Masquer les villes et leurs noms" aria-controls="cities-layer exandria-cities-layer canton-capitals-layer neighbor-cities-layer" title="Afficher ou masquer les points et les noms des villes">Masquer les villes</button></div>
     </div>
     <div class="actions">
-      <button class="export" id="toggle-simulator" aria-controls="election-panel" aria-expanded="true">Simulation</button>
+      <button class="export" id="toggle-simulator" aria-controls="election-panel" aria-expanded="false">Simulation</button>
       <button class="export" id="toggle-exandria-simulator" type="button" aria-controls="exandria-election-panel" aria-expanded="false" hidden>Simulation</button>
       <div id="calendar-clock" class="calendar-clock" role="timer" aria-live="off" aria-label="Date du jour dans le calendrier fictif" title="1 mois réel = 1 an. Le 1er décembre 2026 à minuit (Paris) correspond au 1er janvier 2093.">
         <svg class="calendar-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 11h18M8 15h2M14 15h2"/></svg>
@@ -290,8 +290,8 @@
   <script>window.MapPageCountry="exandria";</script>
   <script src="app/calendar-clock.js" defer></script>
   <script src="app/page-navigation.js" defer></script>
-  <script src="app/map-styles.js?v=weather-v5-1" defer></script>
-  <script src="app/worker-sources.js" defer></script>
+  <script src="app/map-styles.js?v=map-frames-2" defer></script>
+  <script src="app/worker-sources.js?v=rail-junctions-1" defer></script>
   <script src="app/shared-data.js" defer></script>
   <script src="app/exandria-data.js" defer></script>
   <script src="app/far-east-data.js?v=sanqutresie-1" defer></script>
@@ -303,7 +303,7 @@
   <script src="app/ice-cap-data.js?v=northern-8" defer></script>
   <script src="app/world-placement.js?v=sunnington-1" defer></script>
   <script id="metro-geometry" src="app/engines/metro-geometry.js" defer></script>
-  <script id="metro-frame-engine" src="app/engines/metro-frame-engine.js" defer></script>
+  <script id="metro-frame-engine" src="app/engines/metro-frame-engine.js?v=rail-junctions-1" defer></script>
   <script id="participation-engine" src="app/engines/participation-engine.js" defer></script>
   <script id="election-engine" src="app/engines/election-engine.js" defer></script>
   <script id="municipal-election-engine" src="app/engines/municipal-election-engine.js" defer></script>
@@ -319,7 +319,7 @@
   <script src="app/engines/weather-engine.js?v=weather-v5-1" defer></script>
   <script src="app/weather-state.js?v=weather-v5-1" defer></script>
   <script src="app/weather.js?v=weather-v5-1" defer></script>
-  <script src="app/atlas-design.js?v=weather-v5-1" defer></script>
-  <script src="app/runtime.js?v=weather-v5-1" defer></script>
+  <script src="app/atlas-design.js?v=map-frames-2" defer></script>
+  <script src="app/runtime.js?v=rail-junctions-1" defer></script>
 </body>
 </html>
