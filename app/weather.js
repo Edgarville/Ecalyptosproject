@@ -12,43 +12,28 @@
     const borders=el('g',{id:'weather-country-borders',fill:'none',stroke:'#273b48','stroke-opacity':.48},layer),isobars=el('path',{id:'weather-isobars',fill:'none',stroke:'#334c69','stroke-opacity':.48,'stroke-width':.7,'vector-effect':'non-scaling-stroke'},layer),frontLayer=el('g',{id:'weather-fronts-layer'},layer),pressureLayer=el('g',{id:'weather-pressure-labels'},layer);
     const prefs={field:'temperature',forecast:0,flows:true,clouds:true,fronts:true,majorOnly:true};
     const cache=new Map(),scratch=new Float64Array(model.stride),auxScratch=new Float64Array(model.stride),rgb=new Uint8ClampedArray(3),timeFormatter=new Intl.DateTimeFormat('fr-FR',{timeZone:'UTC',day:'2-digit',month:'short',year:'numeric',hour:'2-digit',minute:'2-digit'}),reduced=root.matchMedia?.('(prefers-reduced-motion: reduce)');
-    let enabled=false,mask=null,elevation=null,biomes=null,lakes=null,estimated=null,surface=null,frames=null,pendingHour=null,worker=null,workerUrl=null,workerTimer=null,fallbackTimer=null,requestId=0,timer=null,animation=null,previous=0,lastPaint=0,lastRaster=0,lastSample=null,camera=null,particles=new Float32Array(0),pixelRatio=1,failedWorker=false,pointerSampleTime=0,checkpoint=null,storageReady=null,computeProgress=0,simulationInfo=null,simulationError='',savePromise=null;
+    let enabled=false,mask=null,elevation=null,biomes=null,lakes=null,estimated=null,surface=null,frames=null,pendingHour=null,worker=null,workerUrl=null,workerTimer=null,fallbackTimer=null,requestId=0,timer=null,animation=null,previous=0,lastPaint=0,lastRaster=0,lastSample=null,camera=null,particles=new Float32Array(0),pixelRatio=1,failedWorker=false,pointerSampleTime=0,checkpoint=null,priorBranch=null,storageReady=null,computeProgress=0,simulationInfo=null,simulationError='',savePromise=null;
     let heatCanvas=null,heatContext=null,heatPixels=null,cloudCanvas=null,cloudContext=null,cloudPixels=null,precipCanvas=null,precipContext=null,precipPixels=null,windContext=null,maskReady=false;
     const stats={computations:0,workerComputations:0,fallbackComputations:0,lastComputeMs:0,rasterUpdates:0,animationFrames:0,landCells:0,iceCells:0,terrainCells:0,lastAnimationMs:0,simulationSteps:0,storageBackend:'memory',restored:false};
     const baseTime=()=>root.MapCalendar?.dateAt().getTime()??Date.now(),targetTime=()=>baseTime()+prefs.forecast*3600000,targetHour=()=>Math.floor(targetTime()/3600000),fraction=()=>frames?Math.max(0,Math.min(1,targetTime()/3600000-frames.hour)):0;
     function attrs(){const ready=Boolean(frames&&frames.hour===targetHour());layer.setAttribute('data-weather-status',ready?'ready':'loading');panel.setAttribute('data-weather-status',ready?'ready':'loading');panel.setAttribute('aria-busy',String(!ready));raster.setAttribute('opacity',ready?.93:.35);cloudImage.setAttribute('visibility',ready?'visible':'hidden');frontLayer.setAttribute('visibility',ready?'visible':'hidden');pressureLayer.setAttribute('visibility',ready?'visible':'hidden');for(const [k,v]of Object.entries({hour:frames?.hour??'',field:prefs.field,forecast:prefs.forecast,cache:cache.size,version:model.version}))layer.setAttribute('data-weather-'+k,v);}
     function pathFor(geometry){const polygons=geometry.type==='Polygon'?[geometry.coordinates]:geometry.type==='MultiPolygon'?geometry.coordinates:[];return polygons.map(poly=>poly.map(ring=>ring.map((p,i)=>(i?'L':'M')+project(p).join(',')).join('')+'Z').join('')).join('');}
-    function segmentDistance(x,y,a,b){const dx=b[0]-a[0],dy=b[1]-a[1],t=Math.max(0,Math.min(1,((x-a[0])*dx+(y-a[1])*dy)/(dx*dx+dy*dy||1)));return (x-a[0]-t*dx)**2+(y-a[1]-t*dy)**2;}
     function prepareLand(){
-      if(maskReady)return;maskReady=true;mask=new Uint8Array(model.cells);elevation=new Float32Array(model.cells);
-      const landCanvas=document.createElement('canvas');landCanvas.width=model.columns;landCanvas.height=model.rows;const ctx=landCanvas.getContext?.('2d',{willReadFrequently:true});
-      const countryPaths=[];
-      if(ctx&&typeof root.Path2D==='function')ctx.setTransform(model.columns/planet.width,0,0,model.rows/planet.height,0,-planet.northPole*model.rows/planet.height);
-      for(const f of data.features){
-        const kind=f.properties.layer;if(!['territory','foreign_countries','polar_ice','lakes','foreign_lakes'].includes(kind))continue;
-        let d;if(kind==='polar_ice'){const c=f.properties.coast_world,p=f.properties.pole_world_y;d=c.map((p,i)=>(i?'L':'M')+p.join(',')).join('')+`L${c.at(-1)[0]},${p}L${c[0][0]},${p}Z`;}else d=pathFor(f.geometry);
-        if(!d)continue;if(['territory','foreign_countries'].includes(kind))countryPaths.push(d);
-        if(ctx&&typeof root.Path2D==='function'&&!['lakes','foreign_lakes'].includes(kind)){ctx.fillStyle=kind==='polar_ice'?'#ff0000':'#0000ff';const path=new root.Path2D(d);for(const shift of [-planet.width,0,planet.width]){ctx.save();ctx.translate(shift,0);ctx.fill(path,'evenodd');ctx.restore();}}
-      }
-      if(ctx&&typeof root.Path2D==='function'){
-        ctx.globalCompositeOperation='destination-out';for(const f of data.features.filter(f=>['lakes','foreign_lakes'].includes(f.properties.layer))){const d=pathFor(f.geometry);if(!d)continue;const path=new root.Path2D(d);for(const shift of [-planet.width,0,planet.width]){ctx.save();ctx.translate(shift,0);ctx.fill(path,'evenodd');ctx.restore();}}
-        const p=ctx.getImageData(0,0,model.columns,model.rows).data;for(let i=0;i<model.cells;i++){mask[i]=p[i*4+3]>100?(p[i*4]>p[i*4+2]?2:1):0;if(mask[i])stats.landCells++;if(mask[i]===2)stats.iceCells++;}
-      }
-      for(const d of countryPaths)el('path',{d,'vector-effect':'non-scaling-stroke','stroke-width':.8},borders);
-      const ridges=(root.WeatherTerrainData?.features||[]).map(f=>({points:f.geometry.coordinates.map(project),height:f.properties.elevation_m,width:f.properties.half_width_world}));
-      for(let y=0;y<model.rows;y++)for(let x=0;x<model.columns;x++){
-        const i=y*model.columns+x;if(!mask[i])continue;const wx=(x+.5)/model.columns*planet.width,wy=planet.northPole+(y+.5)/model.rows*planet.height;
-        for(const ridge of ridges){let distance=Infinity;for(let j=1;j<ridge.points.length;j++)for(const shift of [-planet.width,0,planet.width])distance=Math.min(distance,segmentDistance(wx+shift,wy,ridge.points[j-1],ridge.points[j]));if(distance<ridge.width*ridge.width*16)elevation[i]=Math.max(elevation[i],ridge.height*Math.exp(-.5*distance/(ridge.width*ridge.width)));}
+      if(maskReady)return;
+      const grid=root.EcalyptosWeatherGrid;
+      mask=new Uint8Array(grid.mask);elevation=new Float32Array(grid.elevation);
+      biomes=new Uint8Array(grid.biomes);lakes=new Uint8Array(grid.lakes);estimated=new Uint8Array(grid.estimated);
+      const ridges=root.WeatherTerrainData?.features||[];
+      for(let i=0;i<model.cells;i++){
+        if(mask[i])stats.landCells++;
+        if(mask[i]===2)stats.iceCells++;
         if(elevation[i]>100)stats.terrainCells++;
       }
-      biomes=new Uint8Array(model.cells);lakes=new Uint8Array(model.cells);estimated=new Uint8Array(model.cells).fill(1);
-      const propertyCanvas=document.createElement('canvas');propertyCanvas.width=model.columns;propertyCanvas.height=model.rows;const propertyContext=propertyCanvas.getContext?.('2d',{willReadFrequently:true});
-      if(propertyContext&&typeof root.Path2D==='function')for(const kind of ['lakes','biomes']){
-        propertyContext.setTransform(1,0,0,1,0,0);propertyContext.clearRect(0,0,model.columns,model.rows);propertyContext.setTransform(model.columns/planet.width,0,0,model.rows/planet.height,0,-planet.northPole*model.rows/planet.height);
-        const features=kind==='lakes'?data.features.filter(f=>['lakes','foreign_lakes'].includes(f.properties.layer)):(root.WeatherSurfaceData?.features||[]);
-        for(const f of features){const d=pathFor(f.geometry);if(!d)continue;const code=Number(f.properties.biome);if(kind==='biomes'&&(!Number.isInteger(code)||code<1||code>5))continue;propertyContext.fillStyle=kind==='lakes'?'#ffffff':'#'+code.toString(16).padStart(2,'0')+(f.properties.estimated===false?'00':'01')+'00';const path=new root.Path2D(d);for(const shift of [-planet.width,0,planet.width]){propertyContext.save();propertyContext.translate(shift,0);propertyContext.fill(path,'evenodd');propertyContext.restore();}}
-        const pixels=propertyContext.getImageData(0,0,model.columns,model.rows).data;for(let i=0;i<model.cells;i++)if(pixels[i*4+3]>100){if(kind==='lakes'&&!mask[i])lakes[i]=1;else if(kind==='biomes'&&mask[i]===1&&pixels[i*4]>=1&&pixels[i*4]<=5){biomes[i]=pixels[i*4];estimated[i]=pixels[i*4+1]?1:0;}}
+      for(const f of data.features){
+        if(!['territory','foreign_countries'].includes(f.properties.layer))continue;
+        const d=pathFor(f.geometry);if(d)el('path',{d,'vector-effect':'non-scaling-stroke','stroke-width':.8},borders);
       }
+      maskReady=true;
       surface=model.prepareSurface(mask,elevation,{biomes,lakes,estimated});let hash=2166136261;for(const value of mask)hash=Math.imul(hash^value,16777619);
       for(const [k,v]of Object.entries({'mask-hash':(hash>>>0).toString(16),'land-cells':stats.landCells,'ice-cells':stats.iceCells,'terrain-cells':stats.terrainCells,'terrain-ridges':ridges.length}))layer.setAttribute('data-weather-'+k,v);
       heatCanvas=document.createElement('canvas');heatCanvas.width=model.columns+2;heatCanvas.height=model.rows;heatContext=heatCanvas.getContext?.('2d');if(heatContext)heatPixels=heatContext.createImageData(heatCanvas.width,heatCanvas.height);
@@ -62,22 +47,21 @@
       const node=get('weather-history');if(!node)return;
       if(!simulationInfo){node.textContent='';return;}
       const stored=root.MapWeatherState?.status;
-      const text=simulationInfo.initialization==='reservoir-recovery'?'Atmosphère reconstruite, réserves préservées.':simulationInfo.initialization.startsWith('checkpoint')?'Atmosphère reprise.':'Atmosphère initialisée.';
-      node.textContent=text+' '+(stored?.persistent?'Sauvegarde locale automatique.':'État conservé pour cette session.');
+      node.textContent='Météo commune à Ecalyptos · '+(stored?.persistent?'cache local':'cache de session');
       if(stored)stats.storageBackend=stored.backend;
     }
     async function request(hour){
       if(pendingHour===hour||frames?.hour===hour)return;stopWorker();requestId++;const id=requestId;
       if(cache.has(hour)){frames=cache.get(hour);remember(frames);pendingHour=null;paintAll();return;}
       pendingHour=hour;computeProgress=0;simulationError='';const start=root.performance?.now()??Date.now();attrs();updateReadings();
-      const baseHour=Math.floor(baseTime()/3600000);
+      const baseHour=hour-prefs.forecast;
       if(!storageReady)storageReady=Promise.resolve(root.MapWeatherState?.load(surface,baseHour)).then(value=>{if(value){checkpoint=value;stats.restored=true;}}).catch(()=>{});
       await storageReady;if(id!==requestId||!enabled||document.hidden)return;
-      const options={type:'compute',id,hour,baseHour,checkpoint,mask:mask.buffer.slice(0),elevation:elevation.buffer.slice(0),biomes:surface.biomes.buffer.slice(0),lakes:lakes.buffer.slice(0),estimated:surface.estimated.buffer.slice(0)};
+      const options={type:'compute',id,hour,baseHour,universal:true,previous:priorBranch,checkpoint,mask:mask.buffer.slice(0),elevation:elevation.buffer.slice(0),biomes:surface.biomes.buffer.slice(0),lakes:lakes.buffer.slice(0),estimated:surface.estimated.buffer.slice(0)};
       const accept=(result,kind)=>{
         if(id!==requestId)return;
         frames={hour,a:result.a,b:result.b,auxA:result.auxA,auxB:result.auxB};remember(frames);pendingHour=null;computeProgress=1;simulationInfo=result;simulationError='';stats.restored=result.initialization.startsWith('checkpoint');
-        if(!checkpoint||result.checkpoint.hour>=checkpoint.hour){checkpoint=result.checkpoint;savePromise=Promise.resolve(root.MapWeatherState?.save(checkpoint)).catch(()=>false).then(()=>historyText());}
+        if(hour===baseHour){priorBranch=result.previous;checkpoint=result.checkpoint;savePromise=Promise.resolve(root.MapWeatherState?.save(checkpoint)).catch(()=>false).then(()=>historyText());}
         stats.computations++;stats[kind==='worker'?'workerComputations':'fallbackComputations']++;stats.lastComputeMs=(root.performance?.now()??Date.now())-start;stats.simulationSteps=result.diagnostics.steps;
         layer.setAttribute('data-weather-engine',kind);layer.setAttribute('data-weather-computations',stats.computations);layer.setAttribute('data-weather-compute-ms',stats.lastComputeMs.toFixed(1));layer.setAttribute('data-weather-history-start',result.historyStart);layer.setAttribute('data-weather-water-residual',result.diagnostics.maxWaterResidual);
         stopWorker();historyText();if(enabled&&!document.hidden)paintAll();

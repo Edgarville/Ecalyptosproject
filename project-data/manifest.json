@@ -242,8 +242,8 @@
     },
     {
       "path": "app/engines/weather-engine.js",
-      "bytes": 51411,
-      "sha256": "941c13ae2ff1d998542e0b4814e6379d3abac4199240d2c255eaefe82828bc8a",
+      "bytes": 53983,
+      "sha256": "4c6a5256ca13dade7228eca38262ee65728628dec5bc2ab16c4978f6d9cd1650",
       "packed": false,
       "publish": true
     },
@@ -396,8 +396,8 @@
     },
     {
       "path": "app/runtime.js",
-      "bytes": 429259,
-      "sha256": "d26c8f0fb4cfb357ffdf5666dce6a748779fa60c5dc349cfc2322c5a3670ae5f",
+      "bytes": 429700,
+      "sha256": "61e7883d34a5963ba5c0c391401d70b67b3ae5368d8be8f1832a98269fcd1737",
       "packed": false,
       "publish": true
     },
@@ -417,8 +417,8 @@
     },
     {
       "path": "app/styles.css",
-      "bytes": 85391,
-      "sha256": "03e777f298270486288413d0e993a4f53f923bc3a94462f6df063aacf98555d9",
+      "bytes": 86398,
+      "sha256": "c752c5fbacbaf0cf405ff2e310fef83828e8a4bd9a6503daa7e52715820fde90",
       "packed": false,
       "publish": true
     },
@@ -437,9 +437,16 @@
       "publish": true
     },
     {
+      "path": "app/weather-grid.js",
+      "bytes": 94697,
+      "sha256": "29296f59ef05cbb24e14f6f576e34c7cbefe92bc36603c082a652c902c775d6c",
+      "packed": false,
+      "publish": true
+    },
+    {
       "path": "app/weather-state.js",
-      "bytes": 5316,
-      "sha256": "9aa4a2907e8f475df7d33fbd9a41e0738346d99b5e95fa03586e4728ab05fd90",
+      "bytes": 5286,
+      "sha256": "927bc9bdb424308a2389aa2cad8af772b60be866f93cc32548efbe1d14b3b1a9",
       "packed": false,
       "publish": true
     },
@@ -459,8 +466,8 @@
     },
     {
       "path": "app/weather.js",
-      "bytes": 34720,
-      "sha256": "fcb502e63a34d4afe485829cb12795ea85ac9b460e71f26be46bbfe7f331b459",
+      "bytes": 30570,
+      "sha256": "5ffa490070c15d89178e69f8dad191a967f90132c2356b6c75cd56faed5b1f3b",
       "packed": false,
       "publish": true
     },
@@ -25855,8 +25862,8 @@
     },
     {
       "path": "edgarville.html",
-      "bytes": 51229,
-      "sha256": "a7cda2f045d76391cb8f9e41f727bc28ec99fff839b3b0a9a1333d875a88b4c8",
+      "bytes": 51452,
+      "sha256": "54419fac3abbdc755e1408be67c3ec6e75248fd9711d1b6130108a45c6eb39e0",
       "packed": false,
       "publish": true
     },
@@ -25932,8 +25939,8 @@
     },
     {
       "path": "exandria.html",
-      "bytes": 44998,
-      "sha256": "8c6b053edb71ecafe042a1f567b9273a53400fe721ff140f87bf0a013df7586d",
+      "bytes": 45221,
+      "sha256": "5d1386355530d6ff55827574550ecd32378a61ac2d53a5560cbf90dbd000f525",
       "packed": false,
       "publish": true
     },

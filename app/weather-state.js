@@ -2,7 +2,7 @@
 (function(root){
   'use strict';
   const model=root.EcalyptosWeatherModel;if(!model)return;
-  const databaseName='ecalyptos-weather',storageKey='ecalyptos-weather-v5',legacyStorageKeys=['ecalyptos-weather-v4','ecalyptos-weather-v3'],databaseKey='world-v5',storeName='checkpoints',maxEncoded=Math.ceil(model.cells*model.stateStride*4/3)*4+4;
+  const databaseName='ecalyptos-weather',storageKey='ecalyptos-weather-shared-1',legacyStorageKeys=[],databaseKey='world-shared-1',storeName='checkpoints',maxEncoded=Math.ceil(model.cells*model.stateStride*4/3)*4+4;
   let opening=null,backend='memory',lastError='',memory=[];
   function open(){
     if(opening)return opening;
@@ -24,14 +24,14 @@
   }
   function encode(record){const bytes=new Uint8Array(record.values.buffer,record.values.byteOffset,record.values.byteLength);let binary='';for(let i=0;i<bytes.length;i+=16384)binary+=String.fromCharCode(...bytes.subarray(i,i+16384));const {values,...meta}=record;return {...meta,encoded:root.btoa(binary)};}
   function localRead(){const out=[];for(const key of [storageKey,...legacyStorageKeys])try{const raw=root.localStorage?.getItem(key);if(!raw||raw.length>maxEncoded*2+8192)continue;const records=JSON.parse(raw);if(Array.isArray(records))out.push(...records.map(decode).filter(Boolean));}catch(_){lastError='local-storage';}return out;}
-  function eligible(record,surface,hour){return model.validCheckpoint(record,surface)&&record.hour<=hour;}
+  function eligible(record,surface,hour){return record.timeline==='shared-1'&&!record.surfaceRebased&&model.validCheckpoint(record,surface)&&record.hour<=hour;}
   function restore(records,surface){
     const current=records.filter(r=>r?.version===model.version).map(r=>model.upgradeCheckpoint(r,surface)).filter(Boolean);
     return current.length?current:records.map(r=>model.upgradeCheckpoint(r,surface)).filter(Boolean);
   }
   async function load(surface,hour){
     const db=await open();let records=[];
-    if(db)try{const read=key=>new Promise((resolve,reject)=>{const tx=db.transaction(storeName,'readonly'),request=tx.objectStore(storeName).get(key);request.onsuccess=()=>resolve(request.result||[]);request.onerror=()=>reject(request.error);});records=await read(databaseKey);for(const key of ['world-v4','world'])if(!Array.isArray(records)||!records.length)records=await read(key);backend='indexeddb';}catch(_){lastError='indexeddb-read';}
+    if(db)try{const read=key=>new Promise((resolve,reject)=>{const tx=db.transaction(storeName,'readonly'),request=tx.objectStore(storeName).get(key);request.onsuccess=()=>resolve(request.result||[]);request.onerror=()=>reject(request.error);});records=await read(databaseKey);backend='indexeddb';}catch(_){lastError='indexeddb-read';}
     if(!Array.isArray(records))records=[];
     if(!records.length){records=localRead();if(records.length)backend='localStorage';}
     memory=restore(records,surface);if(!memory.length)memory=restore(localRead(),surface);return memory.filter(r=>eligible(r,surface,hour)).sort((a,b)=>b.hour-a.hour)[0]||null;

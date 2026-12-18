@@ -2347,10 +2347,15 @@
 
     let politicalColorMode=mapMode.value;
     function setMapPresentation(mode){
-      if(!['political','geography','railway','weather'].includes(mode))return mapPresentation;
+      if(!['political','geography','railway','weather','index'].includes(mode))return mapPresentation;
+      if(activeCountry==='exandria'&&mode==='railway')return mapPresentation;
+      const indexing=mode==='index';
+      document.getElementById('presentation-index').setAttribute('aria-pressed',String(indexing));
+      document.getElementById('index-view').hidden=!indexing;
+      viewport.inert=indexing;
+      if(indexing&&mapInteractionActive)finishMapNavigation();
       if(['geography','weather'].includes(mode)&&mapPresentation!==mode)setCountryMode();
       if(activeCountry==='exandria'){
-        if(mode==='railway')return mapPresentation;
         if(mapInteractionActive)finishMapNavigation();
         mapPresentation=mode;weatherView?.setEnabled(mode==='weather');
         document.body.setAttribute('data-map-presentation',mode);
@@ -2502,6 +2507,7 @@
     document.getElementById('presentation-political').addEventListener('click',()=>setMapPresentation('political'));
     document.getElementById('presentation-geography').addEventListener('click',()=>setMapPresentation('geography'));
     document.getElementById('presentation-railway').addEventListener('click',()=>setMapPresentation('railway'));
+    document.getElementById('presentation-index').addEventListener('click',()=>setMapPresentation('index'));
     document.getElementById('presentation-weather').addEventListener('click',()=>setMapPresentation('weather'));
 
     const exandriaRegionData=window.MapPageData.exandriaRegionData;

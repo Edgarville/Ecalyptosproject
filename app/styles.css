@@ -465,3 +465,12 @@ body[data-map-presentation="weather"] #viewport>.controls{z-index:3}
 .weather-scale-labels{display:block;position:relative;height:12px}.weather-scale-labels span{position:absolute;top:0;white-space:nowrap}
 
 .weather-panel{max-height:calc(100% - 48px);overflow:auto;scrollbar-width:thin;touch-action:pan-y}@media(max-width:640px){.weather-panel{max-height:calc(100% - 28px)}}
+
+/* Index retains the map dimensions so switching tabs preserves the camera. */
+body[data-map-presentation="index"]{background:var(--paper)}
+body[data-map-presentation="index"] #viewport{visibility:hidden!important;pointer-events:none}
+body[data-map-presentation="index"] :is(#map-layer-picker,#exandria-layer-picker,#map-city-label-picker,#toggle-simulator,#toggle-exandria-simulator,.election-panel,.exandria-election-panel,.province-card,.election-tooltip,.exandria-vote-tooltip,#tv-results,.weather-panel,.rail-station-card,.toast){display:none!important}
+#index-view:not([hidden]){width:100%;height:100%;background:var(--paper)}
+@media(max-width:1370px){header #map-presentation-picker button{padding-inline:8px}}
+@media(max-width:760px){header #map-presentation-picker button{padding-inline:5px;font-size:10px}}
+@media(max-width:480px){header #map-presentation-picker button{padding-inline:3px;font-size:9px}header #map-city-label-picker button{padding-inline:4px;min-width:0;font-size:9px}}

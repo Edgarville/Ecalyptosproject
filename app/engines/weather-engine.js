@@ -321,8 +321,54 @@
     function auxiliaryFrame(){const out=new Float32Array(cells*stride);for(let i=0;i<cells;i++){const j=i*stride;out[j]=fields[F.convectiveRain][i];out[j+1]=fields[F.frontalRain][i];out[j+2]=fields[F.orographicRain][i];out[j+3]=fields[F.oceanU][i]*3.6;out[j+4]=fields[F.oceanV][i]*3.6;out[j+5]=fields[F.surfaceT][i];out[j+6]=fields[F.snow][i];out[j+7]=surface.soilMax[i]?fields[F.soil][i]/surface.soilMax[i]:0;}return out;}
     return {step,advanceTo,advanceSlowTo,frame,auxiliaryFrame,checkpoint:snapshot,get hour(){return hour;},get fields(){return fields;},get diagnostics(){return {...diagnostics,hour,water:water()};}};
   }
+  // A dated branch always starts with the same seeded perturbations. A saved
+  // state is only an acceleration of that branch, never a new initial condition.
+  function universalJob(options,surface){
+    const hour=options.hour,period=96,overlap=12;
+    const anchor=epochHour+Math.floor((hour-epochHour)/period)*period;
+    function branch(origin,cached){
+      const start=origin-120;
+      const usable=cached?.timeline==='shared-1'&&cached.origin===origin&&cached.hour>=origin&&cached.hour<=hour&&
+        !cached.surfaceRebased&&validCheckpoint(cached,surface);
+      return createSimulation(surface,{hour,startHour:start,checkpoint:usable?cached:null});
+    }
+    const current=branch(anchor,options.checkpoint);
+    const previous=hour-anchor<overlap?branch(anchor-period,options.checkpoint?.origin===anchor-period?options.checkpoint:options.previous):null;
+    const sims=previous?[current,previous]:[current];
+    const total=sims.reduce((n,sim)=>n+(hour+1-sim.hour)/stepHours,0);
+    let steps=0,index=0,result=null;
+    const outputs=[];
+    function run(maxSteps=8){
+      let budget=Math.max(1,maxSteps);
+      while(index<sims.length&&budget-->0){
+        const sim=sims[index];
+        if(sim.hour===hour)outputs[index]={a:sim.frame(),auxA:sim.auxiliaryFrame(),
+          checkpoint:{...sim.checkpoint(),timeline:'shared-1',origin:anchor-index*period}};
+        sim.step();steps++;
+        if(sim.hour===hour+1){
+          outputs[index].b=sim.frame();outputs[index].auxB=sim.auxiliaryFrame();index++;
+        }
+      }
+      if(index===sims.length&&!result){
+        const [now,old]=outputs;
+        // Blend outputs only, keeping both physical trajectories intact.
+        // Thus the second frame of H is always the first frame of H+1.
+        if(old)for(const key of ['a','auxA','b','auxB']){
+          const t=(hour-anchor+Number(key==='b'||key==='auxB'))/overlap;
+          const weight=t*t*(3-2*t),out=now[key],prior=old[key];
+          if(t===0)out.set(prior);
+          else if(t<1)for(let i=0;i<out.length;i++)out[i]=prior[i]*(1-weight)+out[i]*weight;
+        }
+        result={...now,previous:old?.checkpoint,historyStart:anchor-120,reservoirHistoryStart:anchor-120,
+          initialization:current.diagnostics.initialization,diagnostics:{...current.diagnostics,steps}};
+      }
+      return {done:!!result,fraction:steps/total};
+    }
+    return {run,result(){if(!result)throw new Error('Simulation not ready');return result;}};
+  }
   function createJob(options,surface){
     const {hour,baseHour=hour}=options;if(!Number.isSafeInteger(hour)||!Number.isSafeInteger(baseHour)||hour<baseHour||hour>baseHour+72)throw new Error('Invalid forecast time');
+    if(options.universal)return universalJob(options,surface);
     let checkpoint=upgradeCheckpoint(options.checkpoint,surface);if(checkpoint?.hour>baseHour)checkpoint=null;
     const recovering=Boolean(checkpoint&&baseHour-checkpoint.hour>31*24),warmStart=Math.floor(baseHour/24)*24-120;
     let sim=recovering?createSimulation(surface,{hour:warmStart,startHour:checkpoint.hour,slowCheckpoint:checkpoint,reason:'reservoir-recovery'}):createSimulation(surface,{hour:baseHour,checkpoint});
