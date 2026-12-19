@@ -32,3 +32,32 @@
 .wiki-page th{background:#eaecf0}.wiki-num{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
 .wiki-page .gov-chart{clear:both}
 @media(max-width:780px){.cx-live .wiki-page aside{float:none;width:auto;margin:0 0 16px}}
+#country-codex .hex-pair{display:grid;grid-template-columns:58px minmax(88px,120px);align-items:end;gap:8px;margin:12px 0;min-width:0;max-width:100%}
+#country-codex .hex-pair label{margin:0;min-width:0}
+#country-codex .hex-pair input{display:block;box-sizing:border-box;width:100%;height:40px;border:1px solid #afbeb0;border-radius:6px;background:white;color:#173f39;min-width:0}
+#country-codex .hex-pair input[type=color]{cursor:pointer;padding:3px}
+#country-codex .hex-pair input.hex-code{padding:6px;text-align:center;font:600 14px monospace}
+#country-codex .hex-pair input.hex-code:invalid{border-color:#ad3327;background:#fff3ee}
+#country-codex .wiki-fields output{display:block;font-weight:600;white-space:nowrap;font-variant-numeric:tabular-nums;padding:9px 0}
+#country-codex .cx-actions select[aria-label="Parti ou bulletin"]{max-width:100%;width:min(360px,100%);padding:9px;border:1px solid #afbeb0;border-radius:6px}
+#country-codex .cx-actions button:disabled{opacity:.5;cursor:default}
+#country-codex .poll-summary{box-sizing:border-box;font:14px/1.45 Arial,sans-serif;color:#202122;background:#f8f9fa;text-align:left;font-variant-numeric:tabular-nums}
+#country-codex .poll-article>.poll-summary{width:clamp(290px,34%,370px)}
+#country-codex .poll-layout{grid-template-columns:130px minmax(0,1fr) clamp(285px,33%,360px);gap:16px}
+#country-codex .poll-summary>strong{display:block;text-align:center;background:#dce7ef;padding:7px}
+#country-codex .poll-summary dl{grid-template-columns:minmax(0,1fr) auto;gap:4px 10px}
+.poll-summary dd{text-align:right}
+.poll-card{display:flex;align-items:flex-start;gap:9px;border-top:5px solid var(--party);padding:8px 2px}
+#country-codex .poll-card img.poll-photo{flex:none;float:none;width:48px;height:auto;max-height:76px;margin:0;border-radius:0;object-fit:cover}
+.poll-content{flex:1;min-width:0}
+.poll-name{margin-bottom:5px}
+.poll-stat{display:flex;align-items:center;gap:6px;margin:3px 0}
+.poll-stat>span:first-child{margin-right:auto}
+.poll-stat>span:not(:first-child){white-space:nowrap}
+.poll-meter{display:flex;flex:1;min-width:0;position:relative;justify-content:flex-end;align-items:center;border:1px solid #202122;padding:1px;height:22px;box-sizing:border-box}
+.poll-fill{position:absolute;inset:1px auto 1px 1px;max-width:calc(100% - 2px);background:var(--party)}
+.poll-value{position:relative;padding:0 3px;background:#f8f9fa;white-space:nowrap;line-height:16px}
+.poll-up,.poll-down{font-size:12px;color:#202122}
+.poll-up::first-letter{color:#008b32}.poll-down::first-letter{color:#cb1616}
+@media(max-width:1050px){#country-codex .poll-layout{grid-template-columns:minmax(0,1fr) 285px}}
+@media(max-width:780px){#country-codex .poll-article>.poll-summary{width:100%}#country-codex .poll-layout{display:flex;flex-direction:column}#country-codex .poll-layout>*{width:100%;box-sizing:border-box}.poll-layout article{order:3}}

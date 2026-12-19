@@ -160,6 +160,7 @@ export function institutions({client,photo,upload}){
       if(type==='checkbox')n.checked=obj[key];else n.value=obj[key]??'';
       if(type==='number'){n.min=0;n.max=5000;n.step=1;}
       if(type==='text')n.maxLength=150;
+      if(type==='color')globalThis.EcalyptosHex.bind(n);
       n.oninput=()=>{obj[key]=type==='number'?n.valueAsNumber:type==='checkbox'?n.checked:n.value;cb();};
       return n;
     }
@@ -277,7 +278,7 @@ export function institutions({client,photo,upload}){
     }
     input(tools,'Date de composition (RP)',date,'value','date');
     add(tools,'small',last?'Version '+last.version+' · '+dateLabel(last.effective):'Première composition');
-    for(const [i,name] of ['Pays','Postes et gouvernement','Parlement','Partis'].entries())btn(nav,name,()=>{active=i;render();board.closest('.cx-work').scrollTop=0;});
+    for(const [i,name] of ['Pays','Postes et gouvernement','Parlement','Partis'].entries())btn(nav,name,()=>{if(!board.reportValidity())return;active=i;render();board.closest('.cx-work').scrollTop=0;});
     board.onsubmit=e=>{
       e.preventDefault();
       if(!date.value||date.value>today()||date.value<(last?.effective||''))return warn('La date doit se situer entre la dernière version et la date RP actuelle.');

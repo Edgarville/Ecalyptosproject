@@ -1,15 +1,16 @@
+import '../app/hex-color.js';
 export const families=['Géographie et territoires','Personnages et familles','Politique et institutions','Histoire et diplomatie','Économie et organisations','Culture et patrimoine','Autres'];
 // Identifiant stable, famille, rubrique de stockage, titre, infobox, plan initial.
 export const presets=[
- ['state',0,'country','Pays','Capitale;Drapeau;Armoiries;Devise;Langues;Régime;Chef de l’État;Chef du gouvernement;Population;Superficie;PIB;Monnaie','Géographie;Histoire;Institutions;Économie;Culture;map:Localisation'],
+ ['state',0,'country','Pays','Capitale;Devise;Langues;Régime;Chef de l’État;Chef du gouvernement;Population;Superficie;PIB;Monnaie','Géographie;Histoire;Institutions;Économie;Culture;map:Localisation'],
  ['region',0,'country','Province ou région','Pays;Chef-lieu;Gouverneur;Assemblée;Population;Superficie','Géographie;Histoire;Administration;table:Subdivisions;Démographie;map:Localisation'],
  ['city',0,'country','Ville ou commune','Pays;Province;Bourgmestre;Population;Superficie;Coordonnées','Géographie;Histoire;Politique municipale;Transports;Patrimoine;table:Jumelages;map:Localisation'],
  ['geo',0,'country','Élément géographique','Nature;Pays;Longueur;Superficie;Altitude;Source;Embouchure','Description;Géologie;Milieux naturels;Activités;map:Localisation'],
  ['person',1,'characters','Personnage','Nom complet;Lieu de naissance;Nationalité;Parents;Conjoint;Enfants;Formation;Profession','Biographie;Carrière;succession:Fonctions;Distinctions'],
- ['family',1,'characters','Famille ou dynastie','Origine;Armoiries;Fondateur;Fondation;Chef actuel;Titres;Résidences','Histoire;Branches;tree:Généalogie;Patrimoine;gallery:Portraits'],
+ ['family',1,'characters','Famille ou dynastie','Origine;Fondateur;Fondation;Chef actuel;Titres;Résidences','Histoire;Branches;tree:Généalogie;Patrimoine;gallery:Portraits'],
  ['cabinet',2,'governments','Gouvernement','Pays;Régime;Législature;Chef de l’État;Soutien parlementaire','Formation;arch:Soutien parlementaire;Politique menée;Fin du gouvernement'],
  ['chamber',2,'politics','Institution ou parlement','Type;Création;Présidence;Législature;Durée du mandat;Siège','Histoire;Compétences;org:Organisation;arch:Composition;Élections'],
- ['party',2,'politics','Parti politique','Fondation;Président;Secrétaire général;Siège;Couleurs;Idéologie;Positionnement;Alliances;Adhérents','Histoire;Programme;org:Direction;table:Résultats électoraux'],
+ ['party',2,'politics','Parti politique','Président;Secrétaire général;Siège;Idéologie;Positionnement;Alliances;Adhérents','Histoire;Programme;org:Direction;table:Résultats électoraux'],
  ['election',2,'elections','Élection','Territoire;Mandat;Circonscriptions;Majorité absolue','Contexte;Mode de scrutin;Campagne;gallery:Candidats;Conséquences'],
  ['law',2,'politics','Texte juridique','Nature;Auteur;Adoption;Promulgation;Entrée en vigueur;Statut','Contexte;Procédure;Dispositions;quote:Extrait;timeline:Modifications'],
  ['event',3,'history','Événement historique','Début;Fin;Lieu;Protagonistes;Issue','Contexte;timeline:Chronologie;Déroulement;Conséquences'],
@@ -49,7 +50,36 @@ export function elapsed(from,to){
  return Number.isFinite(n)?n.toLocaleString('fr-FR')+(n===1?' jour':' jours'):'';
 }
 export function groups(data){
- const rows=lines(data).map(cells).map(([name,n,color,flag])=>({name,seats:Number(n),color,coalition:/^(oui|1|x)$/i.test(flag)}));
+ const rows=lines(data).map(cells).map(([name,n,color,flag])=>({name,seats:Number(n),color:globalThis.EcalyptosHex.normalize(color),coalition:/^(oui|1|x)$/i.test(flag)}));
  const size=rows.reduce((s,r)=>s+r.seats,0);
  return rows.length&&size>0&&size<=5000&&rows.every(r=>r.name&&Number.isInteger(r.seats)&&r.seats>=0&&/^#[a-f0-9]{6}$/i.test(r.color))?{groups:rows,size}:null;
+}
+export const ballotOptions=[
+ {partyId:'blank',name:'Votes blancs',color:'#FFFFFF'},
+ {partyId:'invalid',name:'Votes nuls',color:'#9CA3AF'}
+];
+export const ballotOnly=id=>ballotOptions.some(b=>b.partyId===id);
+export function electionPercent(votes,voters){
+ if(votes==null||votes===''||!(Number(voters)>0)||!Number.isFinite(Number(votes)))return '';
+ return (100*Number(votes)/Number(voters)).toLocaleString('fr-FR',{minimumFractionDigits:2,maximumFractionDigits:2});
+}
+export function partyDetails(w){
+ const info=w.blocks.filter(b=>b.type==='info').map(b=>b.data).join('\n');
+ const color=info.match(/^\s*couleurs?\s*:\s*(#?[a-f0-9]{6})\b/im)?.[1];
+ return {
+  color:globalThis.EcalyptosHex.normalize(w.partyColor)||globalThis.EcalyptosHex.normalize(color)||'#336699',
+  start:w.partyStart??info.match(/^\s*fondation\s*:\s*(\d{4}-\d\d-\d\d)\s*$/im)?.[1]??'',
+  end:w.partyEnd??info.match(/^\s*dissolution\s*:\s*(\d{4}-\d\d-\d\d)\s*$/im)?.[1]??''
+ };
+}
+export function partyAt(w,day){
+ if(!isWiki(w)||w.preset!=='party')return false;
+ const {start,end}=partyDetails(w);
+ return (!start||day>=start)&&(!end||day<end);
+}
+export function resultShare(row,voters,inconsistent=false){
+ const value=Number(voters)>0&&!inconsistent&&row.votes!==''&&row.votes!=null
+  ?100*Number(row.votes)/Number(voters)
+  :row.percent===''||row.percent==null?NaN:Number(row.percent);
+ return Number.isFinite(value)&&value>=0&&value<=100?value:null;
 }

@@ -549,3 +549,8 @@ body[data-map-presentation="index"] .atlas-country.lore-selected{stroke:#103d34!
 #index-view .lore-entry:not(.leader,.codex):is(:hover,[aria-expanded=true]){border-radius:6px}
 @media(max-width:850px){#index-view article{border-radius:12px}}
 @media(max-width:520px){#index-view .leader img{border-radius:7px 7px 0 0}}
+.party-composer-grid .party-hex{grid-column:2;grid-row:1/3;min-width:0;display:grid;align-content:start;gap:8px}
+.party-composer-grid .party-hex .composer-color{grid-column:auto;grid-row:auto}
+.party-composer-grid{grid-template-columns:minmax(0,1fr) 100px}
+.party-hex .hex-code{box-sizing:border-box;width:100%;min-width:0;padding:8px 4px;border:1px solid #adbdaf;border-radius:8px;background:white;color:#214436;font:600 14px/1.5 monospace;text-align:center}
+.party-hex .hex-code:invalid{border-color:#ad3327;background:#fff3ee}

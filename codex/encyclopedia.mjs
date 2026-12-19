@@ -1,4 +1,4 @@
-import {families,presets,modules,types,lines,cells,groups,elapsed} from './presets.mjs';
+import {partyDetails,families,presets,modules,types,lines,cells,groups,elapsed} from './presets.mjs';
 import {today,dateLabel} from './model.mjs';
 import './encyclopedia.css';
 const hints={
@@ -6,7 +6,7 @@ const hints={
  info:'Une ligne par champ, au format Libellé : valeur. Les champs vides seront masqués.',
  table:'Séparez les colonnes par ; et les lignes par un retour. Première ligne = en-têtes.',
  timeline:'Date ; événement, une ligne par date',
- arch:'Groupe ; sièges ; #couleur ; oui si au pouvoir. Exemple CDU ; 118 ; #073A76 ; oui',
+ arch:'Groupe ; sièges ; couleur HEX ; oui si au pouvoir. Exemple CDU ; 118 ; #073A76 ; oui',
  succession:'Fonction ; titulaire ; début AAAA-MM-JJ ; fin facultative ; prédécesseur ; successeur',
  org:'Une personne ou un poste par ligne. Ajoutez un > par niveau hiérarchique.',
  tree:'Une personne par ligne. Ajoutez un > par génération, par exemple > [[Marie]].',
@@ -26,7 +26,47 @@ export function encyclopedia({el,button,field,inline,prose,diagram,dirty,fail,lo
    }
   });
  }
+ function symbolEditor(form,w){
+  const featured=['state','region','city','international','family'].includes(w.preset);
+  const panel=el(form,'details',null,'enc-symbol-editor');
+  panel.open=featured||!!(w.flag||w.arms);
+  el(panel,'summary','Drapeau et armoiries');
+  el(panel,'small','PNG, JPEG, WebP ou SVG · 15 Mo maximum par fichier. Les images compressées comptent dans la limite de la fiche.');
+  const grid=el(panel,'div',null,'enc-symbols'),values={},pending=new Set();
+  for(const [key,label] of Object.entries(symbols)){
+   const box=el(grid,'div'),picker=field(box,label,'file');
+   picker.accept='image/png,image/jpeg,image/webp,image/svg+xml';
+   const image=el(box,'img');image.alt=label;
+   const note=el(box,'small');note.setAttribute('role','status');
+   let revision=0;
+   const remove=button(box,'Retirer',()=>{revision++;pending.delete(key);picker.value='';show(null);dirty();});
+   function show(src){
+    values[key]=validSymbol(src)?src:undefined;
+    image.hidden=remove.hidden=!values[key];
+    if(values[key])image.src=src;else image.removeAttribute('src');
+    note.textContent=values[key]?src.length.toLocaleString('fr-FR')+' caractères':'';
+   }
+   show(w[key]);
+   picker.onchange=async()=>{
+    const file=picker.files[0];if(!file)return;
+    const token=++revision;pending.add(key);dirty();note.textContent='Compression…';
+    try{
+     const src=await compressSymbol(file);
+     if(token===revision)show(src);
+    }catch(error){
+     if(token===revision)note.textContent=error.name==='Error'?error.message:'Image illisible. Essayez un autre fichier.';
+    }finally{
+     if(token===revision){pending.delete(key);picker.value='';}
+    }
+   };
+  }
+  return ()=>{
+   if(pending.size)fail('Veuillez attendre la fin de la compression des images.');
+   return values;
+  };
+ }
  function build(form,w,country){
+  const collectSymbols=symbolEditor(form,w);
   const tags=field(form,'Catégories et sous-catégories (séparées par des virgules)','text',w.tags,500);
   tags.placeholder='Histoire, Politique / Gouvernements';
   const peer=w.preset==='relations'?el(form,'select'):null;
@@ -34,6 +74,18 @@ export function encyclopedia({el,button,field,inline,prose,diagram,dirty,fail,lo
    peer.ariaLabel='Second pays';peer.add(new Option('Afficher également dans le portail de…',''));
    for(const [id,name] of countries())if(id!==country)peer.add(new Option(name,id));
    peer.value=w.peer||'';
+  }
+  let partyFields;
+  if(w.preset==='party'){
+   const p=partyDetails(w),box=el(form,'div',null,'wiki-fields');
+   const color=field(box,'Couleur électorale','color',p.color);
+   const start=field(box,'Fondation (RP)','date',p.start);
+   const end=field(box,'Dissolution (RP, facultative)','date',p.end);
+   el(form,'small','Une fois publiée, cette fiche sera proposée aux scrutins du pays de sa fondation à la veille de sa dissolution. Sans dates, elle sera toujours proposée.');
+   partyFields=()=>{
+    if(start.value&&end.value&&start.value>=end.value)fail('La dissolution doit suivre la fondation.');
+    return {partyColor:color.value,partyStart:start.value,partyEnd:end.value};
+   };
   }
   const death=w.preset==='person'?field(form,'Décès (RP, facultatif)','date',w.death):null;
   if(death)death.max=today();
@@ -75,18 +127,31 @@ export function encyclopedia({el,button,field,inline,prose,diagram,dirty,fail,lo
   return ()=>{
    const blocks=Array.from(list.children,x=>x.collect());
    for(const b of blocks)if(b.type==='arch'&&b.data.trim()&&!groups(b.data))fail('Vérifiez les sièges et les couleurs du bloc « '+b.name+' ».');
-   return {...w,blocks,tags:tags.value,peer:peer?.value||'',death:death?.value||'',note:note.value};
+   return {...w,...collectSymbols(),...partyFields?.(),blocks,tags:tags.value,peer:peer?.value||'',death:death?.value||'',note:note.value};
   };
  }
  function render(root,w,text,img,extra){
   const layout=el(root,'div',null,'enc-layout'),nav=el(layout,'nav'),main=el(layout,'article'),side=el(layout,'div',null,'enc-side');
-  el(nav,'strong','Sommaire');side.append(img);
+  el(nav,'strong','Sommaire');if(Object.keys(symbols).some(k=>validSymbol(w[k]))){
+   const grid=el(side,'div',null,'enc-symbols');
+   for(const [key,label] of Object.entries(symbols)){
+    if(!validSymbol(w[key]))continue;
+    const fig=el(grid,'figure'),icon=el(fig,'img');
+    icon.src=w[key];icon.alt=label;el(fig,'figcaption',label);
+   }
+  }
+  side.append(img);
   function heading(host,name){
    if(!name)return;
    const h=el(host,'h3',name,'wiki-heading');
    button(nav,name,()=>h.scrollIntoView({block:'start'}));
   }
   prose(main,text);
+  if(w.preset==='party'&&w.partyColor){
+   const p=partyDetails(w),dl=el(side,'dl');
+   el(dl,'dt','Couleur');el(dl,'dd',p.color).style.borderLeft='12px solid '+p.color;
+   for(const [label,date] of [['Fondation',p.start],['Dissolution',p.end]])if(date){el(dl,'dt',label);el(dl,'dd',dateLabel(date));}
+  }
   function block(b){
    const data=lines(b.data);
    if(!data.length)return;
@@ -167,4 +232,27 @@ export function encyclopedia({el,button,field,inline,prose,diagram,dirty,fail,lo
   for(const a of [...w.log].reverse())if(a)el(log,'p',['v'+a.version,dateLabel(a.date),a.author,a.note].filter(Boolean).join(' · '));
  }
  return {choose,build,render};
+}
+const symbols={flag:'Drapeau',arms:'Armoiries'};
+const validSymbol=src=>typeof src==='string'&&src.length<=14000&&/^data:image\/webp;base64,[a-zA-Z0-9+/]+=*$/.test(src);
+async function compressSymbol(file){
+ if(file.size>15000000)throw Error('Choisissez une image de moins de 15 Mo.');
+ if(!['image/png','image/jpeg','image/webp','image/svg+xml'].includes(file.type))throw Error('Formats acceptés : PNG, JPEG, WebP et SVG.');
+ const url=URL.createObjectURL(file);
+ try{
+  const image=new Image();image.src=url;
+  await image.decode();
+  const width=image.naturalWidth,height=image.naturalHeight;
+  if(!width||!height)throw Error('Dimensions invalides.');
+  const canvas=document.createElement('canvas'),ctx=canvas.getContext('2d');
+  for(const [limit,quality] of [[640,.96],[480,.9],[360,.85],[280,.8],[220,.76],[160,.65],[120,.55]]){
+   const scale=Math.min(1,limit/Math.max(width,height));
+   canvas.width=Math.max(1,Math.round(width*scale));canvas.height=Math.max(1,Math.round(height*scale));
+   ctx.imageSmoothingQuality='high';
+   ctx.drawImage(image,0,0,canvas.width,canvas.height);
+   const src=canvas.toDataURL('image/webp',quality);
+   if(validSymbol(src))return src;
+  }
+  throw Error('Image trop complexe. Essayez un fichier plus petit.');
+ }finally{URL.revokeObjectURL(url);}
 }

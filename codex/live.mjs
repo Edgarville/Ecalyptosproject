@@ -1,5 +1,5 @@
 import {encyclopedia} from './encyclopedia.mjs';
-import {presets,initial,isWiki} from './presets.mjs';
+import {resultShare,presets,initial,isWiki,ballotOnly,ballotOptions,partyAt,partyDetails,electionPercent} from './presets.mjs';
 import {today,dateLabel,ageAt,pack,unpack} from './model.mjs';
 import {institutions,diagram} from './institutions.mjs';
 import {createClient} from '@supabase/supabase-js';
@@ -70,6 +70,7 @@ function field(form,label,type,value='',max=150){
   if(type!=='textarea')input.type=type;
   if(type==='checkbox')input.checked=!!value;
   else if(type!=='file'){input.value=value;input.maxLength=max;}
+  if(type==='color')globalThis.EcalyptosHex.bind(input);
   return input;
 }
 function submit(form,label,fn){
@@ -425,38 +426,132 @@ function editor(form,m,id){
     for(const r of data||[])if(r.id!==id)pick.add(new Option(r.title,'[['+r.id+'|'+r.title+']]'));
   });
   el(form,'h3',election?'Résultats':'Composition');
-  const list=el(form,'div');
-  function row(r={}){
+  const controls=el(form,'div',null,'cx-actions');
+  const help=el(form,'small');
+  const list=el(form,'div'),summary=el(form,'p');
+  let parties=[],select,addResult,all,loaded=false;
+  const eligible=()=>parties.filter(p=>partyAt(p.wiki,fields.date.value||today()));
+  function refresh(){
+    if(!election)return;
+    const used=new Set(Array.from(list.children,l=>l.partyId));
+    const current=select.value;
+    select.replaceChildren(new Option('Choisir un parti ou un bulletin',''));
+    const available=eligible();
+    for(const p of [...available,...ballotOptions]){
+      const option=new Option(p.name,p.partyId);option.disabled=used.has(p.partyId);select.add(option);
+    }
+    select.value=used.has(current)?'':current;
+    addResult.disabled=!select.value;
+    all.disabled=!available.some(p=>!used.has(p.partyId));
+    if(loaded)help.textContent=available.length?
+      'Partis publiés et actifs à la date du scrutin. Les votes blancs et nuls sont facultatifs.':
+      'Aucun parti actif. Créez et publiez une fiche « Parti politique » dans ce pays. Les votes blancs et nuls restent disponibles.';
+    calculate();
+  }
+  function calculate(){
+    const voters=fields.voters.value;
+    let total=0;
+    for(const l of list.children){
+      const votes=l.values().votes;
+      total+=Number(votes||0);
+      const pct=electionPercent(votes,voters);
+      l.percent.value=pct?pct+' %':'—';
+    }
+    const rest=Number(voters)-total;
+    summary.textContent=voters?total.toLocaleString('fr-FR')+' voix saisies · '+Math.abs(rest).toLocaleString('fr-FR')+(rest<0?' voix en trop':' voix restantes'):'Les pourcentages sont calculés sur le nombre de votants.';
+    summary.className=voters&&rest<0?'gov-warning':'';
+  }
+  function row(r={},fresh=false){
     const line=el(list,'div',null,'wiki-fields');
-    const inputs={};
-    for(const [key,label,type] of (election?[['color','Couleur','color'],['name','Liste ou candidat'],['leader','Tête de liste'],['votes','Voix','number'],['percent','% facultatif','number'],['seats','Sièges','number'],['change','Évolution en sièges','number']]:[['name','Portefeuille'],['leader','Titulaire'],['party','Parti'],['period','Période']])){
+    const inputs={},ballot=election&&ballotOnly(r.partyId);
+    line.partyId=r.partyId;line.fresh=fresh;
+    if(election)el(line,'strong',r.name);
+    const cols=election?
+      [...(ballot?[]:[['color','Couleur','color'],['leader','Tête de liste']]),['votes','Voix','number'],...(ballot?[]:[['seats','Sièges','number'],['change','Évolution en sièges','number']])]:
+      [['name','Portefeuille'],['leader','Titulaire'],['party','Parti'],['period','Période']];
+    for(const [key,label,type] of cols){
       const input=inputs[key]=field(line,label,type||'text',r[key]??(type==='color'?'#336699':''),500);
       if(!type)input.dataset.linkable='1';
       if(type==='number'&&key!=='change')input.min=0;
-      if(key==='percent'){input.max=100;input.step='any';}
+      if(key==='votes'){
+        input.oninput=calculate;
+        line.percent=el(el(line,'label','% des votants'),'output','—');
+      }
       if(key==='name')input.required=true;
     }
-    line.values=()=>Object.fromEntries(Object.entries(inputs).map(([k,v])=>[k,v.value]));
+    line.values=()=>{
+      const values=Object.fromEntries(Object.entries(inputs).map(([k,v])=>[k,v.value]));
+      if(!election)return values;
+      const result={name:r.name,partyId:r.partyId,color:r.color,seats:'',...values};
+      if(!fields.voters.value&&r.percent&&!r.partyId)result.percent=r.percent;
+      return result;
+    };
     button(line,'↑ Monter',()=>{if(line.previousElementSibling){list.insertBefore(line,line.previousElementSibling);dirty=true;}});
-    button(line,'Retirer',()=>{line.remove();dirty=true;});
+    button(line,'Retirer',()=>{line.remove();dirty=true;refresh();});
   }
-  (m.rows||[]).forEach(row);
-  button(form,election?'+ Ajouter un résultat':'+ Ajouter un poste',()=>{row();dirty=true;});
+  (m.rows||[]).forEach(r=>row(r));
+  if(!election)button(form,'+ Ajouter un poste',()=>{row();dirty=true;});
+  else{
+    select=el(controls,'select');select.ariaLabel='Parti ou bulletin';
+    select.onchange=()=>addResult.disabled=!select.value;
+    addResult=button(controls,'+ Ajouter un résultat',()=>{
+      const p=[...eligible(),...ballotOptions].find(p=>p.partyId===select.value);
+      if(p){row(p,true);dirty=true;refresh();}
+    });
+    all=button(controls,'Ajouter tous les partis actifs',()=>{
+      const used=new Set(Array.from(list.children,l=>l.partyId));
+      for(const p of eligible())if(!used.has(p.partyId))row(p,true);
+      dirty=true;refresh();
+    });
+    const country=context.countryId;
+    async function load(){
+      retry.disabled=true;loaded=false;help.textContent='Chargement des partis…';
+      const next=[];
+      try{
+        for(let start=0;;start+=50){
+          const {data,error}=await client.from('codex_entries').select('id,title,body').eq('country',country).eq('section','politics').eq('published',true).is('deleted_at',null).like('body','@cx:wiki:%').order('title').order('id').range(start,start+49);
+          if(error)throw error;
+          if(!form.isConnected)return;
+          for(const item of data){
+            const wiki=unpack(item.body).meta.wiki;
+            if(isWiki(wiki)&&wiki.preset==='party')next.push({partyId:item.id,name:item.title,color:partyDetails(wiki).color,wiki});
+          }
+          if(data.length<50)break;
+        }
+        parties=next;loaded=true;refresh();
+      }catch{help.textContent='Impossible de charger les partis. Réessayez.';}
+      finally{retry.disabled=false;}
+    }
+    const retry=button(controls,'Actualiser les partis',load);
+    fields.voters.oninput=calculate;fields.date.oninput=refresh;
+    refresh();load();
+  }
   fields.analysis=field(form,election?'Analyse et conséquences':'Historique et remaniements','textarea',m.analysis,60000);
-  el(form,'small','Ajoutez vos propres rubriques avec == Titre == sur une ligne. Les pourcentages vides sont calculés sur la somme des voix saisies.');
+  el(form,'small','Ajoutez vos propres rubriques avec == Titre == sur une ligne.');
   return ()=>{
     const values=Object.fromEntries(Object.entries(fields).map(([k,v])=>[k,v.value.trim()]));
     values.rows=Array.from(list.children,x=>x.values());
+    if(election){
+      const total=values.rows.reduce((sum,r)=>sum+Number(r.votes||0),0);
+      if(values.rows.some(r=>r.votes!==''&&r.votes!=null)&&!values.voters&&(!id||values.rows.some(r=>r.partyId)))fail('Indiquez le nombre de votants pour calculer les pourcentages.');
+      if(values.voters&&total>Number(values.voters))fail('La somme des voix dépasse le nombre de votants.');
+      for(const line of list.children)if(line.fresh&&!ballotOnly(line.partyId)&&!eligible().some(p=>p.partyId===line.partyId))fail('Un parti ajouté n’est pas actif à la date du scrutin.');
+    }
     if(values.end&&values.date>values.end)fail('Vérifiez les dates du gouvernement.');
     if(values.registered&&+values.voters>+values.registered)fail('Plus de votants que d’inscrits.');
-    if(values.seats&&values.rows.reduce((s,r)=>s+Number(r.seats),0)>+values.seats)fail('Les sièges attribués dépassent le total.');
+    if(values.seats&&values.rows.reduce((s,r)=>s+Number(r.seats||0),0)>+values.seats)fail('Les sièges attribués dépassent le total.');
     return values;
   };
 }
 function article(m,text,img,host=area){
   const election=section==='elections',rows=m.rows||[];
   const page=el(host,'article',null,'wiki-page');
-  const box=el(page,'aside');
+  const side=election&&host.closest('.enc-layout')?.querySelector('.enc-side');
+  const box=el(side||page,'aside');
+  if(election){
+    page.classList.add('poll-article');box.className='poll-summary';
+    if(side)side.closest('.enc-layout').classList.add('poll-layout');
+  }
   el(box,'strong',election?'Scrutin':'Gouvernement');
   if(m.previous){
     const target=String(m.previous).match(/^\[\[([^|\]]+)/)?.[1]||m.previous;
@@ -470,33 +565,35 @@ function article(m,text,img,host=area){
     el(info,'dt',label);inline(el(info,'dd'),['date','end'].includes(k)?dateLabel(m[k]):['registered','voters','seats'].includes(k)?number(m[k]):m[k]);
   }
   if(+m.registered&&m.voters){el(info,'dt','Participation');el(info,'dd',number(100*m.voters/m.registered)+' %');}
+  const inconsistent=election&&!!m.voters&&rows.reduce((n,r)=>n+Number(r.votes||0),0)>Number(m.voters);
+  if(election&&rows.length)pollSummary(box,info,m,number,inconsistent);
   prose(page,text);
   if(rows.length){
     el(page,'h3',election?'Résultats':'Composition','wiki-heading');
     const wrap=el(page,'div',null,'wiki-scroll'),table=el(wrap,'table');
     const head=el(table,'tr');
     const cols=election?['Liste ou candidat','Tête de liste','Voix','%','Sièges','+/−']:['Fonction','Titulaire','Parti','Période'];
-    const votes=rows.reduce((s,r)=>s+Number(r.votes),0),seats=rows.reduce((s,r)=>s+Number(r.seats),0);
-    const values=rows.map(r=>election?[r.name,r.leader,r.votes&&number(r.votes),r.percent?number(r.percent):votes&&r.votes?number(100*r.votes/votes):'',r.seats,+r.change>0?'+'+r.change:r.change]:[r.name,r.leader,r.party,r.period]);
+    const votes=rows.reduce((s,r)=>s+Number(r.votes||0),0),seats=rows.reduce((s,r)=>s+Number(r.seats||0),0);
+    const values=rows.map(r=>election?[r.name,r.leader,r.votes&&number(r.votes),shareLabel(resultShare(r,m.voters,inconsistent)),r.seats,+r.change>0?'+'+r.change:r.change]:[r.name,r.leader,r.party,r.period]);
     const visible=cols.map((_,i)=>values.some(v=>v[i]));
     cols.forEach((c,i)=>{if(visible[i])el(head,'th',c);});
     values.forEach((v,j)=>{
       const tr=el(table,'tr');
       v.forEach((x,i)=>{
         if(!visible[i])return;
-        const cell=el(tr,'td');inline(cell,x||'—');
+        const cell=el(tr,'td');if(!i&&election&&rows[j].partyId&&!ballotOnly(rows[j].partyId))reference(cell,rows[j].partyId,x);else inline(cell,x||'—');
         if(!i&&election&&/^#[a-f0-9]{6}$/i.test(rows[j].color))cell.style.borderLeft='6px solid '+rows[j].color;
         if(election&&i>=2)cell.className='wiki-num';
       });
     });
     if(election&&(votes||seats)){
       const tr=el(table,'tr');
-      ['Total','',number(votes),'',number(seats),''].forEach((v,i)=>{if(visible[i])el(tr,'th',v);});
+      ['Total','',number(votes),inconsistent?'—':electionPercent(votes,m.voters),number(seats),''].forEach((v,i)=>{if(visible[i])el(tr,'th',v);});
     }
     const size=+m.seats||seats;
     if(election&&seats>0&&size<=5000&&seats<=size){
       const chart=el(page,'div',null,'gov-chart');
-      diagram(chart,{size,name:'Répartition',groups:rows.map(r=>({name:r.name.replace(/\[\[([^|\]]+)(?:\|([^\]]+))?\]\]/g,(_,a,b)=>b||a),seats:+r.seats,color:r.color}))},'');
+      diagram(chart,{size,name:'Répartition',groups:rows.filter(r=>!ballotOnly(r.partyId)).map(r=>({name:r.name.replace(/\[\[([^|\]]+)(?:\|([^\]]+))?\]\]/g,(_,a,b)=>b||a),seats:+r.seats,color:r.color}))},'');
       chart.querySelector('.gov-tally')?.remove();
     }
   }
@@ -578,4 +675,73 @@ async function bilateral(root,country){
     }
     if(data.length<40)return;
   }
+}
+
+const shareLabel=n=>n==null?'':n.toLocaleString('fr-FR',{minimumFractionDigits:2,maximumFractionDigits:2});
+function pollDelta(host,n,unit){
+  if(!Number.isFinite(n)||Math.abs(n)<0.005)return;
+  const delta=el(host,'span',(n>0?'▲ ':'▼ ')+Math.abs(n).toLocaleString('fr-FR',{maximumFractionDigits:2}),n>0?'poll-up':'poll-down');
+  delta.title=(n>0?'Gain':'Perte')+' en '+unit;
+}
+function pollSummary(box,info,m,number,inconsistent){
+  const cards=[];
+  for(const r of m.rows){
+    if(ballotOnly(r.partyId)){
+      el(info,'dt',r.name);el(info,'dd',r.votes===''?'—':number(r.votes));continue;
+    }
+    const share=resultShare(r,m.voters,inconsistent);
+    const card=el(box,'section',null,'poll-card');
+    const color=globalThis.EcalyptosHex.normalize(r.color)||'#657986';
+    card.style.setProperty('--party',color);
+    const content=el(card,'div',null,'poll-content');
+    const heading=el(content,'div',null,'poll-name'),name=el(heading,'b');
+    if(r.partyId)reference(name,r.partyId,r.name);else inline(name,r.name);
+    if(r.leader){
+      heading.append(' – ');inline(heading,r.leader);
+      const target=r.leader.match(/^\[\[([^|\]]+)/)?.[1]||r.leader.trim();
+      lookup(target).then(async person=>{
+        if(person?.section!=='characters'||!person.media_id||!card.isConnected)return;
+        const url=await signedImage(person.media_id);
+        if(!card.isConnected)return;
+        const photo=el(card,'img',null,'poll-photo');photo.alt=person.title;
+        photo.onerror=()=>photo.remove();photo.src=url;card.prepend(photo);
+      }).catch(()=>{});
+    }
+    const votes=el(content,'div',null,'poll-stat');
+    el(votes,'span','Voix');el(votes,'span',r.votes==null||r.votes===''?'—':number(r.votes));
+    const line=el(content,'div',null,'poll-stat');
+    const bar=el(line,'div',null,'poll-meter');
+    if(share!=null){
+      bar.setAttribute('role','meter');bar.setAttribute('aria-label','Part des voix · '+r.name);
+      bar.setAttribute('aria-valuenow',String(share));bar.setAttribute('aria-valuemin','0');bar.setAttribute('aria-valuemax','100');
+      el(bar,'span',null,'poll-fill').style.width=share+'%';
+    }
+    el(bar,'span',share==null?'—':shareLabel(share)+' %','poll-value');
+    let seats;
+    if(r.seats!=null&&r.seats!==''){
+      seats=el(content,'div',null,'poll-stat');
+      el(seats,'span','Députés élus');el(seats,'span',number(r.seats));
+      if(r.change!=='')pollDelta(seats,Number(r.change),'sièges');
+    }
+    cards.push({r,line,seats,share});
+  }
+  if(inconsistent)el(box,'small','Le total des voix dépasse les votants. Les pourcentages indiqués proviennent de la fiche d’origine.');
+  if(!m.previous||inconsistent)return;
+  const target=m.previous.match(/^\[\[([^|\]]+)/)?.[1]||m.previous;
+  const country=context.countryId;
+  lookup(target).then(async entry=>{
+    if(entry?.section!=='history'||entry.country!==country||!box.isConnected)return;
+    const {data}=await client.from('codex_entries').select('body').eq('id',entry.id).eq('published',true).is('deleted_at',null).maybeSingle();
+    if(!data||!box.isConnected)return;
+    const {kind,meta}=unpack(data.body);
+    if(kind!=='elections'||!meta.rows)return;
+    const invalid=!!meta.voters&&meta.rows.reduce((sum,r)=>sum+Number(r.votes||0),0)>Number(meta.voters);
+    for(const {r,line,seats,share} of cards){
+      const matches=meta.rows.filter(p=>r.partyId&&p.partyId?r.partyId===p.partyId:p.name===r.name);
+      if(matches.length!==1)continue;
+      const prev=matches[0],old=resultShare(prev,meta.voters,invalid);
+      if(old!=null&&share!=null)pollDelta(line,share-old,'points de pourcentage');
+      if(seats&&!r.change&&prev.seats!=null&&prev.seats!=='')pollDelta(seats,r.seats-prev.seats,'sièges');
+    }
+  }).catch(()=>{});
 }

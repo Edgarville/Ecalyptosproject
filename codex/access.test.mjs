@@ -171,3 +171,34 @@ test('21 modèles, dates, coalitions et anciennes fiches',()=>{
   assert.equal(groups('CDU ; 118 ; #073A76 ; oui\nLNR ; 109 ; #000000 ; oui').size,227);
   assert.equal(groups('CDU ; -1 ; #073A76'),null);
 });
+test('Saisie HEX partagée entre simulation, Codex et hémicycles',()=>{
+  const {normalize}=globalThis.EcalyptosHex;
+  for(const s of ['#073a76','073A76','  073a76  '])assert.equal(normalize(s),'#073A76');
+  assert.equal(normalize('#abc'),'#AABBCC');
+  for(const s of ['1234','GGGGGG','#12345678','','##ABC'])assert.equal(normalize(s),null);
+  assert.equal(groups('CDU ; 118 ; 073a76 ; oui').groups[0].color,'#073A76');
+  assert.equal(groups('Test ; 2 ; abc').groups[0].color,'#AABBCC');
+  assert.equal(groups('Test ; 2 ; invalid'),null);
+});
+import {electionPercent,partyAt,partyDetails,ballotOnly} from './presets.mjs';
+test('Résultats sur votants et sélection des partis à la date du scrutin',()=>{
+  assert.equal(electionPercent('400','1000'),'40,00');
+  assert.equal(electionPercent('0','1000'),'0,00');
+  assert.equal(electionPercent('0','0'),'');
+  assert.equal(electionPercent('1','3'),'33,33');
+  const party={...initial(presets.find(p=>p.id==='party')),partyStart:'2092-01-01',partyEnd:'2094-01-01',partyColor:'073a76'};
+  assert.equal(partyDetails(party).color,'#073A76');
+  assert.ok(partyAt(party,'2092-01-01'));
+  assert.ok(!partyAt(party,'2094-01-01'));
+  assert.ok(!partyAt(party,'2091-12-31'));
+  assert.ok(!partyAt({...party,preset:'law'},'2093-01-01'));
+  assert.ok(ballotOnly('blank')&&ballotOnly('invalid')&&!ballotOnly('CDU'));
+});
+import {resultShare} from './presets.mjs';
+test('Barres sur votants et anciens scrutins incohérents',()=>{
+ assert.equal(resultShare({votes:'3571'},10000),35.71);
+ assert.equal(resultShare({votes:'0'},10000),0);
+ assert.equal(resultShare({votes:'',percent:''},10000),null);
+ assert.equal(resultShare({votes:'10565851512',percent:'51'},2091825000,true),51);
+ assert.equal(resultShare({votes:'10565851512'},2091825000,true),null);
+});

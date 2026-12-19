@@ -276,6 +276,13 @@
       "publish": true
     },
     {
+      "path": "app/hex-color.js",
+      "bytes": 2126,
+      "sha256": "de24ad72339231a0f7d085f2049988f0447a2268895b8b0cf36a2bd6cdcd8bc0",
+      "packed": false,
+      "publish": true
+    },
+    {
       "path": "app/ice-cap-data.js",
       "bytes": 54996,
       "sha256": "82dd3cd5a6906a7f95af7b03fa97a5910d28df4a00bffee2d170e7299471b395",
@@ -417,8 +424,8 @@
     },
     {
       "path": "app/runtime.js",
-      "bytes": 431077,
-      "sha256": "99175a1cc1d93adfd8cd3c3d2063ffaadf9bc03e3772c15e9ce388646c53ca92",
+      "bytes": 431154,
+      "sha256": "a3d8ac8172e23e1417d6b83d47fd81ffefeb7a22c49ebe5f475c5a4c1af59399",
       "packed": false,
       "publish": true
     },
@@ -438,8 +445,8 @@
     },
     {
       "path": "app/styles.css",
-      "bytes": 91638,
-      "sha256": "63b4ceb8f5cd3a4f5e916f958824a369ab7eb5b03480a4cceb3dee9c39091cbb",
+      "bytes": 92169,
+      "sha256": "c84857ae646b6966920dff109a9d3da68b81f95db13fefea3c410ef5e8482440",
       "packed": false,
       "publish": true
     },
@@ -550,57 +557,78 @@
     },
     {
       "path": "codex/DEPLOIEMENT.md",
-      "bytes": 6593,
-      "sha256": "a80d014be2695a429a1372db1d2f18e85ce0028d16fa440917fa490b98f6fbb1",
+      "bytes": 8030,
+      "sha256": "ff6774806f7bd62890775b3a4659b6d71bbd27861b1f7fb9a747d7ce3a933e78",
       "packed": false,
       "publish": false
     },
     {
       "path": "codex/access.test.mjs",
-      "bytes": 8505,
-      "sha256": "2c467794a39146d16d7d4939e39f003acc4f488b17adcc70419f53a26429df9d",
+      "bytes": 12188,
+      "sha256": "6db58e49f635039b19834c7d52552fd3b562a3bbb6f04c642cae7c233b47fb05",
       "packed": false,
       "publish": false
     },
     {
       "path": "codex/build.mjs",
-      "bytes": 1247,
-      "sha256": "d9f52b4b4ecff662bd9f978f73130ec93dd318a7a52835f864acc3b343bd45cd",
+      "bytes": 1250,
+      "sha256": "22ec4708ef0829c0952f8394ab34a6f5b174da41958d1d6f6a65d897b11af466",
+      "packed": false,
+      "publish": false
+    },
+    {
+      "path": "codex/encyclopedia.css",
+      "bytes": 4131,
+      "sha256": "1d3b5e0781f601898decd1440bff29a379125bd9a5629dd7e7be1d3807b6bcf5",
+      "packed": false,
+      "publish": false
+    },
+    {
+      "path": "codex/encyclopedia.mjs",
+      "bytes": 13726,
+      "sha256": "9d2fd12b51c0e5b16550fffa2a903ceab3e67e8bc8916fbfbcc8b1bc109b819a",
       "packed": false,
       "publish": false
     },
     {
       "path": "codex/institutions.css",
-      "bytes": 1947,
-      "sha256": "effc548550d29a695611ac3164ac06ce151ec34d46207f041a0857541384efad",
+      "bytes": 2409,
+      "sha256": "95e06a981346abe3ae589a9a070dde618240bccd78b4347a7406affc1a352bd9",
       "packed": false,
       "publish": false
     },
     {
       "path": "codex/institutions.mjs",
-      "bytes": 17987,
-      "sha256": "400e02b11f9bbc5ddbba7f67c0921d68e8e8620e3ac0518ff116b62c7c91fad3",
+      "bytes": 18590,
+      "sha256": "80bd885154c8c2b31ffa04412e979d6d0982ce69e15ae70f17f2e035782c0234",
       "packed": false,
       "publish": false
     },
     {
       "path": "codex/live.css",
-      "bytes": 1089,
-      "sha256": "8c162f94e9db73892f721424192e1e7180b4d41dd387bdb28d804fc9c8125ba7",
+      "bytes": 5790,
+      "sha256": "d83ec4d62664075ff9009486ebc2e2065559bcaa2d557f48f139d517ee67cf06",
       "packed": false,
       "publish": false
     },
     {
       "path": "codex/live.mjs",
-      "bytes": 12860,
-      "sha256": "88fa4bd3c90bac9a2b5c4ed1b0f714711deabd1dcf73113bfea686bf389b9a72",
+      "bytes": 41735,
+      "sha256": "2e674f4130591eac672e2c12e178100fecd705bd347f2d74cce2750dd2df6ed9",
       "packed": false,
       "publish": false
     },
     {
       "path": "codex/model.mjs",
-      "bytes": 2697,
-      "sha256": "9ba672fe384579422987f03db802c0c44e3be9cacb98c9a2c82180dddd0467a9",
+      "bytes": 3540,
+      "sha256": "4aaf4c2460fc21310249c604aff5e0408a1d569787e8c2dbc49356cf8d05a724",
+      "packed": false,
+      "publish": false
+    },
+    {
+      "path": "codex/presets.mjs",
+      "bytes": 7794,
+      "sha256": "2b23de7590d04de61beb97633d1cd4701df49a19b1a126af9505f0cf20c9088f",
       "packed": false,
       "publish": false
     },
@@ -25939,8 +25967,8 @@
     },
     {
       "path": "edgarville.html",
-      "bytes": 51581,
-      "sha256": "a3de5823ef68e48ed82c35b4ce0cbf94a68601f879797a9a275880f9040e1ef8",
+      "bytes": 51633,
+      "sha256": "b87f5e75445c718649823645b7c2e250c7175672583119064f8cec0ad961548c",
       "packed": false,
       "publish": true
     },
@@ -26016,8 +26044,8 @@
     },
     {
       "path": "exandria.html",
-      "bytes": 45350,
-      "sha256": "62963b816dd4fb5e38f11a0c9f0d4b03612950f8b13a375435812e12a17c1c46",
+      "bytes": 45402,
+      "sha256": "c8ca45a655eef1d1fc331b6b0015c427d1dae2abc1d0288039c9ec3f3409d455",
       "packed": false,
       "publish": true
     },
