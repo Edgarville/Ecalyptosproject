@@ -14,7 +14,7 @@ function prepare(parent, manifest) {
   const entries = new Map(manifest.files.map(e=>[e.path,e]));
   const names = new Set(entries.keys());
   for(const name of ['package.json','package-lock.json','netlify.toml',
-      'codex/institutions.mjs','codex/model.mjs','codex/institutions.css','supabase/migrations/202612190002_institutions.sql','codex/live.mjs','codex/live.css','codex/build.mjs','codex/access.test.mjs','codex/DEPLOIEMENT.md',
+      'codex/institutions.mjs','codex/model.mjs','codex/presets.mjs','codex/encyclopedia.mjs','codex/encyclopedia.css','codex/institutions.css','supabase/migrations/202612190002_institutions.sql','codex/live.mjs','codex/live.css','codex/build.mjs','codex/access.test.mjs','codex/DEPLOIEMENT.md',
       'supabase/migrations/202612180001_codex.sql','supabase/migrations/202612180002_editors.sql','supabase/migrations/202612190001_public.sql','scripts/prepare-github.py','Publier.bat','scripts/publier.cjs','scripts/build-municipal-landscape.cjs',
       'scripts/test-municipal-landscape.cjs','scripts/test-municipal-votes.cjs']) names.add(name);
   for(const dir of ['app','communes','communes_exandria']){
@@ -92,3 +92,4 @@ function main(){
 }
 if(require.main===module)try{main()}catch(e){console.error(e.message);process.exitCode=1}
 module.exports={prepare};
+

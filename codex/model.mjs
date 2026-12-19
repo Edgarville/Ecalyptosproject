@@ -43,3 +43,23 @@ export function career(versions,id,day){
     return {...p,end:replaced&&(!p.end||p.end>replaced)?replaced:p.end,active:!replaced&&serving(p,day)};
   });
 }
+export function ageAt(birth,day){
+  if(!birth||birth>day)return null;
+  return Number(day.slice(0,4))-Number(birth.slice(0,4))-(day.slice(5)<birth.slice(5)?1:0);
+}
+export function unpack(body=''){
+  const i=body.indexOf('\n');
+  if(i>0&&/^@cx:(characters|elections|governments|wiki):/.test(body)){
+    try{
+      const meta=JSON.parse(body.slice(body.indexOf(':',4)+1,i));
+      if(body.startsWith('@cx:wiki:')&&!meta?.wiki&&meta?.rich!==true)return {meta:{},text:body};
+      if(meta&&typeof meta==='object'&&(!meta.rows||Array.isArray(meta.rows)&&meta.rows.every(r=>r&&typeof r==='object')))
+        return {kind:body.split(':',2)[1],meta,text:body.slice(i+1)};
+    }catch{}
+  }
+  return {meta:{},text:body};
+}
+export function pack(kind,meta,text){
+  return Object.keys(meta).length?'@cx:'+kind+':'+JSON.stringify(meta)+'\n'+text:text;
+}
+

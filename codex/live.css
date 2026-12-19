@@ -13,3 +13,22 @@
 .cx-live .cx-row span{font-size:13px}
 .cx-live .cx-prose{white-space:pre-wrap;font:19px/1.7 Georgia,serif}
 .cx-live .cx-work img{float:right;max-width:40%;max-height:46vh;margin:0 0 16px 18px;border-radius:8px}
+#country-codex.cx-live .cx-tabs{gap:0;justify-content:flex-start;overflow-x:auto;flex-wrap:nowrap}
+#country-codex.cx-live .cx-tabs button{flex:none;padding:10px clamp(7px,1vw,14px)}
+#country-codex.cx-live button.wiki-link{display:inline;padding:0;color:#315b9b;font:inherit;vertical-align:baseline}
+#country-codex.cx-live button.wiki-link:hover{text-decoration:underline}
+.wiki-fields{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(150px,100%),1fr));gap:8px;align-items:end;border-bottom:1px solid #ccd5cf;padding:8px 0}
+.wiki-fields input,.cx-live .cx-work select{max-width:100%;min-width:0;width:100%;box-sizing:border-box}
+.cx-live .wiki-page{display:flow-root;color:#202122;font:16px/1.6 system-ui}
+.cx-live .wiki-page .cx-prose{font:inherit}
+.cx-live .wiki-page aside{float:right;width:30%;margin:0 0 18px 22px;background:#f8f9fa;border:1px solid #a2a9b1;padding:8px;text-align:center;font-size:14px}
+.cx-live .wiki-page aside strong{display:block;background:#dce7ef;padding:8px;margin-bottom:8px}
+#country-codex .wiki-page aside img{display:block;float:none;max-width:100%;margin:10px auto}
+.wiki-page dl{display:grid;grid-template-columns:40% 1fr;gap:8px;text-align:left}
+.wiki-page dt{font-weight:600}.wiki-page dd{margin:0}
+#country-codex .wiki-heading{font:normal 24px/1.4 Georgia,serif;border-bottom:1px solid #a2a9b1;overflow:hidden;margin:22px 0 12px}
+.wiki-scroll{overflow:auto}.wiki-page table{border-collapse:collapse;font-size:14px;width:100%;background:#f8f9fa}
+.wiki-page :is(td,th){border:1px solid #a2a9b1;padding:6px;overflow-wrap:normal}
+.wiki-page th{background:#eaecf0}.wiki-num{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+.wiki-page .gov-chart{clear:both}
+@media(max-width:780px){.cx-live .wiki-page aside{float:none;width:auto;margin:0 0 16px}}

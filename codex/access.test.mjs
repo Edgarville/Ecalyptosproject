@@ -78,6 +78,16 @@ test('droits de deux joueurs, révisions et médias',async t=>{
   assert.equal((await sql('select * from codex_revisions')).length,3);
   await db.exec("update codex_members set is_admin=user_id='"+a+"',world_editor=user_id='"+b+"'");
   await login(a);
+  const before=await sql('select * from codex_entries where id=$1',[id]);
+  for(const p of presets){
+    const kind=p.section||'country';
+    const section=['elections','governments'].includes(kind)?'history':kind;
+    const body=pack(section==='history'&&kind!=='history'?kind:'wiki',{wiki:initial(p)},'Essai');
+    const fresh=await save({title:p.name,body,section,country:'edgarville',published:false});
+    assert.notEqual(fresh,id);
+    assert.deepEqual(unpack((await sql('select body from codex_entries where id=$1',[fresh]))[0].body).meta.wiki,initial(p));
+  }
+  assert.deepEqual(await sql('select * from codex_entries where id=$1',[id]),before);
   const config={posts:[],houses:[],fields:[],parties:[]};
   const govern=(nation,v=0,c=config)=>sql("select codex_govern($1,$2,'2093-07-14',$3)",[nation,v,JSON.stringify(c)]);
   await govern('edgarville');
@@ -139,4 +149,25 @@ test('mandats, remplacements, vacances et majorités',async()=>{
   assert.deepEqual(totals(h),{majority:6,coalition:6,vacant:4,assigned:6});
   assert.equal(valid({...v1.config,houses:[h]}),true);
   h.groups[0].seats=11;assert.equal(valid({...v1.config,houses:[h]}),false);
+});
+import {ageAt,pack,unpack} from './model.mjs';
+test('Âge RP et rétrocompatibilité des articles',()=>{
+  assert.equal(ageAt('2060-07-14','2093-07-13'),32);
+  assert.equal(ageAt('2060-07-14','2093-07-14'),33);
+  assert.equal(ageAt('2094-01-01','2093-07-14'),null);
+  assert.equal(unpack('Ancien article').text,'Ancien article');
+  for(const kind of ['elections','governments','characters']){
+    const meta={rows:[{name:'CDU',seats:'118'}],analysis:'A\nB'};
+    assert.deepEqual(unpack(pack(kind,meta,'[[Marie]]')),{kind,meta,text:'[[Marie]]'});
+  }
+});
+import {presets,initial,isWiki,groups,elapsed} from './presets.mjs';
+test('21 modèles, dates, coalitions et anciennes fiches',()=>{
+  assert.equal(new Set(presets.map(p=>p.id)).size,21);
+  for(const p of presets)assert.ok(isWiki(initial(p)),p.id);
+  for(const old of ['Texte original','@cx:wiki:{invalide}\nAncien texte','**Texte**\n\nSuite'])assert.equal(unpack(old).text,old);
+  assert.equal(unpack(pack('characters',{birth:'2050-01-01'},'Bio')).meta.wiki,undefined);
+  assert.equal(elapsed('2092-02-28','2092-03-01'),'2 jours');
+  assert.equal(groups('CDU ; 118 ; #073A76 ; oui\nLNR ; 109 ; #000000 ; oui').size,227);
+  assert.equal(groups('CDU ; -1 ; #073A76'),null);
 });

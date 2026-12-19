@@ -1,0 +1,36 @@
+#country-codex .enc-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(240px,100%),1fr));gap:16px}
+.enc-grid section,.enc-edit,.enc-picker{background:#f6f7f2;border:1px solid #d5ded6;border-radius:8px;padding:12px;margin:9px 0}
+#country-codex .enc-grid h3{margin:0 0 8px;font:600 16px system-ui}
+#country-codex .enc-grid button{width:100%;border-top:1px solid #dfe4dd;border-radius:0;color:#305966}
+.enc-edit summary,.enc-picker summary,.enc-layout summary{cursor:pointer;color:#285448;font-weight:600}
+.enc-edit textarea{min-height:110px}
+.enc-layout{display:grid;grid-template-columns:145px minmax(0,1fr) minmax(200px,25%);gap:22px;align-items:start;color:#202122;font:15px/1.6 system-ui}
+.enc-layout nav{position:sticky;top:0;max-height:62vh;overflow:auto;border-top:1px solid #a2a9b1;padding-top:10px}
+#country-codex .enc-layout nav button{font-size:14px;padding:5px 0;color:#315b9b}
+.enc-layout .cx-prose{font:16px/1.7 system-ui;white-space:pre-wrap}
+.enc-layout .wiki-heading{scroll-margin:20px}
+.enc-side{border:1px solid #a2a9b1;background:#f8f9fa;padding:9px;font-size:14px}
+.enc-side:has(>img[hidden]:only-child){display:none}
+.enc-side>strong{display:block;text-align:center;padding:6px;background:#dce7ef}
+.enc-side dl{display:grid;grid-template-columns:minmax(0,42%) minmax(0,1fr);gap:8px}
+.enc-side dt{font-weight:600}.enc-side dd{margin:0}
+#country-codex .enc-layout img{display:block;float:none;max-width:100%;max-height:320px;margin:0 auto 10px}
+.enc-layout table{border-collapse:collapse;font-size:14px;width:100%}
+.enc-layout :is(td,th){border:1px solid #a2a9b1;padding:6px;overflow-wrap:normal}
+.enc-layout th{background:#eaecf0}
+.enc-layout blockquote{margin:14px 0;padding:12px 18px;border-left:3px solid #ad8c52;background:#f8f7f2}
+.enc-layout cite{display:block;margin-top:8px}
+.enc-gallery{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(155px,100%),1fr));gap:10px}
+.enc-gallery figure{margin:0;background:#f8f9fa;border:1px solid #c8d0d1;padding:8px;font-size:13px}
+.enc-tree li,.enc-org li{list-style:none;padding:6px;border-left:2px solid #a6bcb5;border-bottom:1px solid #dde4de}
+.enc-layout .wiki-page aside{float:none;margin:0;width:auto}
+.enc-tags{margin-top:24px;border-top:1px solid #bbc9c6}
+#country-codex .enc-tags button,#country-codex .enc-map{background:#e2eee7;color:#184d40;margin-top:8px}
+#country-codex button.wiki-link.enc-missing{color:#ac2929}
+.enc-tip{display:none;pointer-events:none}
+.wiki-link:is(:hover,:focus-visible) .enc-tip:not(:empty){display:block;position:fixed;bottom:16px;left:50%;transform:translateX(-50%);z-index:10;width:min(410px,70vw);background:#173f39;color:white;padding:12px 16px;border-radius:7px;box-shadow:0 3px 12px #163b3320;font:14px/1.5 system-ui}
+@media(max-width:1050px){.enc-layout{grid-template-columns:minmax(0,1fr) 210px}.enc-layout nav{position:static;grid-column:1/-1;max-height:140px}#country-codex .enc-layout nav button{display:inline;padding-right:10px}}
+@media(max-width:720px){.enc-layout{display:flex;flex-direction:column}.enc-layout>*{width:100%;box-sizing:border-box}.enc-layout article{order:3}}
+.enc-outline{display:block;width:100%;height:180px;padding:14px;box-sizing:border-box;fill:#427a6b;background:#eef3f6}
+.enc-layout nav[hidden] + article{grid-column:1/3}
+@media(max-width:1050px){.enc-layout nav[hidden] + article{grid-column:1}}

@@ -1,4 +1,4 @@
-import {today,dateLabel,slot,house,group,defaults,totals,valid,slots,serving,career} from './model.mjs';
+import {pack,unpack,today,dateLabel,slot,house,group,defaults,totals,valid,slots,serving,career} from './model.mjs';
 import './institutions.css';
 
 function add(root,tag,text,cls){
@@ -9,7 +9,7 @@ function btn(root,label,fn,cls){
   const b=add(root,'button',label,cls);b.type='button';b.onclick=fn;return b;
 }
 const fmt=p=>[p.start&&'Du '+dateLabel(p.start),p.end&&'au '+dateLabel(p.end)].filter(Boolean).join(' ');
-function diagram(root,h,coalition){
+export function diagram(root,h,coalition){
   root.replaceChildren();
   const {assigned,vacant,majority,coalition:total}=totals(h);
   if(!Number.isInteger(h.size)||h.size<1||h.size>5000||h.groups.some(g=>!Number.isInteger(g.seats)||g.seats<0)||vacant<0){
@@ -30,7 +30,8 @@ function diagram(root,h,coalition){
   for(const g of groups){
     const color=/^#[0-9a-f]{6}$/i.test(g.color)?g.color:'#647774';
     const row=add(key,'div');row.style.borderLeftColor=color;
-    add(row,'span',g.name+(g.coalition?' · coalition':''));
+    const name=add(row,'span',g.name);
+    if(g.coalition){row.className='in-power';add(name,'small','Au pouvoir');}
     add(row,'b',g.seats);
     for(let i=0;i<g.seats;i++){
       const s=seats[pos++];const dot=shape('circle',{cx:5+175*s.x,cy:180-175*s.y,r:175*radius,fill:color});
@@ -78,7 +79,8 @@ export function institutions({client,photo,upload}){
       if(!person){add(root,'p',p.name+' · '+(serving(p,day)?'Fiche indisponible':'Vacant'),'gov-vacant');return;}
       const role=p.name+' · '+fmt(p);
       if(hover){
-        const b=hover([person.title,role,person.body,''],p.kind==='state'&&part==='country'?'leader':'',root);
+        const bio=unpack(person.body);
+        const b=hover([person.title,role,bio.meta.wiki||bio.meta.rich?bio.text.replace(/\[\[([^|\]]+)(?:\|([^\]]+))?\]\]/g,(_,a,b)=>b||a):bio.text,''],p.kind==='state'&&part==='country'?'leader':'',root);
         if(person.media_id)photo(person.media_id).then(url=>{const img=new Image();img.src=url;img.alt='';b.prepend(img);b.dataset.photo=url;}).catch(()=>{});
       }else{
         const b=btn(root,'',()=>open(person.id),'gov-person');
@@ -94,6 +96,7 @@ export function institutions({client,photo,upload}){
       }
       return;
     }
+    if(part==='cabinet'){m.posts.forEach(official);return;}
     for(const h of m.houses){
       add(root,'h3',h.name);
       add(root,'small',[h.type,h.term,h.start&&'Installation le '+dateLabel(h.start),h.years&&'Mandat de '+h.years+' ans'].filter(Boolean).join(' · '));
@@ -203,13 +206,14 @@ export function institutions({client,photo,upload}){
       }
       const create=add(host,'details');add(create,'summary','Créer un personnage et le nommer');
       const draft={name:'',bio:''};input(create,'Nom',draft,'name');const bio=add(create,'textarea');bio.placeholder='Biographie';
-      const file=add(create,'input');file.type='file';file.accept='image/png,image/webp,image/jpeg';
+      const birth=add(create,'input');birth.type='date';birth.max=today();birth.ariaLabel='Date de naissance';birth.before('Date de naissance (RP)');const file=add(create,'input');file.type='file';file.accept='image/png,image/webp,image/jpeg';
       add(create,'small','La fiche sera publique immédiatement. La nomination prendra effet après publication des institutions.');
       btn(create,'Créer et sélectionner',async()=>{
+        if(!birth.reportValidity())return;
         if(!draft.name.trim())return warn('Indiquez le nom du personnage.');
         await lock(async()=>{
           const media_id=file.files.length?await upload(file.files[0]):null;
-          const {data,error}=await client.rpc('codex_save',{payload:{title:draft.name,body:bio.value,section:'characters',country,published:true,media_id}});
+          const {data,error}=await client.rpc('codex_save',{payload:{title:draft.name,body:pack('characters',birth.value?{birth:birth.value}:{},bio.value),section:'characters',country,published:true,media_id}});
           if(error)throw error;
           people.push({id:data,title:draft.name,subtitle:'',media_id});
           change(()=>Object.assign(p,{person:data,start:date.value,end:''}));
@@ -288,5 +292,5 @@ export function institutions({client,photo,upload}){
     function failSave(e){throw Error(e.code==='40001'?'Cette composition a changé. Rechargez la version actuelle avant de réessayer.':'Publication impossible. Vérifiez vos droits et les titulaires.');}
     render();
   }
-  return {show,manage,archive,mandates};
+  return {load,show,manage,archive,mandates};
 }
