@@ -6,7 +6,7 @@ Les HTML locaux conservent le Codex de démonstration. La compilation Netlify re
 
 ## Première installation
 
-1. Créer un projet Supabase de test. Désactiver les inscriptions publiques et anonymes. Appliquer une seule fois les trois fichiers de supabase/migrations dans l’ordre numérique depuis le SQL Editor ou les migrations Supabase. Vérifier que le schéma public est exposé par la Data API.
+1. Créer un projet Supabase de test. Désactiver les inscriptions publiques et anonymes. Appliquer une seule fois les quatre fichiers de supabase/migrations dans l’ordre numérique depuis le SQL Editor ou les migrations Supabase. Vérifier que le schéma public est exposé par la Data API.
 2. Dans Authentication, créer deux utilisateurs confirmés de test avec mot de passe. Le formulaire gère la connexion par mot de passe. Aucun parcours de définition de mot de passe par invitation n’est encore intégré. Attribuer les droits avec les UUID des comptes depuis le SQL Editor.
 
 ~~~sql
@@ -34,10 +34,17 @@ Ne pas placer les secrets dans app, dans le dépôt ou dans les HTML. Aucune cl�
 - Pour une compilation complète, utiliser le dépôt publié contenant project-data/manifest.json et les archives, puis npm run build. Sur la copie source Windows, Publier.bat --check vérifie la préparation sans envoyer de commit.
 - Sur la préproduction, vérifier le refus d’un compte non habilité, créer une fiche brouillon avec photo, vérifier sa confidentialité depuis l’autre compte, puis publier, modifier depuis deux fenêtres, contrôler le conflit de version, mettre à la corbeille et restaurer. Vérifier le refus de lecture du bucket privé sans signature.
 - Sauvegarder la base et les objets privés séparément avant import massif. Séparer les ressources de test des données réelles.
-- Pour revenir à la démonstration, passer CODEX_MODE à demo en Build, puis redéployer. Pour suspendre aussi l’accès direct aux données, désactiver les membres dans Supabase. Aucun effacement de la base.
+- Pour revenir à la démonstration, passer CODEX_MODE à demo en Build, puis redéployer. Désactiver les membres suspend les écritures. La consultation publique reste ouverte tant que ses politiques SQL sont actives. Aucun effacement de la base.
 
 ## Limites du premier socle
 
 La session reste en mémoire jusqu’au rechargement. Les brouillons et les fiches publiées sont enregistrés explicitement. Les articles sont en texte simple, avec une illustration par fiche. La recherche porte sur les titres de la rubrique. Les versions antérieures sont accessibles à l’opérateur SQL dans codex_revisions. La corbeille est réversible, sans purge automatique.
 
-Les réservations média sont limitées à 250 Ko par image, 100 par joueur par heure et 3 600 emplacements au total (900 Mo maximum). Un envoi interrompu ou un fichier remplacé conserve sa réservation. Rapprocher codex_media des objets Supabase Storage et des références courantes et historiques avant tout nettoyage. Ces limites ne plafonnent ni les lectures ni les crédits Netlify. Surveiller les quotas des deux services. Pas de sauvegarde automatisée, de gestion graphique des comptes ou de synchronisation automatique des fiches avec les institutions de la carte à ce stade.
+Les réservations média sont limitées à 250 Ko par image, 100 par joueur par heure et 3 600 emplacements au total (900 Mo maximum). Un envoi interrompu ou un fichier remplacé conserve sa réservation. Rapprocher codex_media des objets Supabase Storage et des références courantes et historiques avant tout nettoyage. Ces limites ne plafonnent ni les lectures ni les crédits Netlify. Surveiller les quotas des deux services. Pas de sauvegarde automatisée, de gestion graphique des comptes à ce stade.
+
+
+## Institutions
+
+Sur une installation existante possédant déjà les trois premières migrations, appliquer uniquement 202612190002_institutions.sql avant la mise en ligne. Contrôler que codex_institutions est lisible publiquement et que seul codex_govern peut insérer des versions pour les joueurs autorisés. Les anciennes compositions sont publiques et immuables. Chaque nomination référence la fiche publique du personnage. Si elle devient privée ou est retirée, le portrait et le nom cessent de figurer dans les compositions. Les dates suivent le calendrier du jeu.
+
+Dans Index, ouvrir le Codex du pays, se connecter, puis choisir Administrer le pays. Configurer les postes dans Postes et gouvernement et les présidences dans Parlement. Publier les institutions une fois les quatre onglets remplis. La création rapide d’un personnage publie sa fiche séparément, même si la composition est ensuite abandonnée. Les groupes ajoutés depuis le catalogue de partis copient leur nom et leur couleur pour conserver leur autonomie. Les sièges restants apparaissent comme vacants. L’import reprend le dernier résultat complet conservé sur ce navigateur pour le pays concerné. Les versions sont accessibles dans Politique et Histoire.

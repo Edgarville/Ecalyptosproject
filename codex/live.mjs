@@ -1,3 +1,4 @@
+import {institutions} from './institutions.mjs';
 import {createClient} from '@supabase/supabase-js';
 import '../app/country-codex.css';
 import './live.css';
@@ -40,7 +41,7 @@ function button(host,label,fn){
   const b=el(host,'button',label);b.type='button';b.onclick=fn;return b;
 }
 function reset(auth=false){
-  area.replaceChildren();status.textContent='';dirty=false;
+  area.replaceChildren();area.scrollTop=0;status.textContent='';dirty=false;
   signin.hidden=!!member||auth;logout.hidden=!member;tabs.replaceChildren();
   if(!auth)for(const [key,name] of Object.entries(sections)){
     const b=button(tabs,name,()=>{if(leave()){section=key;trash=false;term='';offset=0;browse();}});
@@ -94,10 +95,32 @@ function canWrite(){
   if(member.world_editor&&!member.is_admin)return context.countryId!=='edgarville';
   return member.is_admin||section==='characters'||member.countries.includes(context.countryId);
 }
+const govt=institutions({client,photo:signedImage,upload});
+window.codexInstitutions=govt;
+function publicPerson(id){section='characters';term='';trash=false;offset=0;read(id);}
+function displayGov(host,render){
+  const root=el(host,'div');
+  render(root).catch(()=>root.textContent='Impossible de charger les institutions.');
+}
+async function administer(){
+  const rev=reset();button(area,'← Retour au Codex',()=>{if(leave())browse();});
+  el(area,'h2','Administrer le pays');
+  const box=el(area,'div');
+  status.textContent='Chargement des institutions…';
+  try{
+    await govt.manage(box,context.countryId,{
+      dirty:v=>dirty=v,busy:v=>busy=v,
+      done:()=>{window.dispatchEvent(new Event('codex-updated'));section='politics';term='';trash=false;offset=0;browse();}
+    });
+    if(epoch===rev)status.textContent='Seules les fiches de personnages publiées sont proposées.';
+  }catch(e){if(epoch===rev)status.textContent=errorMessage(e);}
+}
 async function browse(){
   opened=null;
   const rev=reset();
   const controls=el(area,'div',null,'cx-actions');
+  if(member&&(member.is_admin||(member.world_editor?context.countryId!=='edgarville':member.countries.includes(context.countryId))))
+    button(controls,'Administrer le pays',administer);
   if(canWrite()&&!trash)button(controls,'+ Nouvelle fiche',()=>edit()).className='cx-primary';
   if(canWrite())button(controls,trash?'Fiches actives':'Corbeille',()=>{trash=!trash;offset=0;browse();});
   const search=el(controls,'input');search.type='search';search.placeholder='Rechercher un titre';search.value=term;
@@ -111,7 +134,12 @@ async function browse(){
   if(rev!==epoch)return;
   if(error){status.textContent=errorMessage(error);return;}
   status.textContent=(member?.display_name??'Lecture publique')+' · '+(trash?'Corbeille · ':'')+sections[section];
-  if(!data.length)el(area,'p','Aucune fiche à afficher dans cette rubrique.');
+  if(!trash&&!term&&!offset){
+    const c=context.countryId;
+    if(['country','politics'].includes(section))displayGov(area,n=>govt.show(n,c,section,{open:publicPerson}));
+    if(['history','politics'].includes(section))displayGov(area,n=>govt.archive(n,c,publicPerson));
+  }
+  if(!data.length)el(area,'p','Aucun article dans cette rubrique.');
   for(const item of data.slice(0,30)){
     const row=button(area,'',()=>read(item.id));row.className='cx-row';
     el(row,'b',item.title);el(row,'span',[item.territory,item.subtitle,item.published?'':'Brouillon'].filter(Boolean).join(' · '));
@@ -142,7 +170,7 @@ async function read(id){
       try{
         const {error}=await client.rpc('codex_save',{entry:r.id,expected:r.version,payload:{},action:r.deleted_at?'restore':'trash'});
         if(error)throw error;
-        offset=0;await browse();
+        offset=0;window.dispatchEvent(new Event('codex-updated'));await browse();
       }catch(err){status.textContent=errorMessage(err);}finally{busy=false;}
     });
   }
@@ -150,6 +178,7 @@ async function read(id){
   el(area,'h2',r.title);el(area,'h3',r.subtitle);
   const img=el(area,'img');img.hidden=true;img.alt=r.title;
   el(area,'p',r.body,'cx-prose');
+  if(section==='characters'&&r.published&&!r.deleted_at)displayGov(area,n=>govt.mandates(n,context.countryId,r.id));
   if(r.media_id){
     try{img.src=await signedImage(r.media_id);img.hidden=false;}
     catch(err){if(epoch===rev)status.textContent=errorMessage(err);}
@@ -199,7 +228,7 @@ function edit(r={}){
       payload.media_id=stored||(remove?.checked?null:r.media_id)||null;
       const {data,error}=await client.rpc('codex_save',{payload,entry:r.id||null,expected:r.version||null});
       if(error)throw error;
-      dirty=false;await read(data);
+      dirty=false;window.dispatchEvent(new Event('codex-updated'));await read(data);
     }finally{form.inert=false;}
   });
 }

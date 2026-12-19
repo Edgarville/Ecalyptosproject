@@ -27,6 +27,7 @@ test('droits de deux joueurs, révisions et médias',async t=>{
   await db.exec(readFileSync('supabase/migrations/202612180002_editors.sql','utf8'));
   await db.exec(readFileSync('supabase/migrations/202612190001_public.sql','utf8'));
   await db.exec('grant usage on schema storage to anon; grant select on storage.objects to anon');
+  await db.exec(readFileSync('supabase/migrations/202612190002_institutions.sql','utf8'));
   const login=id=>db.exec("set role authenticated;set test.uid='"+id+"'");
   const sql=async(q,values=[])=>(await db.query(q,values)).rows;
   const save=async(payload,id=null,v=null,action='save')=>
@@ -77,6 +78,23 @@ test('droits de deux joueurs, révisions et médias',async t=>{
   assert.equal((await sql('select * from codex_revisions')).length,3);
   await db.exec("update codex_members set is_admin=user_id='"+a+"',world_editor=user_id='"+b+"'");
   await login(a);
+  const config={posts:[],houses:[],fields:[],parties:[]};
+  const govern=(nation,v=0,c=config)=>sql("select codex_govern($1,$2,'2093-07-14',$3)",[nation,v,JSON.stringify(c)]);
+  await govern('edgarville');
+  await assert.rejects(govern('edgarville'),/obsolète/);
+  await db.exec('set role anon');
+  await assert.rejects(govern('exandria'),/permission denied/);
+  assert.equal((await sql('select country from codex_institutions')).length,1);
+  await login(b);
+  await assert.rejects(govern('edgarville',1),/refusé/);
+  await govern('exandria');
+  const journalist=await save({section:'characters',country:'exandria',title:'Test',published:true});
+  config.posts.push({person:journalist,name:'Ministre'});
+  await govern('exandria',1);
+  await assert.rejects(govern('exandria',2,{...config,houses:[{size:5,chair:{name:'Président'},groups:[{seats:6}]}]}),/Sièges/);
+  await login(a);
+  await govern('exandria',2);
+  assert.equal((await sql("select version from codex_institutions where country='exandria'")).length,3);
   const article={country:'exandria',section:'politics',title:'Gouvernement',published:true};
   const foreign=await save(article);
   const draft=await save({...article,published:false});
@@ -105,4 +123,20 @@ test('aucune clé privée dans le navigateur',async()=>{
   const css=readFileSync(join(dir,'app/country-codex.css'),'utf8');
   assert.ok(css.includes('.cx-top')&&css.includes('.cx-work'));
   assert.ok(out.includes(env.SUPABASE_URL)&&!out.includes(env.SUPABASE_SERVICE_ROLE_KEY));
+});
+
+test('mandats, remplacements, vacances et majorités',async()=>{
+  const {career,totals,serving,valid}=await import('./model.mjs');
+  const role={id:'pres',person:'A',name:'Président',start:'2093-01-03',end:''};
+  const version=(effective,posts)=>({effective,config:{posts,houses:[],parties:[],fields:[]}});
+  const v1=version('2093-01-03',[role]),v2=version('2093-01-20',[role]),v3=version('2093-03-01',[{...role,person:'B',start:'2093-03-01'}]);
+  const a=career([v1,v2,v3],'A','2093-04-01');
+  assert.equal(a.length,1);assert.equal(a[0].end,'2093-03-01');assert.equal(a[0].active,false);
+  assert.equal(career([v1,v2,v3],'B','2093-04-01')[0].active,true);
+  assert.equal(serving({...role,end:'2093-03-01'},'2093-03-02'),false);
+  assert.equal(valid(v1.config),true);
+  const h={name:'Conseil',size:10,groups:[{name:'Groupe',color:'#245666',coalition:true,seats:6}],chair:role};
+  assert.deepEqual(totals(h),{majority:6,coalition:6,vacant:4,assigned:6});
+  assert.equal(valid({...v1.config,houses:[h]}),true);
+  h.groups[0].seats=11;assert.equal(valid({...v1.config,houses:[h]}),false);
 });

@@ -354,8 +354,8 @@
     },
     {
       "path": "app/lore-index.js",
-      "bytes": 15733,
-      "sha256": "06bfec2238f736c5d46f5b73d6088784cb9ff00ad8da07cb3a89094c960ddef4",
+      "bytes": 16268,
+      "sha256": "567afeb09b68c1dced9979685e7258c47e44623479e933328298489de9546fe5",
       "packed": false,
       "publish": true
     },
@@ -417,8 +417,8 @@
     },
     {
       "path": "app/runtime.js",
-      "bytes": 429966,
-      "sha256": "b7ab561a72b9314569e6c0d8956df504f170274d97f53faaccae138cbf2dda27",
+      "bytes": 431077,
+      "sha256": "99175a1cc1d93adfd8cd3c3d2063ffaadf9bc03e3772c15e9ce388646c53ca92",
       "packed": false,
       "publish": true
     },
@@ -550,22 +550,36 @@
     },
     {
       "path": "codex/DEPLOIEMENT.md",
-      "bytes": 5381,
-      "sha256": "2cc1b3277b8dbf62f4e8db7369dc4b1af897518308f787e5921dc9559a06126a",
+      "bytes": 6593,
+      "sha256": "a80d014be2695a429a1372db1d2f18e85ce0028d16fa440917fa490b98f6fbb1",
       "packed": false,
       "publish": false
     },
     {
       "path": "codex/access.test.mjs",
-      "bytes": 6298,
-      "sha256": "fc92655878f67a80dc62feb239c6133c3afbb876828b9641da6ad436d29be2e9",
+      "bytes": 8505,
+      "sha256": "2c467794a39146d16d7d4939e39f003acc4f488b17adcc70419f53a26429df9d",
       "packed": false,
       "publish": false
     },
     {
       "path": "codex/build.mjs",
       "bytes": 1247,
-      "sha256": "f30931b99c4fbf61106e4b300e8385073e1684e0ac8888da6682d1d81d61bed3",
+      "sha256": "d9f52b4b4ecff662bd9f978f73130ec93dd318a7a52835f864acc3b343bd45cd",
+      "packed": false,
+      "publish": false
+    },
+    {
+      "path": "codex/institutions.css",
+      "bytes": 1947,
+      "sha256": "effc548550d29a695611ac3164ac06ce151ec34d46207f041a0857541384efad",
+      "packed": false,
+      "publish": false
+    },
+    {
+      "path": "codex/institutions.mjs",
+      "bytes": 17987,
+      "sha256": "400e02b11f9bbc5ddbba7f67c0921d68e8e8620e3ac0518ff116b62c7c91fad3",
       "packed": false,
       "publish": false
     },
@@ -578,8 +592,15 @@
     },
     {
       "path": "codex/live.mjs",
-      "bytes": 11171,
-      "sha256": "2bac29115a96073276809880121bb696ac51aa28d19abfe5b5136ec5031ad53f",
+      "bytes": 12860,
+      "sha256": "88fa4bd3c90bac9a2b5c4ed1b0f714711deabd1dcf73113bfea686bf389b9a72",
+      "packed": false,
+      "publish": false
+    },
+    {
+      "path": "codex/model.mjs",
+      "bytes": 2697,
+      "sha256": "9ba672fe384579422987f03db802c0c44e3be9cacb98c9a2c82180dddd0467a9",
       "packed": false,
       "publish": false
     },
@@ -25918,8 +25939,8 @@
     },
     {
       "path": "edgarville.html",
-      "bytes": 51578,
-      "sha256": "86dce11f29065294d29cea8f7308132db1b6558f46a09221eac62d5673491606",
+      "bytes": 51581,
+      "sha256": "a3de5823ef68e48ed82c35b4ce0cbf94a68601f879797a9a275880f9040e1ef8",
       "packed": false,
       "publish": true
     },
@@ -25995,8 +26016,8 @@
     },
     {
       "path": "exandria.html",
-      "bytes": 45347,
-      "sha256": "1bb41c2bdc1edcf1a87f5e06416d6adada0d604054b18246f48cb36939801706",
+      "bytes": 45350,
+      "sha256": "62963b816dd4fb5e38f11a0c9f0d4b03612950f8b13a375435812e12a17c1c46",
       "packed": false,
       "publish": true
     },
@@ -26408,8 +26429,8 @@
     },
     {
       "path": "scripts/publier.cjs",
-      "bytes": 5809,
-      "sha256": "07e07aac79cd1361df2f11d65b4a17da3fe0f078addd0facb58b3c5fa50a3074",
+      "bytes": 5929,
+      "sha256": "eee285bc875a363a646f64b0792fa6bc4f1dec6a526f88bed6a2786be5118cab",
       "packed": false,
       "publish": false
     },
@@ -26459,6 +26480,13 @@
       "path": "supabase/migrations/202612190001_public.sql",
       "bytes": 524,
       "sha256": "bff65fcb9e80d2b3b1724639c6503833f775b60d1e4b1e53144574db7ae34b8f",
+      "packed": false,
+      "publish": false
+    },
+    {
+      "path": "supabase/migrations/202612190002_institutions.sql",
+      "bytes": 2917,
+      "sha256": "71f91b49535ab89188fdc79eef5b5cbb2b078323e8e9018ef479f29ab2cb9e36",
       "packed": false,
       "publish": false
     },

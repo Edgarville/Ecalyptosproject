@@ -1285,7 +1285,21 @@
       if(!r.profile)appendProvincialSeats(box,r);
       if(!r.profile)html('div',{class:'vote-count-note'},box,r.list_seats.map((s,i)=>s?`${electionParties[i].short} : ${s}`:null).filter(Boolean).join(' · ')||(r.reporting?'Sièges encore non attribués':'Aucun siège de liste provincial'));
     };
+    function rememberElection(country,config,parties,seats){
+      if(!seats?.total||seats.status==='provisional'||seats.status==='pending')return;
+      const groups=config.hemicycle_order.map(id=>{
+        const i=parties.findIndex(p=>p.id===id),p=parties[i];
+        return p&&{name:p.name||p.short,color:p.color,seats:seats.total[i]};
+      }).filter(g=>g&&g.seats>0);
+      if(groups.reduce((sum,g)=>sum+g.seats,0)!==config.assembly_size)return;
+      const day=window.MapCalendar.dateAt().toISOString().slice(0,10);
+      try{localStorage.setItem('ecalyptos-assembly-'+country,JSON.stringify({day,size:config.assembly_size,groups}));}catch{}
+    }
+    window.codexElection=country=>{
+      try{return JSON.parse(localStorage.getItem('ecalyptos-assembly-'+country));}catch{return null;}
+    };
     function renderParliament(){
+      if(window.codexLive&&electionResult?.reporting?.complete!==false)rememberElection('edgarville',electionConfig,electionParties,electionResult?.seats);
       const chart=document.getElementById('parliament-chart'),geometry=electionConfig.hemicycle;chart.replaceChildren();el('title',{},chart).textContent='Diète edgarvilloise · 397 sièges';el('desc',{},chart).textContent=`Géométrie produite par ${geometry.implementation}. Majorité absolue : 199 sièges.`;
       let index=0;
       for(const id of electionConfig.hemicycle_order){const p=partyIndex.get(id),party=electionParties[p],count=electionResult.seats.total[p];for(let s=0;s<count;s++){const [x,y]=geometry.seats[index++],circle=el('circle',{cx:(geometry.margin+geometry.canvas_size*x).toFixed(2),cy:(geometry.margin+geometry.canvas_size*(1-y)).toFixed(2),r:(geometry.radius*geometry.canvas_size).toFixed(2),fill:party.color,'data-party-id':id},chart);el('title',{},circle).textContent=`${party.name} · ${count} sièges`;}}
@@ -3249,6 +3263,7 @@
     const exandriaParliamentNodes=[];
     let exandriaParliamentKey=null;
     function renderExandriaParliament(result){
+      if(window.codexLive&&result?.seats?.status==='final')rememberElection('exandria',exandriaElectionConfig,exandriaElectionConfig.parties,result.seats);
       const chart=document.getElementById('exandria-parliament-chart'),leader=document.getElementById('exandria-leading-party'),seats=result?.seats,geometry=exandriaElectionConfig.hemicycle;
       if(!seats){chart.replaceChildren();exandriaParliamentNodes.length=0;exandriaParliamentKey=null;leader.textContent='';return;}
       const counts=seats.total,key=counts.join(',')+'|'+seats.status;if(key===exandriaParliamentKey)return;exandriaParliamentKey=key;

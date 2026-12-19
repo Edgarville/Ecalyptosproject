@@ -117,6 +117,7 @@ OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
     seats.sort((a,b)=>b.angle-a.angle);
     return {seats,radius:thickness*0.8};
   }
+  window.codexArch=archGeometry;
   function chamber(count) {
     const colors = ['#9e4545','#ba8734','#44846c','#244e71'];
     const groups = [0,.23,.41,.69,1].map(x=>Math.round(x*count));
@@ -174,7 +175,7 @@ OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
     detail.onfocusin=()=>clearTimeout(timer);
     detail.onfocusout=e=>{if(!detail.contains(e.relatedTarget))delay();};
     get('article button').onclick=()=>retract(true);
-    function entry([name,role,bio,photo],style=''){
+    function entry([name,role,bio,photo],style='',host=page){
       const b=document.createElement('button');
       b.className='lore-entry '+style;
       b.setAttribute('aria-expanded','false');
@@ -189,7 +190,7 @@ OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
         get('article strong').textContent=role;
         get('article p').textContent=bio;
         const image=get('article img');
-        image.hidden=!photo;if(photo)image.src=photo;
+        const src=b.dataset.photo||photo;image.hidden=!src;if(src)image.src=src;
         detail.inert=false;detail.scrollTop=0;
       }
       if(style!=='codex'){
@@ -202,7 +203,7 @@ OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
         show();
         if(!e.detail)get('article button').focus({preventScroll:true});
       };
-      page.append(b);
+      host.append(b);return b;
     }
     function tab(i){
       retract();
@@ -215,13 +216,14 @@ OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
         if(!window.codexLive)entry(people[0],'leader');
         const dl=document.createElement('dl');
         for(const [label,value] of [['Population',(populations[current]??unplaced[current])?.toLocaleString('fr-FR')],['Capitale',null],['Régime politique',null],['Parlement',parliament]]){
+          if(window.codexLive&&label!=='Population')continue;
           const dt=document.createElement('dt'),dd=document.createElement('dd');
           dt.textContent=label;dd.textContent=value??'À renseigner';dl.append(dt,dd);
         }
         page.append(dl);
       }else if(window.codexLive){
         heading(tabs[i]);
-        if(i===1&&parliament)heading(parliament);
+        
         const info=document.createElement('p');
         info.textContent='Consultez les fiches des joueurs dans le Codex.';
         page.append(info);
@@ -238,6 +240,11 @@ OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
         heading('Figures culturelles');entry(people[6]);
       }
 
+      if(window.codexInstitutions&&i<2){
+        const host=document.createElement('div');page.prepend(host);
+        window.codexInstitutions.show(host,current,i?'politics':'country',{hover:entry})
+          .catch(()=>host.textContent='Institutions indisponibles.');
+      }
       const open=document.createElement('button');
       open.className='lore-entry codex';
       open.innerHTML='<span><b>Ouvrir le Codex</b><small>Pays · Politique · Culture · Histoire · Diplomatie · Personnages</small></span>';
@@ -259,6 +266,9 @@ OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
         const j={ArrowDown:(i+1)%3,ArrowUp:(i+2)%3,Home:0,End:2}[e.key];
         if(j!==undefined){e.preventDefault();tab(j);buttons[j].focus();}
       };
+    });
+    window.addEventListener('codex-updated',()=>{
+      if(current&&!root.hidden)tab(buttons.findIndex(b=>b.getAttribute('aria-selected')==='true'));
     });
     function select(id){
       retract();

@@ -14,7 +14,7 @@ export async function configure(dir,env){
     const file=resolve(dir,name+'.html');
     const page=readFileSync(file,'utf8');
     if(!page.includes('app/country-codex.js?'))throw Error('Codex absent');
-    writeFileSync(file,page.replace(/app\/country-codex.js\?v=[\w-]+/,'app/country-codex.js?v=live-3').replace(/app\/country-codex.css\?v=[\w-]+/,'app/country-codex.css?v=live-3'));
+    writeFileSync(file,page.replace(/app\/country-codex.js\?v=[\w-]+/,'app/country-codex.js?v=live-4').replace(/app\/country-codex.css\?v=[\w-]+/,'app/country-codex.css?v=live-4'));
   }
 }
 if(import.meta.url===pathToFileURL(process.argv[1]).href)await configure('dist',process.env);
