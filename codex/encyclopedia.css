@@ -44,3 +44,51 @@
 #country-codex .enc-symbol-editor img{height:120px}
 #country-codex .enc-symbol-editor input{max-width:100%;box-sizing:border-box}
 .enc-symbols figcaption{font-size:13px;color:#425650}
+.draft-turnout{--party:#395f87;margin:10px 0;text-align:left}
+.draft-turnout .poll-meter{margin:5px 0}
+#country-codex .draft-actions{position:sticky;top:0;z-index:5;display:flex;align-items:center;gap:8px;flex-wrap:wrap;background:#fdfcf7;border-block:1px solid #d4dace;padding:5px 0}
+#country-codex .draft-actions strong{margin-right:auto}
+#country-codex .page-editor .draft-actions label{margin:0;font-size:13px}
+#country-codex .page-editor :is(input:not([type=checkbox],[type=color]),textarea,select){min-width:0;width:100%;max-width:100%;box-sizing:border-box;color:inherit;background:transparent;border:1px solid transparent;border-bottom-color:#b8c5c6;border-radius:2px;padding:5px 3px;font:inherit;line-height:1.4}
+#country-codex .page-editor :is(input,textarea,select):hover{background:#eff4f5}
+#country-codex .page-editor :is(input,textarea,select):focus{outline:2px solid #397668;background:white}
+#country-codex .page-editor input:invalid:not(:placeholder-shown){border-color:#b43535}
+#country-codex .page-editor :is(.edit-title,.edit-subtitle,.edit-heading,.edit-lead){font-size:0;margin:6px 0}
+#country-codex .page-editor .edit-title input{font:normal clamp(27px,3vw,40px) Georgia,serif}
+#country-codex .page-editor .edit-subtitle input{font:17px Georgia,serif}
+#country-codex .page-editor .edit-heading input{font:24px/1.35 Georgia,serif}
+#country-codex .page-editor textarea{min-height:68px;resize:vertical;font:16px/1.65 system-ui}
+#country-codex .draft-layout{margin-top:22px}
+#country-codex .draft-layout :is(article,.enc-side,.draft-block,.wiki-scroll){min-width:0}
+.draft-block{position:relative;margin:15px 0 25px;scroll-margin-top:80px}
+#country-codex .block-actions{display:flex;align-items:center;justify-content:flex-end;gap:3px}
+#country-codex .block-actions button,#country-codex .draft-party>button,#country-codex .draft-block button{font:12px system-ui;color:#315b9b;padding:4px 6px}
+#country-codex .draft-layout .draft-info .edit-heading input{font:bold 14px system-ui;text-align:center;background:#dce7ef}
+#country-codex .draft-layout .draft-info table{table-layout:fixed}
+#country-codex .draft-layout .draft-info td{padding:1px;border:0}
+#country-codex .draft-layout .draft-info td:first-child{width:39%;font-weight:600}
+#country-codex .draft-layout .draft-info td:last-child{width:22px}
+#country-codex .draft-layout .draft-block:not(.draft-info) td:not(:last-child){min-width:100px}
+#country-codex .draft-layout .draft-table tr:first-child{font-weight:bold;background:#eaecf0}
+#country-codex .draft-layout .draft-media img{max-height:230px}
+#country-codex .draft-media .enc-symbol-editor{margin:0;padding:5px;font-size:13px}
+#country-codex .draft-media .enc-symbols>div{flex:1 1 100%;min-width:0}
+#country-codex .draft-summary{font:14px/1.5 Arial,sans-serif}
+#country-codex .draft-summary :is(.draft-facts,.draft-party) label{display:grid;grid-template-columns:42% minmax(0,1fr);align-items:center;margin:3px 0;gap:4px;text-align:left}
+#country-codex .draft-summary .draft-facts label{font-weight:bold}
+#country-codex .draft-summary label input:not([type=color]){font-weight:400;text-align:right;font-size:13px}
+#country-codex .draft-summary .draft-party{display:block;text-align:left;margin:10px 0}
+#country-codex .draft-party .hex-pair label{display:block}
+#country-codex .draft-party details,#country-codex .draft-summary details{font-size:12px;margin:6px 0}
+#country-codex .draft-summary .cx-actions{gap:4px;margin:10px 0}
+#country-codex .draft-summary .cx-actions button{background:#e2eee7;font-size:13px;padding:6px}
+#country-codex .draft-office{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-bottom:1px solid #bac6cf;gap:5px;font-size:13px}
+#country-codex .draft-office button{font-size:12px;grid-column:span 2}
+#country-codex .draft-layout .enc-picker{font:13px system-ui;padding:5px}
+#country-codex .draft-layout .enc-picker:not([open]){background:none;border:none;margin:0}
+#country-codex .draft-results:empty{display:none}
+#country-codex .draft-layout .enc-side{box-sizing:border-box}
+@media(max-width:780px){#country-codex .draft-actions{position:static}#country-codex .draft-office{grid-template-columns:1fr 1fr}#country-codex .draft-layout{display:flex;flex-direction:column}#country-codex .draft-layout>*{width:100%}#country-codex .draft-layout>article{order:3}}
+
+.draft-actions .enc-picker[open]{position:absolute;top:100%;left:0;width:min(420px,100%);background:#fff;padding:12px;max-height:50vh;overflow:auto;box-shadow:0 6px 20px #0002;z-index:5}
+#country-codex .page-editor .edit-lead textarea{font:16px/1.65 system-ui}

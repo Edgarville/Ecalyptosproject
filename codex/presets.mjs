@@ -83,3 +83,17 @@ export function resultShare(row,voters,inconsistent=false){
   :row.percent===''||row.percent==null?NaN:Number(row.percent);
  return Number.isFinite(value)&&value>=0&&value<=100?value:null;
 }
+export function tally(m){
+ const rows=m.rows||[];
+ const voters=Number(m.voters||0),registered=Number(m.registered||0);
+ let excluded=0,assigned=0;
+ for(const r of rows){
+  if(ballotOnly(r.partyId))excluded+=Number(r.votes||0);
+  else assigned+=Number(r.votes||0);
+ }
+ const expressed=Math.max(0,voters-excluded);
+ const invalid=!!m.voters&&assigned+excluded>voters;
+ return {expressed,excluded,assigned,invalid,remaining:voters-assigned-excluded,
+  participation:registered>0&&m.voters!==''&&m.voters!=null?100*voters/registered:null,
+  share:r=>ballotOnly(r.partyId)?null:resultShare(r,expressed,invalid)};
+}

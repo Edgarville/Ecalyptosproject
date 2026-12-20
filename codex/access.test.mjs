@@ -202,3 +202,14 @@ test('Barres sur votants et anciens scrutins incohérents',()=>{
  assert.equal(resultShare({votes:'10565851512',percent:'51'},2091825000,true),51);
  assert.equal(resultShare({votes:'10565851512'},2091825000,true),null);
 });
+import {tally} from './presets.mjs';
+test('Participation, exprimés, blancs et nuls et saisie partielle',()=>{
+ const rows=[{votes:'360'},{votes:'240'},{partyId:'blank',votes:'50'},{partyId:'invalid',votes:'30'}];
+ const t=tally({registered:'1000',voters:'800',rows});
+ assert.equal(t.participation,80);assert.equal(t.expressed,720);
+ assert.equal(t.share(rows[0]),50);assert.equal(t.share(rows[2]),null);
+ assert.equal(t.remaining,120);assert.equal(t.invalid,false);
+ assert.equal(tally({voters:'0',registered:'1000',rows:[]}).participation,0);
+ assert.equal(tally({voters:'80',rows:rows.slice(2)}).share({votes:'0'}),null);
+ assert.equal(tally({voters:'200',rows}).invalid,true);
+});

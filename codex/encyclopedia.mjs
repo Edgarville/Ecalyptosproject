@@ -65,94 +65,7 @@ export function encyclopedia({el,button,field,inline,prose,diagram,dirty,fail,lo
    return values;
   };
  }
- function build(form,w,country){
-  const collectSymbols=symbolEditor(form,w);
-  const tags=field(form,'Catégories et sous-catégories (séparées par des virgules)','text',w.tags,500);
-  tags.placeholder='Histoire, Politique / Gouvernements';
-  const peer=w.preset==='relations'?el(form,'select'):null;
-  if(peer){
-   peer.ariaLabel='Second pays';peer.add(new Option('Afficher également dans le portail de…',''));
-   for(const [id,name] of countries())if(id!==country)peer.add(new Option(name,id));
-   peer.value=w.peer||'';
-  }
-  let partyFields;
-  if(w.preset==='party'){
-   const p=partyDetails(w),box=el(form,'div',null,'wiki-fields');
-   const color=field(box,'Couleur électorale','color',p.color);
-   const start=field(box,'Fondation (RP)','date',p.start);
-   const end=field(box,'Dissolution (RP, facultative)','date',p.end);
-   el(form,'small','Une fois publiée, cette fiche sera proposée aux scrutins du pays de sa fondation à la veille de sa dissolution. Sans dates, elle sera toujours proposée.');
-   partyFields=()=>{
-    if(start.value&&end.value&&start.value>=end.value)fail('La dissolution doit suivre la fondation.');
-    return {partyColor:color.value,partyStart:start.value,partyEnd:end.value};
-   };
-  }
-  const death=w.preset==='person'?field(form,'Décès (RP, facultatif)','date',w.death):null;
-  if(death)death.max=today();
-  el(form,'h3','Plan de l’article');
-  const list=el(form,'div');
-  function add(b,opened=true){
-   const box=el(list,'details',null,'enc-edit');box.open=opened;
-   const head=el(box,'summary'),controls=el(box,'div',null,'cx-actions');
-   const name=field(box,'Intitulé','text',b.name);
-   const update=()=>head.textContent=types[b.type]+' · '+(name.value||'Sans titre');
-   name.oninput=update;update();
-   let data;
-   if(b.type==='map'){
-    data=el(box,'select');data.ariaLabel='Pays sur la carte';
-    for(const [id,label] of countries())data.add(new Option(label,id));
-    data.value=b.data||country;
-   }else{
-    data=field(box,hints[b.type],'textarea',b.data,60000);
-    data.placeholder=hints[b.type];
-   }
-   box.collect=()=>({type:b.type,name:name.value.trim(),data:data.value});
-   button(controls,'↑ Monter',()=>{if(box.previousElementSibling){list.insertBefore(box,box.previousElementSibling);dirty();}});
-   button(controls,'↓ Descendre',()=>{if(box.nextElementSibling){list.insertBefore(box.nextElementSibling,box);dirty();}});
-   button(controls,'Dupliquer',()=>{box.after(add(box.collect()));dirty();});
-   button(controls,'Retirer',()=>{if(!data.value||confirm('Retirer ce bloc ?')){box.remove();dirty();}});
-   return box;
-  }
-  w.blocks.forEach(b=>add(b,false));
-  const tools=el(form,'div',null,'cx-actions');
-  const select=el(tools,'select');select.ariaLabel='Type de bloc';
-  for(const [k,v] of Object.entries(types))select.add(new Option(v,k));
-  if(w.preset==='person')for(const k of Object.keys(modules))select.add(new Option('Profil · '+k,'profile:'+k));
-  button(tools,'+ Ajouter un bloc',()=>{
-   const [key,profile]=select.value.split(':');
-   const box=add(profile?{type:'info',name:profile,data:modules[profile].split(';').map(k=>k+' : ').join('\n')}:{type:key,name:types[key],data:''});
-   dirty();box.querySelector('input').focus();
-  });
-  const note=field(form,'Résumé de la modification (visible avec la fiche)','text','',200);
-  return ()=>{
-   const blocks=Array.from(list.children,x=>x.collect());
-   for(const b of blocks)if(b.type==='arch'&&b.data.trim()&&!groups(b.data))fail('Vérifiez les sièges et les couleurs du bloc « '+b.name+' ».');
-   return {...w,...collectSymbols(),...partyFields?.(),blocks,tags:tags.value,peer:peer?.value||'',death:death?.value||'',note:note.value};
-  };
- }
- function render(root,w,text,img,extra){
-  const layout=el(root,'div',null,'enc-layout'),nav=el(layout,'nav'),main=el(layout,'article'),side=el(layout,'div',null,'enc-side');
-  el(nav,'strong','Sommaire');if(Object.keys(symbols).some(k=>validSymbol(w[k]))){
-   const grid=el(side,'div',null,'enc-symbols');
-   for(const [key,label] of Object.entries(symbols)){
-    if(!validSymbol(w[key]))continue;
-    const fig=el(grid,'figure'),icon=el(fig,'img');
-    icon.src=w[key];icon.alt=label;el(fig,'figcaption',label);
-   }
-  }
-  side.append(img);
-  function heading(host,name){
-   if(!name)return;
-   const h=el(host,'h3',name,'wiki-heading');
-   button(nav,name,()=>h.scrollIntoView({block:'start'}));
-  }
-  prose(main,text);
-  if(w.preset==='party'&&w.partyColor){
-   const p=partyDetails(w),dl=el(side,'dl');
-   el(dl,'dt','Couleur');el(dl,'dd',p.color).style.borderLeft='12px solid '+p.color;
-   for(const [label,date] of [['Fondation',p.start],['Dissolution',p.end]])if(date){el(dl,'dt',label);el(dl,'dd',dateLabel(date));}
-  }
-  function block(b){
+  function renderBlock(root,main,side,b,heading){
    const data=lines(b.data);
    if(!data.length)return;
    if(b.type==='info'){
@@ -222,9 +135,164 @@ export function encyclopedia({el,button,field,inline,prose,diagram,dirty,fail,lo
     li.style.marginLeft=Math.min(level,10)*1.15+'em';inline(li,line.slice(level).trim());
    }
   }
-  const split=w.blocks.findIndex(b=>['Conséquences','Fin du gouvernement'].includes(b.name));
+ function build(form,w,country,{main,side,nav,extra,media}){
+  const collectSymbols=symbolEditor(media,w);
+  const tags=field(form,'Catégories et sous-catégories (séparées par des virgules)','text',w.tags,500);
+  tags.placeholder='Histoire, Politique / Gouvernements';
+  const peer=w.preset==='relations'?el(side,'select'):null;
+  if(peer){
+   peer.ariaLabel='Second pays';peer.add(new Option('Afficher également dans le portail de…',''));
+   for(const [id,name] of countries())if(id!==country)peer.add(new Option(name,id));
+   peer.value=w.peer||'';
+  }
+  let partyFields;
+  if(w.preset==='party'){
+   const p=partyDetails(w),box=el(side,'div',null,'wiki-fields');
+   const color=field(box,'Couleur électorale','color',p.color);
+   const start=field(box,'Fondation (RP)','date',p.start);
+   const end=field(box,'Dissolution (RP, facultative)','date',p.end);
+   el(form,'small','Une fois publiée, cette fiche sera proposée aux scrutins du pays de sa fondation à la veille de sa dissolution. Sans dates, elle sera toujours proposée.');
+   partyFields=()=>{
+    if(start.value&&end.value&&start.value>=end.value)fail('La dissolution doit suivre la fondation.');
+    return {partyColor:color.value,partyStart:start.value,partyEnd:end.value};
+   };
+  }
+  const death=w.preset==='person'?field(side,'Décès (RP, facultatif)','date',w.death):null;
+  if(death)death.max=today();
+  const list=el(main,'div'),infobox=el(side,'div');
+  list.append(extra);
+  function contents(){
+   nav.replaceChildren();el(nav,'strong','Sommaire');
+   for(const node of list.children){
+    const title=node===extra?(w.preset==='election'?'Résultats':w.preset==='cabinet'?'Composition':''):node.collect().name;
+    if(title)button(nav,title,()=>node.scrollIntoView({block:'start'}));
+   }
+   nav.hidden=nav.children.length<2;
+  }
+  function add(b){
+   const info=b.type==='info',parent=info?infobox:list;
+   const box=el(parent,'section',null,'draft-block draft-'+b.type);
+   const name=field(box,'Intitulé','text',b.name);
+   name.parentElement.className='edit-heading';name.placeholder=types[b.type];name.oninput=contents;
+   const controls=el(box,'div',null,'block-actions');
+   const body=el(box,'div'),view=el(box,'div',null,'draft-visual');
+   let read,modified=false;
+   const tables={info:['Champ','Valeur'],timeline:['Date','Événement'],succession:['Fonction','Titulaire','Début','Fin','Prédécesseur','Successeur'],table:['Colonne 1','Colonne 2'],arch:['Groupe','Sièges','HEX','Coalition'],picture:['Fiche illustrée','Légende','Crédit'],gallery:['Fiche illustrée','Légende','Crédit']};
+   function update(){
+    modified=true;dirty();
+    if(['arch','gallery','picture','map'].includes(b.type)){
+     view.replaceChildren();
+     const data=read();
+     if(data)renderBlock(view,view,view,{type:b.type,data,name:''},()=>{});
+     for(const link of view.querySelectorAll('button'))link.disabled=true;
+    }
+   }
+   if(b.type==='map'){
+    const select=el(body,'select');select.ariaLabel='Pays sur la carte';
+    for(const [id,label] of countries())select.add(new Option(label,id));
+    select.value=b.data||country;read=()=>select.value;select.onchange=update;
+   }else if(tables[b.type]){
+    const headers=tables[b.type];
+    const raw=lines(b.data).map(l=>{
+     if(!info)return cells(l);
+     const i=l.indexOf(':');return i<0?[l,'']:[l.slice(0,i).trim(),l.slice(i+1).trim()];
+    });
+    let count=Math.max(headers.length,...raw.map(r=>r.length));
+    const grid=el(el(body,'div',null,'wiki-scroll'),'table');
+    if(!info&&b.type!=='table'){
+     const head=el(el(grid,'thead'),'tr');
+     for(const h of headers)el(head,'th',h);
+    }
+    const rows=el(grid,'tbody');
+    function cell(tr,value='',i){
+     const td=el(tr,'td');
+     const input=el(td,'input');input.type='text';input.value=value;
+     input.placeholder=headers[i]||'Colonne '+(i+1);
+     input.ariaLabel=input.placeholder;input.dataset.linkable='1';
+     if(b.type==='arch'&&i===2)input.placeholder='#073A76';
+     if(!info)input.pattern='[^;]*';
+     else if(!i)input.pattern='[^:]*';
+     input.title=info?'Libellé et valeur':'Utilisez une cellule par valeur, sans point-virgule';
+     input.oninput=update;
+     return td;
+    }
+    function row(values=[]){
+     const tr=el(rows,'tr');
+     for(let i=0;i<count;i++)cell(tr,values[i],i);
+     button(el(tr,'td'),'×',()=>{tr.remove();update();}).ariaLabel='Retirer la ligne';
+    }
+    raw.forEach(row);
+    if(!raw.length)row();
+    button(body,info?'+ Champ':'+ Ligne',()=>{row();update();});
+    if(b.type==='table'){
+     button(body,'+ Colonne',()=>{for(const tr of rows.children){const last=tr.lastElementChild;last.before(cell(tr,'',count));}count++;update();});
+     button(body,'− Colonne',()=>{if(count>1&&confirm('Retirer la dernière colonne ?')){for(const tr of rows.children)tr.children[count-1].remove();count--;update();}});
+    }
+    read=()=>Array.from(rows.children,tr=>Array.from(tr.querySelectorAll('td > input'),i=>i.value.trim())).filter(r=>r.some(Boolean)).map(r=>r.join(info?' : ':' ; ')).join('\n');
+   }else{
+    const input=field(body,b.name||types[b.type],'textarea',b.data,60000);
+    input.parentElement.className='edit-lead';input.placeholder=hints[b.type];
+    read=()=>input.value;
+   }
+   if(['arch','gallery','picture','map'].includes(b.type)&&read()){
+    renderBlock(view,view,view,{type:b.type,data:read(),name:''},()=>{});
+    for(const link of view.querySelectorAll('button'))link.disabled=true;
+   }
+   box.collect=()=>({type:b.type,name:name.value.trim(),data:!modified&&tables[b.type]?b.data:read()});
+   button(controls,'↑',()=>{if(box.previousElementSibling){parent.insertBefore(box,box.previousElementSibling);dirty();contents();}}).ariaLabel='Monter';
+   button(controls,'↓',()=>{if(box.nextElementSibling){parent.insertBefore(box.nextElementSibling,box);dirty();contents();}}).ariaLabel='Descendre';
+   button(controls,'Dupliquer',()=>{box.after(add(box.collect()));dirty();contents();});
+   button(controls,'Retirer',()=>{if(!read()||confirm('Retirer ce bloc ?')){box.remove();dirty();contents();}});
+   return box;
+  }
+  for(const b of w.blocks)add(b);
+  const split=w.split??w.blocks.filter(b=>b.type!=='info').findIndex(b=>['Conséquences','Fin du gouvernement'].includes(b.name));
+  if(!['election','cabinet'].includes(w.preset)&&!extra.children.length)extra.hidden=true;
+  const articles=[...list.children].filter(x=>x!==extra);
+  if(extra.hidden)extra.remove();else if(split>=0&&articles[split])articles[split].before(extra);else list.append(extra);
+  contents();
+  const tools=el(main,'div',null,'cx-actions');
+  const select=el(tools,'select');select.ariaLabel='Type de bloc';
+  for(const [k,v] of Object.entries(types))select.add(new Option(v,k));
+  if(w.preset==='person')for(const k of Object.keys(modules))select.add(new Option('Profil · '+k,'profile:'+k));
+  button(tools,'+ Ajouter un bloc',()=>{
+   const [key,profile]=select.value.split(':');
+   const box=add(profile?{type:'info',name:profile,data:modules[profile].split(';').map(k=>k+' : ').join('\n')}:{type:key,name:types[key],data:''});
+   dirty();contents();box.querySelector('input').focus();
+  });
+  const note=field(form,'Résumé de la modification (visible avec la fiche)','text','',200);
+  return ()=>{
+   const blocks=[...list.children,...infobox.children].filter(x=>x!==extra).map(x=>x.collect());
+   for(const b of blocks)if(b.type==='arch'&&b.data.trim()&&!groups(b.data))fail('Vérifiez les sièges et les couleurs du bloc « '+b.name+' ».');
+   return {...w,...collectSymbols(),...partyFields?.(),blocks,split:[...list.children].indexOf(extra),tags:tags.value,peer:peer?.value||'',death:death?.value||'',note:note.value};
+  };
+ }
+ function render(root,w,text,img,extra){
+  const layout=el(root,'div',null,'enc-layout'),nav=el(layout,'nav'),main=el(layout,'article'),side=el(layout,'div',null,'enc-side');
+  el(nav,'strong','Sommaire');if(Object.keys(symbols).some(k=>validSymbol(w[k]))){
+   const grid=el(side,'div',null,'enc-symbols');
+   for(const [key,label] of Object.entries(symbols)){
+    if(!validSymbol(w[key]))continue;
+    const fig=el(grid,'figure'),icon=el(fig,'img');
+    icon.src=w[key];icon.alt=label;el(fig,'figcaption',label);
+   }
+  }
+  side.append(img);
+  function heading(host,name){
+   if(!name)return;
+   const h=el(host,'h3',name,'wiki-heading');
+   button(nav,name,()=>h.scrollIntoView({block:'start'}));
+  }
+  prose(main,text);
+  if(w.preset==='party'&&w.partyColor){
+   const p=partyDetails(w),dl=el(side,'dl');
+   el(dl,'dt','Couleur');el(dl,'dd',p.color).style.borderLeft='12px solid '+p.color;
+   for(const [label,date] of [['Fondation',p.start],['Dissolution',p.end]])if(date){el(dl,'dt',label);el(dl,'dd',dateLabel(date));}
+  }
+  const block=b=>renderBlock(root,main,side,b,heading);
+  const split=w.split??w.blocks.findIndex(b=>['Conséquences','Fin du gouvernement'].includes(b.name));
   w.blocks.forEach((b,i)=>{if(i===split)extra?.(main);block(b);});
-  if(split<0)extra?.(main);
+  if(split<0||split>=w.blocks.length)extra?.(main);
   if(!nav.querySelector('button'))nav.hidden=true;
   const foot=el(main,'div',null,'cx-actions enc-tags');
   for(const tag of w.tags.split(',').map(t=>t.trim()).filter(Boolean))button(foot,tag,()=>search(tag,true));
