@@ -26,7 +26,7 @@
 .enc-layout .wiki-page aside{float:none;margin:0;width:auto}
 .enc-tags{margin-top:24px;border-top:1px solid #bbc9c6}
 #country-codex .enc-tags button,#country-codex .enc-map{background:#e2eee7;color:#184d40;margin-top:8px}
-#country-codex button.wiki-link.enc-missing{color:#ac2929}
+
 .enc-tip{display:none;pointer-events:none}
 .wiki-link:is(:hover,:focus-visible) .enc-tip:not(:empty){display:block;position:fixed;bottom:16px;left:50%;transform:translateX(-50%);z-index:10;width:min(410px,70vw);background:#173f39;color:white;padding:12px 16px;border-radius:7px;box-shadow:0 3px 12px #163b3320;font:14px/1.5 system-ui}
 @media(max-width:1050px){.enc-layout{grid-template-columns:minmax(0,1fr) 210px}.enc-layout nav{position:static;grid-column:1/-1;max-height:140px}#country-codex .enc-layout nav button{display:inline;padding-right:10px}}
@@ -92,3 +92,30 @@
 
 .draft-actions .enc-picker[open]{position:absolute;top:100%;left:0;width:min(420px,100%);background:#fff;padding:12px;max-height:50vh;overflow:auto;box-shadow:0 6px 20px #0002;z-index:5}
 #country-codex .page-editor .edit-lead textarea{font:16px/1.65 system-ui}
+
+#country-codex .page-editor textarea[data-single-enter]{min-height:2em;line-height:1.35;field-sizing:content}
+#country-codex :is(.enc-layout,.wiki-scroll) :is(td,th,dd,dt,.cx-prose){white-space:pre-line}
+
+#country-codex .enc-grid button{text-align:left;padding:10px;font-weight:650}
+#country-codex .enc-grid button small{display:block;color:#546969;font-weight:400;margin-top:3px}
+#country-codex .enc-grid [hidden],#country-codex .cx-suggestions[hidden]{display:none}
+#country-codex .cx-suggestions{position:absolute;background:white;border:1px solid #bdceca;box-shadow:0 6px 20px #0002;z-index:20;width:min(315px,95%);max-height:225px;overflow:auto}
+#country-codex .cx-suggestions button{display:block;width:100%;text-align:left}
+#country-codex .cx-writing{display:flex;flex-wrap:wrap;gap:3px}
+#country-codex .cx-writing button{padding:5px;font-size:13px}
+#country-codex .cx-writing button:first-child{font-weight:bold}
+#country-codex .cx-writing button:nth-child(2){font-style:italic}
+#country-codex .draft-recovery{padding:12px;background:#fff2cf}
+.cx-crop{width:min(420px,90vw);border:1px solid #aebfb7;border-radius:12px;background:#fffef9;color:#183d35;font:15px system-ui}
+.cx-crop::backdrop{background:#10231f88}
+.cx-crop canvas{display:block;max-width:100%;max-height:42vh;margin:auto}
+.cx-crop label{display:grid;grid-template-columns:1fr 2fr;gap:10px;margin:12px 0}
+.cx-crop input{min-width:0}
+.cx-crop button{border:1px solid #c8d6d0;background:white;padding:9px;border-radius:6px;margin:4px}
+.cx-crop button:last-child{background:#185541;color:white}
+
+#country-codex .cx-written{font:16px/1.65 system-ui;color:#203b38;cursor:text;min-height:2em;border-bottom:1px dashed #aec4bb}
+#country-codex .cx-written:hover{background:#eff4f5}
+#country-codex .page-editor [hidden]{display:none!important}
+#country-codex .cx-more summary{cursor:pointer;font-size:13px;padding:5px}
+#country-codex .cx-more[open]{background:#fff;box-shadow:0 6px 21px #0001;padding:8px}

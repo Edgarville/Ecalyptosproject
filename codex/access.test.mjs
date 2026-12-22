@@ -28,6 +28,8 @@ test('droits de deux joueurs, révisions et médias',async t=>{
   await db.exec(readFileSync('supabase/migrations/202612190001_public.sql','utf8'));
   await db.exec('grant usage on schema storage to anon; grant select on storage.objects to anon');
   await db.exec(readFileSync('supabase/migrations/202612190002_institutions.sql','utf8'));
+  await db.exec(readFileSync('supabase/migrations/202612220001_state.sql','utf8'));
+  await db.exec(readFileSync('supabase/migrations/202612220002_drafts.sql','utf8'));
   const login=id=>db.exec("set role authenticated;set test.uid='"+id+"'");
   const sql=async(q,values=[])=>(await db.query(q,values)).rows;
   const save=async(payload,id=null,v=null,action='save')=>
@@ -118,6 +120,21 @@ test('droits de deux joueurs, révisions et médias',async t=>{
   const mine=await save(article);
   await login(a);await save(article,mine,1);
   await db.exec('reset role');
+  await login(a);
+  await sql("insert into codex_drafts(slot,content) values ('test','{}')");
+  await login(b);assert.equal((await sql('select * from codex_drafts')).length,0);
+  await login(a);assert.equal((await sql('select * from codex_drafts')).length,1);
+  const state={country:'underwood',section:'country',title:'Empire',published:false,body:pack('wiki',{wiki:{preset:'state'}},'')};
+  const first=await save(state);
+  await assert.rejects(save({...state,published:true}),/codex_one_state_per_country/);
+  await save({...state,title:'Empire révisé'},first,1);
+  await save({...state,country:article.country});
+  await save({...state,body:pack('wiki',{wiki:{preset:'region'}},'')});
+  await save({...state,body:'@cx:wiki:{invalid}\nTexte'});
+  await save({},first,2,'trash');
+  await save({...state,published:true});
+  await assert.rejects(save({},first,3,'restore'),/codex_one_state_per_country/);
+  await db.exec('reset role');
   await db.exec("update codex_members set enabled=false");await login(a);
   assert.equal((await sql('select * from codex_entries')).length,0);
   await assert.rejects(save(data),/refusé/);
@@ -162,8 +179,8 @@ test('Âge RP et rétrocompatibilité des articles',()=>{
   }
 });
 import {presets,initial,isWiki,groups,elapsed} from './presets.mjs';
-test('21 modèles, dates, coalitions et anciennes fiches',()=>{
-  assert.equal(new Set(presets.map(p=>p.id)).size,21);
+test('33 modèles, dates, coalitions et anciennes fiches',()=>{
+  assert.equal(new Set(presets.map(p=>p.id)).size,33);
   for(const p of presets)assert.ok(isWiki(initial(p)),p.id);
   for(const old of ['Texte original','@cx:wiki:{invalide}\nAncien texte','**Texte**\n\nSuite'])assert.equal(unpack(old).text,old);
   assert.equal(unpack(pack('characters',{birth:'2050-01-01'},'Bio')).meta.wiki,undefined);
@@ -212,4 +229,63 @@ test('Participation, exprimés, blancs et nuls et saisie partielle',()=>{
  assert.equal(tally({voters:'0',registered:'1000',rows:[]}).participation,0);
  assert.equal(tally({voters:'80',rows:rows.slice(2)}).share({votes:'0'}),null);
  assert.equal(tally({voters:'200',rows}).invalid,true);
+});
+import {autoLinks,cleanLinks} from './relations.mjs';
+test('Liens automatiques à la publication, limites et réédition',()=>{
+ const name='Mathieu d’Anglois',id=crypto.randomUUID(),me=crypto.randomUUID();
+ const titles=[{id,title:name},{title:'Mathieu',id:crypto.randomUUID()},{id:me,title:'Empire'}];
+ const meta={wiki:{blocks:[{type:'text',data:name+' et '+name},{type:'info',data:'Chef : '+name+'\nPrésident : '+name}]}};
+ const orig=structuredClone(meta),input="Mathieu d'Anglois, "+name+' Empire\n== Histoire ==\n'+name+' et '+name;
+ const text=autoLinks(meta,input,titles,me,'edgarville','Empire');
+ assert.equal(text.split(id).length,3);assert.ok(!text.includes(me));
+ for(const b of meta.wiki.blocks)assert.equal(b.data.split(id).length,2);
+ assert.equal(cleanLinks(meta,text,true),input);assert.deepEqual(meta,orig);
+ assert.equal(autoLinks({},name,titles,id,'edgarville',name),name);
+ const manual='[['+id+'|Le chef]] '+name;
+ assert.equal(autoLinks({},manual,titles,me,'x','Empire'),manual);
+ assert.equal(autoLinks({},name,[...titles,{title:name,id:me}],null,'x','Test'),name);
+ assert.equal(autoLinks({},'Mathieus',titles,me,'x','Empire'),'Mathieus');
+});
+
+import {legacyIndex,applyIndex} from './legacy-links.mjs';
+import {firstIndex} from './first-index.mjs';
+test('Premier déploiement : index mondial, versionné, sans contenu ni brouillons',async()=>{
+ const page=(title,body='')=>({id:crypto.randomUUID(),title,body,country:'exandria',published:true,version:2});
+ const who=page('Mathieu d’Anglois','Mathieu d’Anglois'),privatePage=page('Secret'),trash=page('Supprimé');
+ privatePage.published=false;trash.deleted_at='2093-01-01';
+ const old=page('Notice',"Mathieu d'Anglois puis Mathieu d’Anglois. Secret et Supprimé.");
+ const meta={wiki:{blocks:[{type:'text',data:'Mathieu d’Anglois'},{type:'info',data:'Chef : Mathieu d’Anglois'}]}};
+ const article=page('Politique',pack('wiki',meta,'Notice et Mathieu d’Anglois.\n== Suite ==\nNotice'));
+ article.country='edgarville';
+ const pages=[who,old,article,privatePage,trash],original=structuredClone(pages);
+ const index=legacyIndex(pages);
+ assert.equal(index.scanned,3);assert.equal(index.count,6);assert.equal(index.records[who.id],undefined);
+ assert.ok(!JSON.stringify(index).includes('Mathieu'));assert.deepEqual(pages,original);
+ assert.equal(applyIndex(index.records[old.id],old,{},old.body),"[["+who.id+"|Mathieu d'Anglois]] puis Mathieu d’Anglois. Secret et Supprimé.");
+ assert.equal(applyIndex(index.records[old.id],{...old,version:3},{},old.body),old.body);
+ const loaded=unpack(article.body);
+ const linked=applyIndex(index.records[article.id],article,loaded.meta,loaded.text);
+ assert.equal(linked.split(old.id).length,3);
+ for(const b of loaded.meta.wiki.blocks)assert.ok(b.data.includes(who.id));
+ const env={URL:'https://demo.netlify.app',SUPABASE_URL:'https://test.supabase.co',SUPABASE_PUBLISHABLE_KEY:'test'};
+ const responses=[new Response(null,{status:404}),Response.json([who]),Response.json([old,article]),Response.json([])];
+ const first=await firstIndex(env,async()=>responses.shift());
+ assert.equal(first.count,6);
+ let requests=0;
+ const second=await firstIndex(env,async()=>{requests++;return Response.json(first);});
+ assert.equal(requests,1);assert.deepEqual(second,first);
+ await assert.rejects(firstIndex(env,async()=>new Response(null,{status:503})));
+});
+import {partyResolver} from './party-links.mjs';
+test('Diète : noms, sigles, homonymes, identifiants, pays et visibilité',()=>{
+ const p={country:'edgarville',section:'politics',published:true,title:'Confédération des Droites Unies',id:crypto.randomUUID(),
+   body:pack('wiki',{wiki:{...initial(presets.find(p=>p.id==='party')),blocks:[{type:'info',name:'Informations',data:'Sigle : CDU'}]}},'')};
+ const resolve=partyResolver([p,{...p,id:'hidden',published:false},{...p,id:'gone',deleted_at:'2026'},{...p,id:'foreign',country:'exandria'}],p.country);
+ for(const name of [p.title,'  confédération des droites unies ','CDU','cdu'])assert.equal(resolve({name}),p.id);
+ assert.equal(resolve({name:'Droites'}),null);
+ assert.equal(resolve({name:'CDU',partyId:'deleted'}),null);
+ const ambiguous=partyResolver([p,{...p,id:'other'}],p.country);
+ assert.equal(ambiguous({name:'CDU'}),null);
+ assert.equal(ambiguous({name:p.title}),null);
+ assert.equal(ambiguous({name:'Ancien nom',partyId:p.id}),p.id);
 });

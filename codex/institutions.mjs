@@ -1,3 +1,4 @@
+import {groupLabel} from './party-links.mjs';
 import {pack,unpack,today,dateLabel,slot,house,group,defaults,totals,valid,slots,serving,career} from './model.mjs';
 import './institutions.css';
 
@@ -9,7 +10,7 @@ function btn(root,label,fn,cls){
   const b=add(root,'button',label,cls);b.type='button';b.onclick=fn;return b;
 }
 const fmt=p=>[p.start&&'Du '+dateLabel(p.start),p.end&&'au '+dateLabel(p.end)].filter(Boolean).join(' ');
-export function diagram(root,h,coalition){
+export function diagram(root,h,coalition,linkParty){
   root.replaceChildren();
   const {assigned,vacant,majority,coalition:total}=totals(h);
   if(!Number.isInteger(h.size)||h.size<1||h.size>5000||h.groups.some(g=>!Number.isInteger(g.seats)||g.seats<0)||vacant<0){
@@ -30,19 +31,21 @@ export function diagram(root,h,coalition){
   for(const g of groups){
     const color=/^#[0-9a-f]{6}$/i.test(g.color)?g.color:'#647774';
     const row=add(key,'div');row.style.borderLeftColor=color;
-    const name=add(row,'span',g.name);
+    const name=add(row,'span'),label=add(name,'span',groupLabel(g.name));
+    const dots=[];
     if(g.coalition){row.className='in-power';add(name,'small','Au pouvoir');}
     add(row,'b',g.seats);
     for(let i=0;i<g.seats;i++){
       const s=seats[pos++];const dot=shape('circle',{cx:5+175*s.x,cy:180-175*s.y,r:175*radius,fill:color});
-      const t=document.createElementNS(svg.namespaceURI,'title');t.textContent=g.name+' · '+g.seats;dot.append(t);
+      const t=document.createElementNS(svg.namespaceURI,'title');t.textContent=groupLabel(g.name)+' · '+g.seats;dot.append(t);dots.push(dot);
     }
+    if(h.groups.includes(g))linkParty?.(label,g,dots);
   }
   shape('text',{x:180,y:166,'text-anchor':'middle','font-size':28,fill:'#183e39'},String(h.size));
   root.prepend(svg);
   add(root,'p',assigned+' sièges attribués · Majorité absolue à '+majority+' · '+(coalition||'Coalition')+' : '+total+' sièges','gov-tally');
 }
-export function institutions({client,photo,upload}){
+export function institutions({client,photo,upload,personBody,partyData,partyLinker}){
   async function load(country,history=false){
     let q=client.from('codex_institutions').select('version,effective,config').eq('country',country).order('version',{ascending:false});
     const rows=[];
@@ -67,7 +70,21 @@ export function institutions({client,photo,upload}){
   }
   async function show(root,country,part,{open,hover,version,day=today()}={}){
     const row=version||(await load(country))[0];
-    if(!row||!root.isConnected)return;
+    if(!root.isConnected)return;
+    if(hover&&part==='politics'){
+      const panel=add(root,'div',null,'gov');
+      partyData(country).then(({list})=>{
+        if(!panel.isConnected||!list.length)return;
+        root.append(panel);
+        add(panel,'h3','Partis politiques');
+        const link=partyLinker(country,panel);
+        for(const p of list){
+          const line=add(panel,'div',null,'gov-party');line.style.borderColor=p.color;
+          link(add(line,'span',p.name),{name:p.name,partyId:p.id},[]);
+        }
+      }).catch(()=>{});
+    }
+    if(!row)return;
     const m=row.config;
     const posts=part==='country'?m.posts.filter(p=>p.kind==='state'):slots(m);
     const ids=[...new Set(posts.filter(p=>serving(p,day)).map(p=>p.person))];
@@ -97,18 +114,15 @@ export function institutions({client,photo,upload}){
       return;
     }
     if(part==='cabinet'){m.posts.forEach(official);return;}
+    const linkParty=partyLinker(country,root);
     for(const h of m.houses){
       add(root,'h3',h.name);
       add(root,'small',[h.type,h.term,h.start&&'Installation le '+dateLabel(h.start),h.years&&'Mandat de '+h.years+' ans'].filter(Boolean).join(' · '));
-      diagram(add(root,'div',null,'gov-chart'),h,m.coalition);official(h.chair);
+      diagram(add(root,'div',null,'gov-chart'),h,m.coalition,linkParty);official(h.chair);
     }
     if(!m.houses.length)add(root,'p','Aucune chambre parlementaire.');
     if(m.posts.length)add(root,'h3',m.government||'Gouvernement');
     m.posts.forEach(official);
-    if(m.parties.length)add(root,'h3','Partis politiques');
-    for(const p of m.parties){
-      const line=add(root,'p',[p.name,p.value].filter(Boolean).join(' · '),'gov-party');line.style.borderColor=p.color;
-    }
   }
   async function archive(root,country,open){
     const panel=add(root,'details',null,'gov');
@@ -142,7 +156,7 @@ export function institutions({client,photo,upload}){
     for(const p of terms)add(root,'p',p.name+' · '+fmt(p)+(p.active?' · En fonction':!p.end?' · À venir':''));
   }
   async function manage(root,country,api){
-    const [rows,people]=await Promise.all([load(country),persons(country)]);
+    const [rows,people,{list:parties}]=await Promise.all([load(country),persons(country),partyData(country)]);
     if(!root.isConnected)return;
     const last=rows[0],m=last?.config||defaults(country),date={value:today()};
     const board=add(root,'form',null,'gov gov-editor');
@@ -214,7 +228,7 @@ export function institutions({client,photo,upload}){
         if(!draft.name.trim())return warn('Indiquez le nom du personnage.');
         await lock(async()=>{
           const media_id=file.files.length?await upload(file.files[0]):null;
-          const {data,error}=await client.rpc('codex_save',{payload:{title:draft.name,body:pack('characters',birth.value?{birth:birth.value}:{},bio.value),section:'characters',country,published:true,media_id}});
+          const {data,error}=await client.rpc('codex_save',{payload:{title:draft.name,body:await personBody(draft.name,birth.value,bio.value,country),section:'characters',country,published:true,media_id}});
           if(error)throw error;
           people.push({id:data,title:draft.name,subtitle:'',media_id});
           change(()=>Object.assign(p,{person:data,start:date.value,end:''}));
@@ -243,15 +257,15 @@ export function institutions({client,photo,upload}){
       });
       for(const g of h.groups){
         const row=item(box,h.groups,g,'Groupe'),fields=add(row,'div',null,'gov-fields');
-        input(fields,'Nom',g,'name','text',draw);input(fields,'Couleur',g,'color','color',draw);
+        input(fields,'Nom',g,'name','text',()=>{delete g.partyId;draw();});input(fields,'Couleur',g,'color','color',draw);
         input(fields,'Sièges',g,'seats','number',draw);input(fields,'Coalition',g,'coalition','checkbox',draw);
       }
       const bar=add(box,'div',null,'gov-line');
       btn(bar,'+ Groupe',()=>change(()=>h.groups.push(group())));
       btn(bar,'+ Indépendants',()=>change(()=>h.groups.push(group('Indépendants','#888888'))));
-      if(m.parties.length)select(bar,'Ajouter un parti',{id:''},'id',[['','Choisir…'],...m.parties.map(a=>[a.id,a.name])]);
+      if(parties.length)select(bar,'Ajouter un parti',{id:''},'id',[['','Choisir…'],...parties.map(a=>[a.id,a.name])]);
       const pick=bar.querySelector('select');
-      if(pick)pick.onchange=()=>{const p=m.parties.find(a=>a.id===pick.value);if(p)change(()=>h.groups.push(group(p.name,p.color)));};
+      if(pick)pick.onchange=()=>{const p=parties.find(a=>a.id===pick.value);if(p)change(()=>h.groups.push({...group(p.name,p.color),partyId:p.id}));};
       add(box,'h3','Présidence');appointment(box,h.chair);
     }
     function render(){
@@ -271,8 +285,8 @@ export function institutions({client,photo,upload}){
         m.houses.forEach(parliament);
         btn(panel,'+ Ajouter une chambre',()=>change(()=>m.houses.push(house())));
       }else{
-        for(const p of m.parties){const box=item(panel,m.parties,p,'Parti');input(box,'Nom',p,'name');input(box,'Couleur',p,'color','color');input(box,'Description',p,'value');}
-        btn(panel,'+ Ajouter un parti',()=>change(()=>m.parties.push({...group('Nouveau parti'),value:''})));
+        add(panel,'p','Créez ou modifiez les fiches Parti politique dans le Codex. Ces fiches alimentent le Parlement et les élections.');
+        for(const p of parties){const line=add(panel,'p',p.name,'gov-party');line.style.borderColor=p.color;}
       }
       board.closest('.cx-work').scrollTop=old;
     }

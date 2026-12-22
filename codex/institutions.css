@@ -27,4 +27,4 @@
 .gov-key>div{display:grid;grid-template-columns:minmax(0,1fr) max-content;align-items:center;padding:6px 9px;min-width:0}
 .gov-key>div>b{white-space:nowrap;overflow-wrap:normal;word-break:normal;font-variant-numeric:tabular-nums}
 .gov-key .in-power{background:#e2eee7;border-radius:0 6px 6px 0}
-.gov-key .in-power small{display:block;width:fit-content;background:#174b3e;color:white;font:600 11px/1.6 system-ui;border-radius:4px;padding:1px 6px;margin-top:3px}
+.gov-key .in-power>span>small{display:block;width:fit-content;background:#174b3e;color:white;font:600 11px/1.6 system-ui;border-radius:4px;padding:1px 6px;margin-top:3px}

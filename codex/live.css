@@ -61,3 +61,40 @@
 .poll-up::first-letter{color:#008b32}.poll-down::first-letter{color:#cb1616}
 @media(max-width:1050px){#country-codex .poll-layout{grid-template-columns:minmax(0,1fr) 285px}}
 @media(max-width:780px){#country-codex .poll-article>.poll-summary{width:100%}#country-codex .poll-layout{display:flex;flex-direction:column}#country-codex .poll-layout>*{width:100%;box-sizing:border-box}.poll-layout article{order:3}}
+#country-codex.cx-live button.wiki-link,
+#index-view .gov button.party-link{
+ display:inline;vertical-align:baseline;width:auto;height:auto;margin:0;padding:0;
+ background:transparent;border:0;border-radius:2px;color:#06458d;opacity:1;
+ font:inherit;text-align:inherit;white-space:normal;overflow-wrap:anywhere;
+ text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.16em;
+}
+#country-codex.cx-live button.wiki-link:is(:hover,:focus-visible),
+#index-view .gov button.party-link:is(:hover,:focus-visible){
+ background:#daeaff;color:#002e68;text-decoration-thickness:2px;cursor:pointer
+}
+#country-codex.cx-live button.wiki-link:focus-visible,
+#index-view .gov button.party-link:focus-visible{outline:2px solid #06458d;outline-offset:2px}
+#country-codex.cx-live button.wiki-link:disabled{opacity:1;cursor:text}
+@media(forced-colors:active){
+ #country-codex.cx-live button.wiki-link,#index-view .gov button.party-link{color:LinkText}
+}
+#country-codex.cx-live[open]{display:grid;grid-template-rows:auto auto auto minmax(0,1fr);grid-template-columns:minmax(0,1fr)}
+#country-codex.cx-live .cx-work{min-height:0;min-width:0;overscroll-behavior:contain}
+#country-codex.cx-live .cx-top{min-width:0;gap:8px;padding:8px 14px}
+#country-codex.cx-live .cx-top>div{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#country-codex.cx-live .cx-top button{flex:none;font-size:15px;white-space:nowrap;padding:6px 8px}
+#country-codex.cx-live .cx-top button:last-child{font-size:23px;line-height:1}
+#country-codex.cx-live .cx-tabs{display:flex;position:relative;min-width:0;overflow:auto hidden;scrollbar-width:thin}
+#country-codex.cx-live .cx-tabs button{white-space:nowrap;min-height:42px}
+#country-codex.cx-live .cx-status{max-height:16dvh;overflow:auto}
+#country-codex.cx-live .cx-directory{margin:24px 0}
+#country-codex.cx-live .cx-directory .cx-row{margin:6px 0;color:#06458d;min-height:42px}
+#country-codex.cx-live .cx-directory .cx-row b{text-decoration:underline;text-underline-offset:.18em}
+#country-codex.cx-live .cx-directory .cx-row span{color:#344943}
+#country-codex.cx-live details.gov{border-top:1px solid #bacbc5;margin-top:24px;padding-top:6px}
+@media(max-width:600px){
+ #country-codex.cx-live .cx-top{padding:6px;gap:2px}
+ #country-codex.cx-live .cx-top button{font-size:13px;padding:6px}
+ #country-codex.cx-live .cx-directory .cx-row{display:block}
+ #country-codex.cx-live .cx-directory .cx-row span{display:block}
+}

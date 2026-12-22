@@ -22,6 +22,18 @@ export const presets=[
  ['economy',4,'country','Économie nationale','Monnaie;PIB;Croissance;Inflation;Dette;Chômage;Année de référence','Histoire économique;table:Indicateurs;Secteurs;Finances publiques;Commerce extérieur'],
  ['building',5,'culture','Monument ou bâtiment','Localisation;Architecte;Construction;Style;Propriétaire;Usage','Histoire;Architecture;Usage;gallery:Galerie;map:Localisation'],
  ['tradition',5,'culture','Tradition ou manifestation','Origine;Lieu;Date;Périodicité;Participants','Origines;Déroulement;Signification;Patrimoine;gallery:Galerie'],
+ ['army',2,'politics','Organisation militaire','Fondation;Pays;Commandement;Effectifs;Quartier général','Histoire;org:Commandement;table:Équipements;Opérations'],
+ ['religion',5,'culture','Religion','Origine;Fondateur;Fidèles;Textes sacrés;Autorité','Histoire;Dogmes;Rites;Implantation;Responsables'],
+ ['ethnic',5,'culture','Groupe ethnique','Population;Régions;Langues;Religions;Groupes apparentés','Origines;table:Répartition;Culture;gallery:Catalogue photographique;Histoire'],
+ ['language',5,'culture','Langue','Locuteurs;Famille;Écriture;Statut officiel','Histoire;Répartition;Alphabet;Grammaire;Exemples'],
+ ['university',5,'culture','Université','Fondation;Ville;Présidence;Étudiants;Statut','Histoire;Facultés;Recherche;Anciens élèves;map:Localisation'],
+ ['media',5,'culture','Média','Création;Propriétaire;Direction;Audience;Orientation','Histoire;Ligne éditoriale;Journalistes;Diffusion'],
+ ['athlete',1,'characters','Personnalité sportive','Nationalité;Discipline;Club;Équipe;Entraîneur','Biographie;Carrière;table:Palmarès;table:Statistiques'],
+ ['sport',5,'culture','Compétition sportive','Sport;Organisateur;Création;Périodicité;Tenant du titre','Histoire;Format;Participants;table:Éditions;table:Résultats'],
+ ['infrastructure',0,'country','Infrastructure','Localisation;Type;Propriétaire;Exploitant;Mise en service','Histoire;Caractéristiques;Exploitation;gallery:Photographies;map:Localisation'],
+ ['constituency',2,'politics','Circonscription électorale','Pays;Province;Population;Inscrits;Sièges','Délimitation;succession:Députés;table:Résultats historiques;map:Localisation'],
+ ['referendum',2,'politics','Référendum','Date;Territoire;Question;Inscrits;Votants;Participation;Issue','Contexte;Question soumise au vote;Campagne;table:Résultats;Conséquences'],
+ ['ministry',2,'politics','Cabinet ministériel','Ministère;Ministre;Direction;Formation;Fin','Missions;org:Composition;succession:Mandats;Histoire'],
  ['free',6,null,'Article libre','','']
 ].map(([id,family,section,name,info,plan])=>({id,family,section,name,info,plan}));
 export const modules={

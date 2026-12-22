@@ -1,3 +1,4 @@
+import {crop} from './contribute.mjs';
 import {partyDetails,families,presets,modules,types,lines,cells,groups,elapsed} from './presets.mjs';
 import {today,dateLabel} from './model.mjs';
 import './encyclopedia.css';
@@ -15,15 +16,23 @@ const hints={
  quote:'Citation, puis source sur une seconde ligne',refs:'Une référence ou un lien par ligne',related:'Un lien par ligne'
 };
 export function encyclopedia({el,button,field,inline,prose,diagram,dirty,fail,lookup,photo,search,countries}){
- function choose(root,accept){
+ function choose(root,accept,filter=()=>true){
   el(root,'h2','Créer un article');
+  const search=field(root,'Rechercher un modèle','search');search.placeholder='Ex. parti, sport, groupe ethnique…';
+  search.oninput=()=>{for(const card of grid.children){
+   for(const b of card.querySelectorAll('button'))b.hidden=!b.textContent.toLowerCase().includes(search.value.toLowerCase());
+   card.hidden=!card.querySelector('button:not([hidden])');
+  }};
   const grid=el(root,'div',null,'enc-grid');
   families.forEach((family,i)=>{
    const card=el(grid,'section');el(card,'h3',family);
-   for(const p of presets.filter(x=>x.family===i)){
+   for(const p of presets.filter(x=>x.family===i&&filter(x))){
     const b=button(card,p.name,()=>accept(p));
+    b.ariaLabel=p.name;
+    el(b,'small',(p.info||'Rédiger sans plan prédéfini').split(';').slice(0,3).join(' · '));
     b.title=p.info.split(';').join(' · ');
    }
+   if(!card.querySelector('button'))card.remove();
   });
  }
  function symbolEditor(form,w){
@@ -51,7 +60,7 @@ export function encyclopedia({el,button,field,inline,prose,diagram,dirty,fail,lo
     const file=picker.files[0];if(!file)return;
     const token=++revision;pending.add(key);dirty();note.textContent='Compression…';
     try{
-     const src=await compressSymbol(file);
+     const source=file.type==='image/svg+xml'?file:await crop(file);if(!source){show(values[key]);return;}const src=await compressSymbol(source);
      if(token===revision)show(src);
     }catch(error){
      if(token===revision)note.textContent=error.name==='Error'?error.message:'Image illisible. Essayez un autre fichier.';
@@ -67,13 +76,13 @@ export function encyclopedia({el,button,field,inline,prose,diagram,dirty,fail,lo
  }
   function renderBlock(root,main,side,b,heading){
    const data=lines(b.data);
-   if(!data.length)return;
+   if(!data.length&&!(b.type==='gallery'&&Array.isArray(b.images)&&b.images.length))return;
    if(b.type==='info'){
     const pairs=data.map(l=>[l.slice(0,l.indexOf(':')),l.slice(l.indexOf(':')+1).trim()]).filter((p,i)=>data[i].indexOf(':')>0&&p[1]);
     if(!pairs.length)return;
     el(side,'strong',b.name);
     const dl=el(side,'dl');
-    for(const [k,v] of pairs){el(dl,'dt',k);inline(el(dl,'dd'),v);}
+    for(const [k,v] of pairs){el(dl,'dt',k);inline(el(dl,'dd'),v.replaceAll('\u2028','\n'));}
     return;
    }
    heading(main,b.name);
@@ -108,6 +117,11 @@ export function encyclopedia({el,button,field,inline,prose,diagram,dirty,fail,lo
    }
    if(['gallery','picture'].includes(b.type)){
     const gallery=el(main,'div',null,'enc-gallery');
+    if(Array.isArray(b.images))for(const item of b.images){
+     if(!validSymbol(item?.src))continue;
+     const fig=el(gallery,'figure'),img=el(fig,'img');img.src=item.src;img.alt=item.caption||'';
+     inline(el(fig,'figcaption'),item.caption||'');
+    }
     for(const l of data.slice(0,b.type==='picture'?1:50)){
      const [ref,caption,credit]=cells(l),fig=el(gallery,'figure'),image=el(fig,'img');
      image.hidden=true;image.alt=caption||'';
@@ -157,7 +171,7 @@ export function encyclopedia({el,button,field,inline,prose,diagram,dirty,fail,lo
     return {partyColor:color.value,partyStart:start.value,partyEnd:end.value};
    };
   }
-  const death=w.preset==='person'?field(side,'Décès (RP, facultatif)','date',w.death):null;
+  const death=['person','athlete'].includes(w.preset)?field(side,'Décès (RP, facultatif)','date',w.death):null;
   if(death)death.max=today();
   const list=el(main,'div'),infobox=el(side,'div');
   list.append(extra);
@@ -177,6 +191,31 @@ export function encyclopedia({el,button,field,inline,prose,diagram,dirty,fail,lo
    const controls=el(box,'div',null,'block-actions');
    const body=el(box,'div'),view=el(box,'div',null,'draft-visual');
    let read,modified=false;
+   const images=Array.isArray(b.images)?b.images.filter(i=>validSymbol(i?.src)).map(i=>({...i})):[];
+   if(b.type==='gallery'){
+    const album=el(body,'div',null,'enc-gallery');
+    function show(){
+     album.replaceChildren();
+     for(const item of images){
+      const fig=el(album,'figure');el(fig,'img').src=item.src;
+      const label=field(fig,'Légende','text',item.caption||'',240);
+      label.oninput=()=>{item.caption=label.value;dirty();};
+      button(fig,'Retirer la photo',()=>{images.splice(images.indexOf(item),1);dirty();show();album.dispatchEvent(new Event('input',{bubbles:true}));});
+     }
+    }
+    show();
+    const file=field(body,'Ajouter des photos au catalogue','file');file.multiple=true;file.accept='image/jpeg,image/png,image/webp';
+    const note=el(body,'small','Ou utilisez les illustrations de fiches existantes dans le tableau ci-dessous.');
+    file.onchange=async()=>{
+     file.disabled=true;
+     try{for(const f of Array.from(file.files)){
+      const photo=await crop(f);if(!photo)continue;
+      images.push({src:await compressSymbol(photo),caption:''});dirty();show();
+      file.dispatchEvent(new Event('input',{bubbles:true}));
+      note.textContent='Miniatures intégrées · '+images.reduce((n,i)=>n+i.src.length,0)+' caractères sur 60 000 pour la fiche entière.';
+     }}catch{note.textContent='Photo illisible ou trop volumineuse.';}finally{file.disabled=false;file.value='';}
+    };
+   }
    const tables={info:['Champ','Valeur'],timeline:['Date','Événement'],succession:['Fonction','Titulaire','Début','Fin','Prédécesseur','Successeur'],table:['Colonne 1','Colonne 2'],arch:['Groupe','Sièges','HEX','Coalition'],picture:['Fiche illustrée','Légende','Crédit'],gallery:['Fiche illustrée','Légende','Crédit']};
    function update(){
     modified=true;dirty();
@@ -192,6 +231,7 @@ export function encyclopedia({el,button,field,inline,prose,diagram,dirty,fail,lo
     for(const [id,label] of countries())select.add(new Option(label,id));
     select.value=b.data||country;read=()=>select.value;select.onchange=update;
    }else if(tables[b.type]){
+    if(info)el(body,'small','Maj + Entrée pour plusieurs lignes dans une valeur.');
     const headers=tables[b.type];
     const raw=lines(b.data).map(l=>{
      if(!info)return cells(l);
@@ -206,14 +246,21 @@ export function encyclopedia({el,button,field,inline,prose,diagram,dirty,fail,lo
     const rows=el(grid,'tbody');
     function cell(tr,value='',i){
      const td=el(tr,'td');
-     const input=el(td,'input');input.type='text';input.value=value;
+     const multiline=b.type!=='arch'||i===0;
+     const input=el(td,multiline?'textarea':'input');
+     if(multiline){input.rows=1;input.dataset.singleEnter='1';}
+     input.value=value.replaceAll('\u2028','\n');
      input.placeholder=headers[i]||'Colonne '+(i+1);
      input.ariaLabel=input.placeholder;input.dataset.linkable='1';
      if(b.type==='arch'&&i===2)input.placeholder='#073A76';
      if(!info)input.pattern='[^;]*';
      else if(!i)input.pattern='[^:]*';
-     input.title=info?'Libellé et valeur':'Utilisez une cellule par valeur, sans point-virgule';
-     input.oninput=update;
+     input.title=info?'Maj + Entrée pour ajouter une ligne dans cette cellule':'Utilisez une cellule par valeur, sans point-virgule';
+     input.oninput=()=>{
+      const delimiter=info?(i?'':':'):';';
+      input.setCustomValidity(delimiter&&input.value.includes(delimiter)?'Caractère réservé : '+delimiter:'');
+      update();
+     };
      return td;
     }
     function row(values=[]){
@@ -228,7 +275,7 @@ export function encyclopedia({el,button,field,inline,prose,diagram,dirty,fail,lo
      button(body,'+ Colonne',()=>{for(const tr of rows.children){const last=tr.lastElementChild;last.before(cell(tr,'',count));}count++;update();});
      button(body,'− Colonne',()=>{if(count>1&&confirm('Retirer la dernière colonne ?')){for(const tr of rows.children)tr.children[count-1].remove();count--;update();}});
     }
-    read=()=>Array.from(rows.children,tr=>Array.from(tr.querySelectorAll('td > input'),i=>i.value.trim())).filter(r=>r.some(Boolean)).map(r=>r.join(info?' : ':' ; ')).join('\n');
+    read=()=>Array.from(rows.children,tr=>Array.from(tr.querySelectorAll('td > input,td > textarea'),i=>i.value.trim().replaceAll('\n','\u2028'))).filter(r=>r.some(Boolean)).map(r=>r.join(info?' : ':' ; ')).join('\n');
    }else{
     const input=field(body,b.name||types[b.type],'textarea',b.data,60000);
     input.parentElement.className='edit-lead';input.placeholder=hints[b.type];
@@ -238,11 +285,11 @@ export function encyclopedia({el,button,field,inline,prose,diagram,dirty,fail,lo
     renderBlock(view,view,view,{type:b.type,data:read(),name:''},()=>{});
     for(const link of view.querySelectorAll('button'))link.disabled=true;
    }
-   box.collect=()=>({type:b.type,name:name.value.trim(),data:!modified&&tables[b.type]?b.data:read()});
+   box.collect=()=>({...(images.length?{images}:{}),type:b.type,name:name.value.trim(),data:!modified&&tables[b.type]?b.data:read()});
    button(controls,'↑',()=>{if(box.previousElementSibling){parent.insertBefore(box,box.previousElementSibling);dirty();contents();}}).ariaLabel='Monter';
    button(controls,'↓',()=>{if(box.nextElementSibling){parent.insertBefore(box.nextElementSibling,box);dirty();contents();}}).ariaLabel='Descendre';
    button(controls,'Dupliquer',()=>{box.after(add(box.collect()));dirty();contents();});
-   button(controls,'Retirer',()=>{if(!read()||confirm('Retirer ce bloc ?')){box.remove();dirty();contents();}});
+   button(controls,'Retirer',()=>{if((!read()&&!images.length)||confirm('Retirer ce bloc ?')){box.remove();dirty();contents();}});
    return box;
   }
   for(const b of w.blocks)add(b);
@@ -254,16 +301,16 @@ export function encyclopedia({el,button,field,inline,prose,diagram,dirty,fail,lo
   const tools=el(main,'div',null,'cx-actions');
   const select=el(tools,'select');select.ariaLabel='Type de bloc';
   for(const [k,v] of Object.entries(types))select.add(new Option(v,k));
-  if(w.preset==='person')for(const k of Object.keys(modules))select.add(new Option('Profil · '+k,'profile:'+k));
+  if(['person','athlete'].includes(w.preset))for(const k of Object.keys(modules))select.add(new Option('Profil · '+k,'profile:'+k));
   button(tools,'+ Ajouter un bloc',()=>{
    const [key,profile]=select.value.split(':');
    const box=add(profile?{type:'info',name:profile,data:modules[profile].split(';').map(k=>k+' : ').join('\n')}:{type:key,name:types[key],data:''});
    dirty();contents();box.querySelector('input').focus();
   });
   const note=field(form,'Résumé de la modification (visible avec la fiche)','text','',200);
-  return ()=>{
+  return (draft=false)=>{
    const blocks=[...list.children,...infobox.children].filter(x=>x!==extra).map(x=>x.collect());
-   for(const b of blocks)if(b.type==='arch'&&b.data.trim()&&!groups(b.data))fail('Vérifiez les sièges et les couleurs du bloc « '+b.name+' ».');
+   for(const b of blocks)if(!draft&&b.type==='arch'&&b.data.trim()&&!groups(b.data))fail('Vérifiez les sièges et les couleurs du bloc « '+b.name+' ».');
    return {...w,...collectSymbols(),...partyFields?.(),blocks,split:[...list.children].indexOf(extra),tags:tags.value,peer:peer?.value||'',death:death?.value||'',note:note.value};
   };
  }
@@ -295,7 +342,13 @@ export function encyclopedia({el,button,field,inline,prose,diagram,dirty,fail,lo
   if(split<0||split>=w.blocks.length)extra?.(main);
   if(!nav.querySelector('button'))nav.hidden=true;
   const foot=el(main,'div',null,'cx-actions enc-tags');
-  for(const tag of w.tags.split(',').map(t=>t.trim()).filter(Boolean))button(foot,tag,()=>search(tag,true));
+  const categories=new Set();
+  for(const tag of [...w.tags.split(','),...(Array.isArray(w.autoTags)?w.autoTags:[])]){
+   if(typeof tag!=='string'||!tag.trim())continue;
+   const path=tag.trim().split(' / ');
+   path.forEach((v,i)=>categories.add(path.slice(0,i+1).join(' / ')));
+  }
+  for(const tag of categories)button(foot,tag,()=>search(tag,true));
   const log=el(main,'details');el(log,'summary','Historique éditorial');
   for(const a of [...w.log].reverse())if(a)el(log,'p',['v'+a.version,dateLabel(a.date),a.author,a.note].filter(Boolean).join(' · '));
  }
@@ -303,7 +356,18 @@ export function encyclopedia({el,button,field,inline,prose,diagram,dirty,fail,lo
 }
 const symbols={flag:'Drapeau',arms:'Armoiries'};
 const validSymbol=src=>typeof src==='string'&&src.length<=14000&&/^data:image\/webp;base64,[a-zA-Z0-9+/]+=*$/.test(src);
-async function compressSymbol(file){
+export async function fitGallery(w,excess){
+ const images=w.blocks.flatMap(b=>Array.isArray(b.images)?b.images:[]).filter(i=>validSymbol(i.src));
+ const budget=images.reduce((sum,i)=>sum+i.src.length,0)-excess;
+ const limit=Math.floor(budget/images.length);
+ if(limit<900)throw {userMessage:'Le catalogue est trop grand. Réutilisez des fiches illustrées ou retirez des photos.'};
+ for(const item of images)if(item.src.length>limit){
+  const bytes=Uint8Array.from(atob(item.src.split(',')[1]),c=>c.charCodeAt(0));
+  try{item.src=await compressSymbol(new Blob([bytes],{type:'image/webp'}),limit);}
+  catch{throw {userMessage:'Le catalogue est trop grand. Réduisez le nombre de photos intégrées.'};}
+ }
+}
+async function compressSymbol(file,limitChars=14000){
  if(file.size>15000000)throw Error('Choisissez une image de moins de 15 Mo.');
  if(!['image/png','image/jpeg','image/webp','image/svg+xml'].includes(file.type))throw Error('Formats acceptés : PNG, JPEG, WebP et SVG.');
  const url=URL.createObjectURL(file);
@@ -313,13 +377,13 @@ async function compressSymbol(file){
   const width=image.naturalWidth,height=image.naturalHeight;
   if(!width||!height)throw Error('Dimensions invalides.');
   const canvas=document.createElement('canvas'),ctx=canvas.getContext('2d');
-  for(const [limit,quality] of [[640,.96],[480,.9],[360,.85],[280,.8],[220,.76],[160,.65],[120,.55]]){
+  for(const [limit,quality] of [[640,.96],[480,.9],[360,.85],[280,.8],[220,.76],[160,.65],[120,.55],[96,.45],[80,.4],[64,.32]]){
    const scale=Math.min(1,limit/Math.max(width,height));
    canvas.width=Math.max(1,Math.round(width*scale));canvas.height=Math.max(1,Math.round(height*scale));
    ctx.imageSmoothingQuality='high';
    ctx.drawImage(image,0,0,canvas.width,canvas.height);
    const src=canvas.toDataURL('image/webp',quality);
-   if(validSymbol(src))return src;
+   if(validSymbol(src)&&src.length<=limitChars)return src;
   }
   throw Error('Image trop complexe. Essayez un fichier plus petit.');
  }finally{URL.revokeObjectURL(url);}
